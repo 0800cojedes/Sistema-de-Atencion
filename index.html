@@ -74,6 +74,8 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
 .role-badge.operador-medico-badge { background:#f4ecf7; color:#6c3483; }
 .btn-logout { font-size:0.78rem; padding:0.3rem 0.8rem; border-radius:2rem; border:1px solid #e2e8f0; background:white; color:#64748b; transition:0.2s; }
 .btn-logout:hover { background:#f1f5f9; color:#c0392b; }
+.btn-diag { font-size:0.78rem; padding:0.3rem 0.8rem; border-radius:2rem; border:1px solid #3498db; background:#ebf5fb; color:#2980b9; font-weight:600; cursor:pointer; }
+.btn-diag:hover { background:#d6eaf8; }
 
 .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:1.8rem; }
 .kpi-card { background:white; border-radius:1rem; padding:1.2rem 1rem; box-shadow:var(--card-shadow); border-left:5px solid var(--primary); transition:0.2s; }
@@ -234,6 +236,7 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
       <p>Gestión integral · Sincronización automática</p>
     </div>
     <div class="app-actions">
+      <button class="btn-diag" onclick="diagnosticoBD()"><i class="fas fa-stethoscope"></i> Diagnóstico BD</button>
       <div class="print-dropdown" id="printDropdown">
         <button class="btn-global-print" id="btnGlobalPrint" type="button"><i class="fas fa-print"></i><span class="d-none d-sm-inline">Imprimir</span><i class="fas fa-caret-down ms-1" style="font-size:0.7rem;"></i></button>
         <div class="print-dropdown-menu" id="printDropdownMenu">
@@ -749,6 +752,60 @@ function setupEdadDisplays(){ const e1=document.getElementById('edad'),u1=docume
 function initSupabase(){ try{ if(typeof window.supabase==='undefined') throw new Error('Librería no cargada'); sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); sbReady=true; return true; }catch(err){ console.error(err); sbReady=false; return false; } }
 initSupabase();
 
+// DIAGNÓSTICO
+async function diagnosticoBD() {
+    const w = window.open('', '_blank');
+    w.document.write('<h3>Consultando Base de Datos...</h3>');
+    w.document.close();
+    
+    let html = '<body style="font-family:Arial;padding:20px;"><h2>Diagnóstico de Base de Datos</h2>';
+    
+    // 1. Verificar sesión
+    const { data: sessionData } = await sb.auth.getSession();
+    const uid = sessionData?.session?.user?.id;
+    html += `<p><b>Usuario ID (Auth):</b> ${uid || 'No hay sesión'}</p>`;
+    
+    if(uid) {
+        // 2. Verificar perfil
+        const { data: perf, error: perfErr } = await sb.from('perfiles').select('*').eq('id', uid).single();
+        if(perfErr) {
+            html += `<p style="color:red"><b>Error al leer perfil:</b> ${perfErr.message} (¿Existe la tabla perfiles?)</p>`;
+        } else if(!perf) {
+            html += `<p style="color:red"><b>¡ALERTA!</b> Tu usuario no existe en la tabla 'perfiles'. Por eso RLS te bloquea.</p>`;
+        } else {
+            html += `<p><b>Perfil BD:</b> Rol = <code>${perf.role}</code>, Sede = <code>${perf.sede}</code></p>`;
+            if(perf.role !== 'admin') html += `<p style="color:orange">Ojo: Tu rol en la BD no es 'admin', es '${perf.role}'.</p>`;
+        }
+    }
+
+    // 3. Contar filas directamente
+    html += '<h4>Conteo de tablas (Lectura directa):</h4><ul>';
+    const tables = ['interacciones', 'atenciones', 'inventario', 'vehiculos'];
+    for(let t of tables) {
+        const { count, error } = await sb.from(t).select('*', { count: 'exact', head: true });
+        if(error) {
+            html += `<li><b>${t}:</b> <span style="color:red">ERROR: ${error.message}</span></li>`;
+        } else {
+            html += `<li><b>${t}:</b> ${count} registros.</li>`;
+        }
+    }
+    html += '</ul>';
+
+    // 4. Ejemplo de datos
+    const { data: ejem, error: ejemErr } = await sb.from('atenciones').select('*').limit(1);
+    if(ejem && ejem.length > 0) {
+        html += `<p><b>Ejemplo de 1 registro en atenciones:</b></p><pre>${JSON.stringify(ejem[0], null, 2)}</pre>`;
+    } else if (ejemErr) {
+        html += `<p style="color:red"><b>Error leyendo ejemplo:</b> ${ejemErr.message}</p>`;
+    } else {
+        html += `<p>La tabla 'atenciones' está vacía.</p>`;
+    }
+
+    html += '<button onclick="window.close()" style="padding:10px;margin-top:20px;">Cerrar</button></body>';
+    w.document.body.innerHTML = html;
+}
+window.diagnosticoBD = diagnosticoBD;
+
 // LLENADO SELECTS
 function llenarSedeRegistro(){ const sel=document.getElementById('regSede'); if(!sel) return; while(sel.options.length>1) sel.remove(1); MUNICIPIOS.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); }); }
 function llenarSelectoresMunicipio(){ ['municipio','emergMunicipio','invSede','vehSede'].forEach(id=>{ const sel=document.getElementById(id); if(!sel) return; while(sel.options.length>1) sel.remove(1); const opc=(userRole!=='admin'&&userSede)?[userSede]:MUNICIPIOS; opc.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); }); if(userRole!=='admin'&&userSede){ sel.value=userSede; sel.disabled=true; } else { sel.disabled=false; } }); }
@@ -775,7 +832,16 @@ document.getElementById('btnLogout').addEventListener('click',async function(){ 
 // LOGIN SUCCESS
 async function onLoginSuccess(user){
   currentUser=user; const meta=user.user_metadata||{};
-  try{ const rp=await sb.from('perfiles').select('role,sede').eq('id',user.id).maybeSingle(); userRole=rp.data?.role||meta.role||'operador'; userSede=rp.data?.sede||meta.sede||null; }catch(e){ userRole=meta.role||'operador'; userSede=meta.sede||null; }
+  
+  try{ 
+      // Forzar refresco del token para asegurar que traiga datos nuevos de RLS si se cambió el rol recién
+      await sb.auth.refreshSession();
+      const rp=await sb.from('perfiles').select('role,sede').eq('id',user.id).maybeSingle(); 
+      userRole=rp.data?.role||meta.role||'operador'; 
+      userSede=rp.data?.sede||meta.sede||null; 
+  }catch(e){ 
+      userRole=meta.role||'operador'; userSede=meta.sede||null; 
+  }
   
   document.getElementById('userDisplayName').textContent=meta.full_name||user.email.split('@')[0];
   document.getElementById('userDisplayEmail').textContent=user.email;
@@ -829,7 +895,7 @@ async function onLoginSuccess(user){
   setupPrintButtons();
   
   await cargarTodo();
-  setupRealtime(); // Se llama después de la carga inicial
+  setupRealtime();
 }
 
 function applyWritePermissions(){
@@ -844,10 +910,8 @@ function applyWritePermissions(){
 // CARGA
 async function cargarTodo(){
   try{
-    console.log("Cargando datos de Supabase...");
     interacciones=[];emergencias=[];inventario=[];vehiculos=[];mantenimientos=[];combustibles=[];guardias=[];invVehiculos=[];
     
-    // Función auxiliar para paginar (traer todo)
     const paginar=async(table,orderCol='fecha')=>{
       let all=[],page=0,limit=1000,hasMore=true;
       while(hasMore){
@@ -855,7 +919,6 @@ async function cargarTodo(){
         const r=await sb.from(table).select('*').order(orderCol,{ascending:false}).range(from,to);
         if(r.error){ 
             console.error("Error cargando tabla '"+table+"':", r.error.message); 
-            toast("Error BD: " + r.error.message, "error"); 
             return []; 
         }
         if(!r.data||!r.data.length) hasMore=false;
@@ -880,25 +943,13 @@ async function cargarTodo(){
       invVehiculos=await paginar('inventario_vehiculo','fecha');
     }
 
-    // FILTRO FRONTEND POR SEDE (Si no es admin, o si es admin pero eligió una sede específica en el dropdown)
-    // NOTA: La seguridad real (RLS) ya filtra en el backend, pero esto ayuda a la UI.
-    if(userRole!=='admin' && userSede){
-      interacciones=interacciones.filter(i=>i.municipio===userSede);
-      emergencias=emergencias.filter(e=>e.municipio===userSede);
-      inventario=inventario.filter(i=>i.sede===userSede);
-      vehiculos=vehiculos.filter(v=>v.sede===userSede);
-      const vIds=vehiculos.map(v=>v.id);
-      mantenimientos=mantenimientos.filter(m=>vIds.includes(m.vehiculo_id));
-      combustibles=combustibles.filter(c=>vIds.includes(c.vehiculo_id));
-      guardias=guardias.filter(g=>vIds.includes(g.vehiculo_id));
-      invVehiculos=invVehiculos.filter(i=>vIds.includes(i.vehiculo_id));
-    }
-
-    console.log(`Datos cargados -> Llamadas: ${interacciones.length}, Atenciones: ${emergencias.length}, Vehículos: ${vehiculos.length}`);
+    // FILTRO FRONTEND
+    // NOTA: Si el admin no elige una sede, se muestran todos los datos. Si elige, se filtra.
+    const currentSedeFiltro = document.getElementById('filtroEmergenciaSede')?.value || 'todas';
     
     llenarSelectsVehiculos(); llenarSelectInsumos(); renderTodo();
     
-    const msg = userRole==='admin' ? `Datos globales cargados (${interacciones.length} llamadas, ${emergencias.length} atenciones)` : (userSede ? `Datos de ${userSede} cargados` : 'Datos cargados');
+    const msg = `Datos cargados (${interacciones.length} llamadas, ${emergencias.length} atenciones)`;
     const dc=document.getElementById('datosCargados'); 
     if(dc){ dc.innerHTML='<i class="fas fa-check-circle me-2"></i>'+msg; dc.style.display='block'; setTimeout(()=>dc.style.display='none',3000); }
     
@@ -914,11 +965,9 @@ function setupRealtime(){
   
   realtimeChannel = sb.channel('crm-realtime')
     .on('postgres_changes', { event: '*', schema: 'public' }, payload => {
-        console.log("¡Cambio en tiempo real detectado!", payload);
         cargarTodo(); // Recarga todo para mantener consistencia
     })
     .subscribe((status) => {
-        console.log("Estado Realtime:", status);
         const ind = document.getElementById('liveIndicator');
         if (status === 'SUBSCRIBED') {
             if(ind) ind.style.display = 'inline-flex';
