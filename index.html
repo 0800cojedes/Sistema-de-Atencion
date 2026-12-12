@@ -243,7 +243,7 @@
     <div class="app-header no-print">
         <div class="app-brand">
             <h1><i class="fas fa-phone-alt me-2"></i>CRM Médico Operativo
-                <span class="live-indicator" id="liveIndicator" style="display:none;"><span class="live-dot"></span> TIEMPO REAL</span>
+                <span class="live-indicator" id="liveIndicator" style="display:none;"><span class="live-dot"></span> TIEMPO REAL ACTIVO</span>
             </h1>
             <p>Gestión integral · Sincronización automática</p>
         </div>
@@ -719,6 +719,7 @@ const SUPABASE_URL = 'https://cqquaitkuvwdzinqsmxi.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxcXVhaXRrdXZ3ZHppbnFzbXhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczOTM4MTgsImV4cCI6MjA5Mjk2OTgxOH0.VEsN5KNy3CulwbuyKMXTNctmo-nmw_YwRe-KT_zDM9E';
 const MUNICIPIOS = ['Ezequiel Zamora','Romulo Gallegos','Tinaco','Tinaquillo','Pao','Girardot','Lima Blanco','Anzoategui','Ricaurte'];
 const DIAS_POR_ANIO = 365.25, DIAS_POR_MES = 30.4375;
+const DIAG_OTRO_VALUE = '__OTRO__';
 
 const EPI15_DIAGNOSTICOS={
 'I. Enfermedades Infecciosas y Parasitarias':['COLERA (A00.-)','AMIBIASIS (A06.-)','DIARREAS <1a (A08.-, A09)','DIARREAS 1-4a (A08.-, A09)','DIARREAS 5a Y MAS (A08.-, A09)','DIARREA SIN DESHIDRATACION (A08-A09)','DIARREA CON DESHIDRATACION LEVE/MODERADA (A08-A09)','DIARREA CON DESHIDRATACION GRAVE (A08-A09)','GIARDIASIS (A07.1)','HELMINTIASIS (B65-B68, B70-B83)','FIEBRE TIFOIDEA (A01.0)','HEPATITIS AGUDA TIPO A (B15.-)','TUBERCULOSIS (A15-A19)','INFLUENZA (J09-J11)','INFECCION GONOCOCICA (A54.-)','SIFILIS (A51-A53)','SIFILIS CONGENITA (A50)','INFECCION ASINTOMATICA VIH (Z21)','ENFERMEDAD VIH/SIDA (B20-B24)','POLIOMIELITIS (A80.-)','TOSFERINA (A37.-)','PAROTIDITIS INFECCIOSA (B26.-)','TETANOS NEONATAL (A33)','TETANOS OBSTETRICO (A34)','DIFTERIA (A36.-)','SARAMPION (B05.-)','RUBEOLA (B06.-)','DENGUE SIN SIGNOS DE ALARMA (A90)','DENGUE CON SIGNOS DE ALARMA (A90)','DENGUE GRAVE (A91)','CHIKUNGUNYA (A92.0)','ZIKA (U06)','FIEBRE AMARILLA (A95.-)','PALUDISMO A FALCIPARUM (B50.-)','PALUDISMO A VIVAX (B51.-)','LEISHMANIASIS VISCERAL (B55.0)','LEISHMANIASIS CUTANEA (B55.1-)','ENFERMEDAD DE CHAGAS AGUDA (B57.0-B57.1)','ENFERMEDAD DE CHAGAS CRONICA (B57.2-B57.5)','RABIA HUMANA (A82.-)','LEPTOSPIROSIS (A27.-)','BRUCELOSIS (A23.-)','MENINGITIS VIRAL (A87.-)','MENINGITIS BACTERIANA (G00.-)','VARICELA (B01.-)','HEPATITIS AGUDA TIPO B (B16.-)','HEPATITIS AGUDA TIPO C (B17.1)','SINDROME VIRAL (B34.-)','ESCABIOSIS (B86)','MICOSIS SUPERFICIAL (B35.-, B36.-)','LEPRA (A30.-)','MONONUCLEOSIS INFECCIOSA (B27.-)','VIRUELA (B03)'],
@@ -783,19 +784,16 @@ async function diagnosticoBD() {
     const w = window.open('', '_blank');
     w.document.write('<h3>Consultando Base de Datos...</h3>');
     w.document.close();
-    
     let html = '<body style="font-family:Arial;padding:20px;"><h2>Diagnóstico de Base de Datos</h2>';
     const { data: sessionData } = await sb.auth.getSession();
     const uid = sessionData?.session?.user?.id;
     html += `<p><b>Usuario ID (Auth):</b> ${uid || 'No hay sesión'}</p>`;
-    
     if(uid) {
         const { data: perf, error: perfErr } = await sb.from('perfiles').select('*').eq('id', uid).single();
         if(perfErr) { html += `<p style="color:red"><b>Error al leer perfil:</b> ${perfErr.message}</p>`; } 
-        else if(!perf) { html += `<p style="color:red"><b>¡ALERTA!</b> Tu usuario no existe en la tabla 'perfiles'. Por eso RLS te bloquea.</p>`; } 
+        else if(!perf) { html += `<p style="color:red"><b>¡ALERTA!</b> Tu usuario no existe en la tabla 'perfiles'.</p>`; } 
         else { html += `<p><b>Perfil BD:</b> Rol = <code>${perf.role}</code>, Sede = <code>${perf.sede}</code></p>`; }
     }
-
     html += '<h4>Conteo de tablas (Lectura directa):</h4><ul>';
     const tables = ['interacciones', 'atenciones', 'inventario', 'vehiculos'];
     for(let t of tables) {
@@ -804,12 +802,10 @@ async function diagnosticoBD() {
         else { html += `<li><b>${t}:</b> ${count} registros.</li>`; }
     }
     html += '</ul>';
-
     const { data: ejem, error: ejemErr } = await sb.from('atenciones').select('*').limit(1);
     if(ejem && ejem.length > 0) { html += `<p><b>Ejemplo de 1 registro en atenciones:</b></p><pre>${JSON.stringify(ejem[0], null, 2)}</pre>`; } 
     else if (ejemErr) { html += `<p style="color:red"><b>Error leyendo ejemplo:</b> ${ejemErr.message}</p>`; } 
     else { html += `<p>La tabla 'atenciones' está vacía.</p>`; }
-
     html += '<button onclick="window.close()" style="padding:10px;margin-top:20px;">Cerrar</button></body>';
     w.document.body.innerHTML = html;
 }
@@ -907,7 +903,7 @@ function applyWritePermissions(){
   ['btnNuevoVehiculo','btnNuevoMant','btnNuevoComb','btnNuevoGuardia','btnNuevoInvVeh'].forEach(id=>{ const b=document.getElementById(id); if(b) b.style.display=canWriteOperativo?'':'none'; });
 }
 
-// CARGA (Misma lógica del indexfuncional que sí funcionaba)
+// CARGA (BLINDADA: Si una tabla falla, las demás cargan)
 async function cargarTodo(){
   try{
     interacciones=[]; emergencias=[]; inventario=[];
@@ -918,7 +914,7 @@ async function cargarTodo(){
       while(hasMore){
         const from=page*limit, to=from+limit-1;
         const r=await sb.from(table).select('*').order(orderCol,{ascending:false}).range(from,to);
-        if(r.error) throw r.error;
+        if(r.error) { console.warn("Fallo al leer tabla "+table+":", r.error.message); return []; }
         if(!r.data||r.data.length===0) hasMore=false;
         else { all=all.concat(r.data); if(r.data.length<limit) hasMore=false; page++; }
       }
@@ -941,6 +937,7 @@ async function cargarTodo(){
       invVehiculos = await paginar('inventario_vehiculo','fecha');
     }
 
+    // FILTRO LOCAL POR SEDE (Si no es admin)
     if(userRole!=='admin' && userSede){
       interacciones=interacciones.filter(i=>i.municipio===userSede);
       emergencias=emergencias.filter(e=>e.municipio===userSede);
