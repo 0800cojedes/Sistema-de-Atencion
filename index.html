@@ -229,7 +229,7 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
   <div class="app-header no-print">
     <div class="app-brand">
       <h1><i class="fas fa-phone-alt me-2"></i>CRM Médico Operativo
-        <span class="live-indicator" id="liveIndicator" style="display:none;"><span class="live-dot"></span> EN VIVO</span>
+        <span class="live-indicator" id="liveIndicator" style="display:none;"><span class="live-dot"></span> TIEMPO REAL ACTIVO</span>
       </h1>
       <p>Gestión integral · Sincronización automática</p>
     </div>
@@ -288,7 +288,6 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
   <div id="datosCargados" class="datos-cargados"></div>
 
   <div class="tab-content" id="mainTabContent">
-
     <!-- LLAMADAS -->
     <div class="tab-pane fade" id="llamadas" role="tabpanel">
       <div class="filters-bar">
@@ -314,6 +313,7 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
           <div class="pagination-controls"><span id="pageInfoLlamadas">Mostrando 0-0 de 0</span><div><button class="btn" id="prevPageLlamadas" disabled><i class="fas fa-chevron-left"></i></button><button class="btn" id="nextPageLlamadas"><i class="fas fa-chevron-right"></i></button></div></div>
         </div>
       </div>
+      <!-- FORM LLAMADAS -->
       <div class="form-card d-none" id="formLlamadaCard">
         <div class="form-header"><span id="formTitleLlamada">Registrar nueva atención telefónica</span></div>
         <div class="form-body">
@@ -373,6 +373,7 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
           <div class="pagination-controls"><span id="pageInfoEmergencias">Mostrando 0-0 de 0</span><div><button class="btn" id="prevPageEmergencias" disabled><i class="fas fa-chevron-left"></i></button><button class="btn" id="nextPageEmergencias"><i class="fas fa-chevron-right"></i></button></div></div>
         </div>
       </div>
+      <!-- FORM ATENCIONES -->
       <div class="form-card d-none" id="formEmergenciaCard">
         <div class="form-header"><span id="emergenciaFormTitle">Registrar nueva atención</span></div>
         <div class="form-body">
@@ -682,7 +683,7 @@ body { background:var(--bg-light); font-family:'Inter','Segoe UI',Roboto,system-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 // ============================================================
-// CONSTANTES
+// CONFIGURACIÓN
 // ============================================================
 const SUPABASE_URL='https://cqquaitkuvwdzinqsmxi.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxcXVhaXRrdXZ3ZHppbnFzbXhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczOTM4MTgsImV4cCI6MjA5Mjk2OTgxOH0.VEsN5KNy3CulwbuyKMXTNctmo-nmw_YwRe-KT_zDM9E';
@@ -714,26 +715,15 @@ const EPI15_DIAGNOSTICOS={
 'Otras Causas':['OTRAS CAUSAS DE CONSULTA (R69)','PACIENTE HOSPITALIZADO O REFERIDO']
 };
 
-// ============================================================
-// ESTADO
-// ============================================================
-let sb=null, sbReady=false;
-let currentUser=null, userRole='operador', userSede=null;
-let realtimeChannel=null;
-let interacciones=[], emergencias=[], inventario=[];
-let vehiculos=[], mantenimientos=[], combustibles=[], guardias=[], invVehiculos=[];
+let sb=null, sbReady=false, currentUser=null, userRole='operador', userSede=null, realtimeChannel=null;
+let interacciones=[], emergencias=[], inventario=[], vehiculos=[], mantenimientos=[], combustibles=[], guardias=[], invVehiculos=[];
 let pagLlamadas={page:0,size:15}, pagEmergencias={page:0,size:15};
 const chartsMap={};
-let currentEditingId=null, currentEditingEmergId=null;
-let currentEditingInvId=null, currentEditingVehId=null, currentEditingMantId=null;
-let currentEditingCombId=null, currentEditingGuardiaId=null, currentEditingInvVehId=null;
-let tempInsumosEmerg=[];
+let currentEditingId=null, currentEditingEmergId=null, currentEditingInvId=null, currentEditingVehId=null, currentEditingMantId=null, currentEditingCombId=null, currentEditingGuardiaId=null, currentEditingInvVehId=null, tempInsumosEmerg=[];
 
-// ============================================================
 // UTILIDADES
-// ============================================================
 function esc(s){ if(s===null||s===undefined) return ''; return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[m]); }
-function toast(m,t='success'){ const c=document.getElementById('toastContainer'); if(!c) return; const d=document.createElement('div'); d.className='toast-msg '+t; d.textContent=m; c.appendChild(d); setTimeout(()=>{ d.style.opacity='0'; d.style.transition='opacity 0.3s'; setTimeout(()=>d.remove(),300);},3000); }
+function toast(m,t='success'){ const c=document.getElementById('toastContainer'); if(!c) return; const d=document.createElement('div'); d.className='toast-msg '+t; d.textContent=m; c.appendChild(d); setTimeout(()=>{ d.style.opacity='0'; d.style.transition='opacity 0.3s'; setTimeout(()=>d.remove(),300);},4000); }
 function isValidEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 function showAuthError(m){ const el=document.getElementById('authError'); if(el){el.querySelector('span').textContent=m; el.style.display='block';} document.getElementById('authSuccess').style.display='none'; }
 function showAuthSuccess(m){ const el=document.getElementById('authSuccess'); if(el){el.querySelector('span').textContent=m; el.style.display='block';} document.getElementById('authError').style.display='none'; }
@@ -755,13 +745,11 @@ function leerEdadFormulario(idEdad,idUnidad){ const i=document.getElementById(id
 function setEdadEnForm(idEdad,idUnidad,idDisplay,edadAnios,rangoGuardado){ const i=document.getElementById(idEdad),u=document.getElementById(idUnidad); if(!i||!u) return; if(edadAnios==null){ i.value=''; u.value='años'; if(idDisplay) actualizarDisplayRango(idEdad,idUnidad,idDisplay); return; } if(rangoGuardado==='RN'){ i.value=''; u.value='días'; } else if(rangoGuardado==='Lactante'&&edadAnios<1){ i.value=''; u.value='meses'; } else { i.value=edadAnios; u.value='años'; } actualizarDisplayRango(idEdad,idUnidad,idDisplay); }
 function setupEdadDisplays(){ const e1=document.getElementById('edad'),u1=document.getElementById('edadUnidad'); if(e1) e1.addEventListener('input',()=>actualizarDisplayRango('edad','edadUnidad','rangoEdadDisplay')); if(u1) u1.addEventListener('change',()=>actualizarDisplayRango('edad','edadUnidad','rangoEdadDisplay')); const e2=document.getElementById('emergEdad'),u2=document.getElementById('emergEdadUnidad'); if(e2) e2.addEventListener('input',()=>actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay')); if(u2) u2.addEventListener('change',()=>actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay')); }
 
-// ============================================================
-// SUPABASE
-// ============================================================
+// SUPABASE INIT
 function initSupabase(){ try{ if(typeof window.supabase==='undefined') throw new Error('Librería no cargada'); sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); sbReady=true; return true; }catch(err){ console.error(err); sbReady=false; return false; } }
 initSupabase();
 
-// Llenado
+// LLENADO SELECTS
 function llenarSedeRegistro(){ const sel=document.getElementById('regSede'); if(!sel) return; while(sel.options.length>1) sel.remove(1); MUNICIPIOS.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); }); }
 function llenarSelectoresMunicipio(){ ['municipio','emergMunicipio','invSede','vehSede'].forEach(id=>{ const sel=document.getElementById(id); if(!sel) return; while(sel.options.length>1) sel.remove(1); const opc=(userRole!=='admin'&&userSede)?[userSede]:MUNICIPIOS; opc.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); }); if(userRole!=='admin'&&userSede){ sel.value=userSede; sel.disabled=true; } else { sel.disabled=false; } }); }
 function llenarSelectsFiltroSede(){ const sorted=MUNICIPIOS.slice().sort(); const restricted=(userRole!=='admin'&&userSede); ['filterSede','filtroEmergenciaSede','analisisSede','filterInventarioSede','filterVehiculoSede','filterMantSede','filterCombSede','filterGuardiaSede','filterInvVehSede'].forEach(id=>{ const sel=document.getElementById(id); if(!sel) return; while(sel.options.length>1) sel.remove(1); sorted.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); }); if(restricted){ sel.value=userSede; sel.disabled=true; } else { sel.value='todas'; sel.disabled=false; } }); if(!restricted){ document.querySelectorAll('.sede-selector').forEach(sel=>{ sel.addEventListener('change',()=>{ syncAllSedes(sel.value); }); }); } }
@@ -773,9 +761,7 @@ function toggleDiagOtro(){ const sel=document.getElementById('emergNotas'),otro=
 function obtenerDiagnostico(){ const sel=document.getElementById('emergNotas'),otro=document.getElementById('emergNotasOtro'); if(!sel) return ''; if(sel.value===DIAG_OTRO_VALUE) return (otro?otro.value.trim():''); return sel.value||''; }
 function setDiagnosticoEnForm(notasActual){ const sel=document.getElementById('emergNotas'),otro=document.getElementById('emergNotasOtro'); if(!sel||!otro) return; const v=(notasActual||'').trim(); if(!v){ sel.value=''; otro.style.display='none'; otro.value=''; return; } let existe=false; for(let i=0;i<sel.options.length;i++){ if(sel.options[i].value===v){ existe=true; break; } } if(existe){ sel.value=v; otro.style.display='none'; otro.value=''; } else { sel.value=DIAG_OTRO_VALUE; otro.style.display='block'; otro.value=v; } }
 
-// ============================================================
-// AUTH HANDLERS
-// ============================================================
+// AUTH
 document.getElementById('tabLogin').addEventListener('click',function(){ this.classList.add('active'); document.getElementById('tabRegister').classList.remove('active'); document.getElementById('loginForm').classList.add('active'); document.getElementById('registerForm').classList.remove('active'); hideAuthMsg(); });
 document.getElementById('tabRegister').addEventListener('click',function(){ this.classList.add('active'); document.getElementById('tabLogin').classList.remove('active'); document.getElementById('registerForm').classList.add('active'); document.getElementById('loginForm').classList.remove('active'); hideAuthMsg(); });
 document.querySelectorAll('input[name="regRole"]').forEach(r=>{ r.addEventListener('change',function(){ const lbl=document.getElementById('regSedeLabel'); if(!lbl) return; const needsSede=['operador','operador_medico','farmacia'].includes(this.value); lbl.innerHTML=needsSede?'Sede asignada *':'Sede asignada <span style="font-weight:400;color:#94a3b8;">(opcional)</span>'; }); });
@@ -786,12 +772,11 @@ document.getElementById('registerForm').addEventListener('submit',async function
 
 document.getElementById('btnLogout').addEventListener('click',async function(){ if(realtimeChannel){ try{ await sb.removeChannel(realtimeChannel); }catch(e){} realtimeChannel=null; } try{ await sb.auth.signOut(); }catch(e){} currentUser=null; userRole='operador'; userSede=null; document.body.classList.remove('es-admin','es-operaciones','es-coord-medico','es-farmacia'); document.getElementById('liveIndicator').style.display='none'; showOnlyPanel('authPanel'); });
 
-// ============================================================
 // LOGIN SUCCESS
-// ============================================================
 async function onLoginSuccess(user){
   currentUser=user; const meta=user.user_metadata||{};
   try{ const rp=await sb.from('perfiles').select('role,sede').eq('id',user.id).maybeSingle(); userRole=rp.data?.role||meta.role||'operador'; userSede=rp.data?.sede||meta.sede||null; }catch(e){ userRole=meta.role||'operador'; userSede=meta.sede||null; }
+  
   document.getElementById('userDisplayName').textContent=meta.full_name||user.email.split('@')[0];
   document.getElementById('userDisplayEmail').textContent=user.email;
   document.getElementById('userAvatar').textContent=(meta.full_name||'U').charAt(0).toUpperCase();
@@ -840,10 +825,11 @@ async function onLoginSuccess(user){
   llenarSelectDiagnostico(); setupEdadDisplays();
   document.getElementById('emergNotas').addEventListener('change',toggleDiagOtro);
   document.getElementById('btnAgregarInsumoEmerg').addEventListener('click',agregarInsumoEmerg);
-  await cargarTodo();
-  setupRealtime();
-  setupPrintButtons();
   setupCRUDHandlers();
+  setupPrintButtons();
+  
+  await cargarTodo();
+  setupRealtime(); // Se llama después de la carga inicial
 }
 
 function applyWritePermissions(){
@@ -855,23 +841,29 @@ function applyWritePermissions(){
   ['btnNuevoVehiculo','btnNuevoMant','btnNuevoComb','btnNuevoGuardia','btnNuevoInvVeh'].forEach(id=>{ const b=document.getElementById(id); if(b) b.style.display=canWriteOperativo?'':'none'; });
 }
 
-// ============================================================
 // CARGA
-// ============================================================
 async function cargarTodo(){
   try{
+    console.log("Cargando datos de Supabase...");
     interacciones=[];emergencias=[];inventario=[];vehiculos=[];mantenimientos=[];combustibles=[];guardias=[];invVehiculos=[];
+    
+    // Función auxiliar para paginar (traer todo)
     const paginar=async(table,orderCol='fecha')=>{
       let all=[],page=0,limit=1000,hasMore=true;
       while(hasMore){
         const from=page*limit,to=from+limit-1;
         const r=await sb.from(table).select('*').order(orderCol,{ascending:false}).range(from,to);
-        if(r.error){ console.warn('Tabla '+table+':',r.error.message); return []; }
+        if(r.error){ 
+            console.error("Error cargando tabla '"+table+"':", r.error.message); 
+            toast("Error BD: " + r.error.message, "error"); 
+            return []; 
+        }
         if(!r.data||!r.data.length) hasMore=false;
         else { all=all.concat(r.data); if(r.data.length<limit) hasMore=false; page++; }
       }
       return all;
     };
+
     if(['admin','coord_medico','operador_medico','operador','farmacia'].includes(userRole)){
       interacciones=await paginar('interacciones','fecha');
       const ats=await paginar('atenciones','fecha');
@@ -887,7 +879,10 @@ async function cargarTodo(){
       guardias=await paginar('entrega_guardia','fecha');
       invVehiculos=await paginar('inventario_vehiculo','fecha');
     }
-    if(userRole!=='admin'&&userSede){
+
+    // FILTRO FRONTEND POR SEDE (Si no es admin, o si es admin pero eligió una sede específica en el dropdown)
+    // NOTA: La seguridad real (RLS) ya filtra en el backend, pero esto ayuda a la UI.
+    if(userRole!=='admin' && userSede){
       interacciones=interacciones.filter(i=>i.municipio===userSede);
       emergencias=emergencias.filter(e=>e.municipio===userSede);
       inventario=inventario.filter(i=>i.sede===userSede);
@@ -898,28 +893,42 @@ async function cargarTodo(){
       guardias=guardias.filter(g=>vIds.includes(g.vehiculo_id));
       invVehiculos=invVehiculos.filter(i=>vIds.includes(i.vehiculo_id));
     }
+
+    console.log(`Datos cargados -> Llamadas: ${interacciones.length}, Atenciones: ${emergencias.length}, Vehículos: ${vehiculos.length}`);
+    
     llenarSelectsVehiculos(); llenarSelectInsumos(); renderTodo();
-    const msg=userRole==='admin'?'Datos cargados globalmente':(userSede?'Datos de '+userSede+' cargados ('+interacciones.length+' llamadas, '+emergencias.length+' atenciones)':'Datos cargados');
-    const dc=document.getElementById('datosCargados'); if(dc){ dc.innerHTML='<i class="fas fa-check-circle me-2"></i>'+msg; dc.style.display='block'; setTimeout(()=>dc.style.display='none',3000); }
-  }catch(err){ console.error(err); toast('Error cargando: '+err.message,'error'); }
+    
+    const msg = userRole==='admin' ? `Datos globales cargados (${interacciones.length} llamadas, ${emergencias.length} atenciones)` : (userSede ? `Datos de ${userSede} cargados` : 'Datos cargados');
+    const dc=document.getElementById('datosCargados'); 
+    if(dc){ dc.innerHTML='<i class="fas fa-check-circle me-2"></i>'+msg; dc.style.display='block'; setTimeout(()=>dc.style.display='none',3000); }
+    
+  }catch(err){ console.error(err); toast('Error general cargando datos: '+err.message,'error'); }
 }
 
+// REALTIME
 function setupRealtime(){
   if(realtimeChannel){ try{ sb.removeChannel(realtimeChannel); }catch(e){} }
   const tablas=(userRole==='coord_operativo')
     ?['vehiculos','registro_mantenimiento','carga_combustible','entrega_guardia','inventario_vehiculo']
     :['interacciones','atenciones','inventario','vehiculos','registro_mantenimiento','carga_combustible','entrega_guardia','inventario_vehiculo'];
-  realtimeChannel=sb.channel('crm-realtime');
-  tablas.forEach(t=>{
-    realtimeChannel.on('postgres_changes',{event:'*',schema:'public',table:t},()=>{ cargarTodo(); });
-  });
-  realtimeChannel.subscribe();
-  const li=document.getElementById('liveIndicator'); if(li) li.style.display='inline-flex';
+  
+  realtimeChannel = sb.channel('crm-realtime')
+    .on('postgres_changes', { event: '*', schema: 'public' }, payload => {
+        console.log("¡Cambio en tiempo real detectado!", payload);
+        cargarTodo(); // Recarga todo para mantener consistencia
+    })
+    .subscribe((status) => {
+        console.log("Estado Realtime:", status);
+        const ind = document.getElementById('liveIndicator');
+        if (status === 'SUBSCRIBED') {
+            if(ind) ind.style.display = 'inline-flex';
+        } else {
+            if(ind) ind.style.display = 'none';
+        }
+    });
 }
 
-// ============================================================
 // RENDER
-// ============================================================
 function renderTodo(){ updKpis(); renLL(); renEm(); updInv(); updAnal(); renderVehiculos(); renderMantenimientos(); renderCombustibles(); renderGuardias(); renderInvVehiculos(); }
 
 function updKpis(){
@@ -935,7 +944,7 @@ function updKpis(){
   const e4=document.getElementById('kpiGuardias'); if(e4) e4.innerText=guardias.length;
 }
 
-// ---- LLAMADAS ----
+// LLAMADAS
 function filtLL(){
   const dv=document.getElementById('filterFechaDesde').value,hv=document.getElementById('filterFechaHasta').value;
   const tv=document.getElementById('filterTipo').value,sv=document.getElementById('filterSearch').value.trim().toLowerCase();
@@ -976,7 +985,7 @@ document.getElementById('nextPageLlamadas').addEventListener('click',()=>{ if((p
 document.getElementById('btnAplicarFiltros').addEventListener('click',()=>{ pagLlamadas.page=0; renLL(); });
 document.getElementById('btnLimpiarFiltros').addEventListener('click',()=>{ ['filterFechaDesde','filterFechaHasta','filterSearch'].forEach(id=>document.getElementById(id).value=''); document.getElementById('filterTipo').value='todos'; pagLlamadas.page=0; renLL(); });
 
-// ---- EMERGENCIAS ----
+// EMERGENCIAS
 function filtEm(){
   const dv=document.getElementById('filtroEmergenciaDesde').value,hv=document.getElementById('filtroEmergenciaHasta').value;
   const pv=document.getElementById('filtroEmergenciaProf').value.trim().toLowerCase();
@@ -1016,7 +1025,7 @@ document.getElementById('nextPageEmergencias').addEventListener('click',()=>{ if
 document.getElementById('btnFiltrarEmergencias').addEventListener('click',()=>{ pagEmergencias.page=0; renEm(); });
 document.getElementById('btnLimpiarEmergencias').addEventListener('click',()=>{ ['filtroEmergenciaDesde','filtroEmergenciaHasta','filtroEmergenciaProf','filtroEmergenciaSearch'].forEach(id=>document.getElementById(id).value=''); pagEmergencias.page=0; renEm(); });
 
-// ---- INVENTARIO ----
+// INVENTARIO
 function updInv(){
   const tb=document.getElementById('inventarioBody'); if(!tb) return;
   const sedeF=document.getElementById('filterInventarioSede'); const sede=sedeF?sedeF.value:'todas';
@@ -1034,7 +1043,7 @@ function updInv(){
   });
 }
 
-// ---- VEHÍCULOS ----
+// VEHÍCULOS
 function renderVehiculos(){
   const tb=document.getElementById('vehiculosBody'); if(!tb) return;
   const sedeF=document.getElementById('filterVehiculoSede'); const sede=sedeF?sedeF.value:'todas';
@@ -1118,9 +1127,7 @@ function renderInvVehiculos(){
   });
 }
 
-// ============================================================
 // ANALÍTICA
-// ============================================================
 function updAnal(){ renderCharts(); renderAnalKpis(); }
 function renderAnalKpis(){
   const all=interacciones.concat(emergencias);
@@ -1180,13 +1187,10 @@ function renderCharts(){
   renderChart('duracionPorHoraChart',chartCfg('line',horas,[{label:'Dur. promedio (min)',data:horaDur.map((d,i)=>horaCounts[i]?+(d/horaCounts[i]).toFixed(1):0),borderColor:'#2e7d64',backgroundColor:'rgba(46,125,100,0.15)',fill:true,tension:0.3}]));
 }
 
-// ============================================================
-// CRUD LLAMADAS
-// ============================================================
+// CRUD Y EVENTOS
 function setupCRUDHandlers(){
   document.getElementById('btnCrearNuevoLlamada').addEventListener('click',()=>{
-    currentEditingId=null;
-    document.getElementById('interaccionForm').reset();
+    currentEditingId=null; document.getElementById('interaccionForm').reset();
     document.getElementById('formTitleLlamada').textContent='Registrar nueva atención telefónica';
     document.getElementById('fechaHora').value=nowInput();
     document.getElementById('operador').value=(currentUser&&currentUser.user_metadata&&currentUser.user_metadata.full_name)||'';
@@ -1195,11 +1199,7 @@ function setupCRUDHandlers(){
   });
   document.getElementById('interaccionForm').addEventListener('submit',async(e)=>{
     e.preventDefault();
-    const paciente=document.getElementById('paciente').value.trim();
-    const telefono=document.getElementById('telefono').value.trim();
-    const fechaHora=document.getElementById('fechaHora').value;
-    const duracion=parseFloat(document.getElementById('duracion').value);
-    const operador=document.getElementById('operador').value.trim();
+    const paciente=document.getElementById('paciente').value.trim(), telefono=document.getElementById('telefono').value.trim(), fechaHora=document.getElementById('fechaHora').value, duracion=parseFloat(document.getElementById('duracion').value), operador=document.getElementById('operador').value.trim();
     if(!paciente||!telefono||!fechaHora||!operador||!duracion){ toast('Complete campos obligatorios','error'); return; }
     const edadData=leerEdadFormulario('edad','edadUnidad');
     const payload={ paciente, telefono, operador, duracion, fecha:new Date(fechaHora).toISOString(), edad:edadData.edadAnios, rango_edad:edadData.rango, cedula:document.getElementById('cedula').value.trim()||null, direccion:document.getElementById('direccion').value.trim()||null, municipio:document.getElementById('municipio').value||null, tipo_atencion:document.getElementById('tipoAtencion').value, descripcion:document.getElementById('descripcion').value.trim()||null };
@@ -1208,244 +1208,98 @@ function setupCRUDHandlers(){
       if(r.error) throw r.error;
       toast(currentEditingId?'Actualizado':'Creado','success');
       document.getElementById('formLlamadaCard').classList.add('d-none');
-      currentEditingId=null;
-      await cargarTodo();
+      currentEditingId=null; await cargarTodo();
     }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edLL=(id)=>{
-    const i=interacciones.find(x=>x.id===id); if(!i) return;
-    currentEditingId=id;
-    document.getElementById('formTitleLlamada').textContent='Editar atención telefónica';
-    document.getElementById('paciente').value=i.paciente||'';
-    document.getElementById('telefono').value=i.telefono||'';
-    document.getElementById('cedula').value=i.cedula||'';
-    document.getElementById('direccion').value=i.direccion||'';
-    document.getElementById('municipio').value=i.municipio||'';
-    document.getElementById('fechaHora').value=toLocalInput(i.fecha);
-    document.getElementById('duracion').value=i.duracion||'';
-    document.getElementById('operador').value=i.operador||'';
-    document.getElementById('tipoAtencion').value=i.tipo_atencion||'Consulta';
-    document.getElementById('descripcion').value=i.descripcion||'';
+  window.edLL=(id)=>{ const i=interacciones.find(x=>x.id===id); if(!i) return; currentEditingId=id; document.getElementById('formTitleLlamada').textContent='Editar atención telefónica';
+    document.getElementById('paciente').value=i.paciente||''; document.getElementById('telefono').value=i.telefono||''; document.getElementById('cedula').value=i.cedula||''; document.getElementById('direccion').value=i.direccion||''; document.getElementById('municipio').value=i.municipio||''; document.getElementById('fechaHora').value=toLocalInput(i.fecha); document.getElementById('duracion').value=i.duracion||''; document.getElementById('operador').value=i.operador||''; document.getElementById('tipoAtencion').value=i.tipo_atencion||'Consulta'; document.getElementById('descripcion').value=i.descripcion||'';
     setEdadEnForm('edad','edadUnidad','rangoEdadDisplay',i.edad,i.rango_edad);
-    document.getElementById('formLlamadaCard').classList.remove('d-none');
-    document.getElementById('formLlamadaCard').scrollIntoView({behavior:'smooth'});
-  };
-  window.elLL=async(id)=>{
-    if(!confirm('¿Eliminar este registro?')) return;
-    try{ const r=await sb.from('interacciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
-  };
+    document.getElementById('formLlamadaCard').classList.remove('d-none'); document.getElementById('formLlamadaCard').scrollIntoView({behavior:'smooth'}); };
+  window.elLL=async(id)=>{ if(!confirm('¿Eliminar este registro?')) return; try{ const r=await sb.from('interacciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
   document.getElementById('btnCrearNuevoEmergencia').addEventListener('click',()=>{
-    currentEditingEmergId=null; tempInsumosEmerg=[];
-    document.getElementById('emergenciaForm').reset();
-    document.getElementById('emergenciaFormTitle').textContent='Registrar nueva atención';
-    document.getElementById('emergFechaHora').value=nowInput();
-    document.getElementById('emergProfesional').value=(currentUser&&currentUser.user_metadata&&currentUser.user_metadata.full_name)||'';
-    document.getElementById('emergNotasOtro').style.display='none';
-    document.getElementById('listaInsumosEmerg').innerHTML='<small class="text-muted">Sin insumos</small>';
-    document.getElementById('formEmergenciaCard').classList.remove('d-none');
-    actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay');
-    llenarSelectInsumos();
+    currentEditingEmergId=null; tempInsumosEmerg=[]; document.getElementById('emergenciaForm').reset(); document.getElementById('emergenciaFormTitle').textContent='Registrar nueva atención';
+    document.getElementById('emergFechaHora').value=nowInput(); document.getElementById('emergProfesional').value=(currentUser&&currentUser.user_metadata&&currentUser.user_metadata.full_name)||'';
+    document.getElementById('emergNotasOtro').style.display='none'; document.getElementById('listaInsumosEmerg').innerHTML='<small class="text-muted">Sin insumos</small>';
+    document.getElementById('formEmergenciaCard').classList.remove('d-none'); actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay'); llenarSelectInsumos();
   });
   document.getElementById('emergenciaForm').addEventListener('submit',async(e)=>{
     e.preventDefault();
-    const paciente=document.getElementById('emergPaciente').value.trim();
-    const fechaHora=document.getElementById('emergFechaHora').value;
-    const duracion=parseFloat(document.getElementById('emergDuracion').value);
-    const profesional=document.getElementById('emergProfesional').value.trim();
-    const diag=obtenerDiagnostico();
-    if(!paciente||!fechaHora||!profesional||!duracion||!diag){ toast('Complete campos obligatorios (incluido diagnóstico)','error'); return; }
+    const paciente=document.getElementById('emergPaciente').value.trim(), fechaHora=document.getElementById('emergFechaHora').value, duracion=parseFloat(document.getElementById('emergDuracion').value), profesional=document.getElementById('emergProfesional').value.trim(), diag=obtenerDiagnostico();
+    if(!paciente||!fechaHora||!profesional||!duracion||!diag){ toast('Complete campos obligatorios','error'); return; }
     const edadData=leerEdadFormulario('emergEdad','emergEdadUnidad');
     const payload={ paciente, profesional, duracion, notas:diag, fecha:new Date(fechaHora).toISOString(), edad:edadData.edadAnios, rango_edad:edadData.rango, cedula:document.getElementById('emergCedula').value.trim()||null, telefono:document.getElementById('emergTelefono').value.trim()||null, direccion:document.getElementById('emergDireccion').value.trim()||null, municipio:document.getElementById('emergMunicipio').value||null, tipo_atencion:document.getElementById('emergTipo').value.trim()||null, insumos:tempInsumosEmerg };
     try{
       const r=currentEditingEmergId?await sb.from('atenciones').update(payload).eq('id',currentEditingEmergId):await sb.from('atenciones').insert(payload);
       if(r.error) throw r.error;
       if(!currentEditingEmergId&&tempInsumosEmerg.length){
-        for(const it of tempInsumosEmerg){
-          const inv=inventario.find(x=>x.nombre===it.nombre);
-          if(inv){ await sb.from('inventario').update({usado:(Number(inv.usado)||0)+it.cantidad}).eq('id',inv.id); }
-        }
+        for(const it of tempInsumosEmerg){ const inv=inventario.find(x=>x.nombre===it.nombre); if(inv){ await sb.from('inventario').update({usado:(Number(inv.usado)||0)+it.cantidad}).eq('id',inv.id); } }
       }
-      toast(currentEditingEmergId?'Actualizado':'Creado','success');
-      document.getElementById('formEmergenciaCard').classList.add('d-none');
-      currentEditingEmergId=null; tempInsumosEmerg=[];
-      await cargarTodo();
+      toast(currentEditingEmergId?'Actualizado':'Creado','success'); document.getElementById('formEmergenciaCard').classList.add('d-none'); currentEditingEmergId=null; tempInsumosEmerg=[]; await cargarTodo();
     }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edEmerg=(id)=>{
-    const e=emergencias.find(x=>x.id===id); if(!e) return;
-    currentEditingEmergId=id; tempInsumosEmerg=Array.isArray(e.insumos)?[...e.insumos]:[];
-    document.getElementById('emergenciaFormTitle').textContent='Editar atención';
-    document.getElementById('emergPaciente').value=e.paciente||'';
-    document.getElementById('emergCedula').value=e.cedula||'';
-    document.getElementById('emergTelefono').value=e.telefono||'';
-    document.getElementById('emergDireccion').value=e.direccion||'';
-    document.getElementById('emergMunicipio').value=e.municipio||'';
-    document.getElementById('emergFechaHora').value=toLocalInput(e.fecha);
-    document.getElementById('emergDuracion').value=e.duracion||'';
-    document.getElementById('emergProfesional').value=e.profesional||'';
-    document.getElementById('emergTipo').value=e.tipo_atencion||'';
-    setDiagnosticoEnForm(e.notas);
-    setEdadEnForm('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay',e.edad,e.rango_edad);
-    renderInsumosEmerg();
-    document.getElementById('formEmergenciaCard').classList.remove('d-none');
-    document.getElementById('formEmergenciaCard').scrollIntoView({behavior:'smooth'});
-    llenarSelectInsumos();
-  };
-  window.elEmerg=async(id)=>{
-    if(!confirm('¿Eliminar este registro?')) return;
-    try{ const r=await sb.from('atenciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
-  };
+  window.edEmerg=(id)=>{ const e=emergencias.find(x=>x.id===id); if(!e) return; currentEditingEmergId=id; tempInsumosEmerg=Array.isArray(e.insumos)?[...e.insumos]:[];
+    document.getElementById('emergenciaFormTitle').textContent='Editar atención'; document.getElementById('emergPaciente').value=e.paciente||''; document.getElementById('emergCedula').value=e.cedula||''; document.getElementById('emergTelefono').value=e.telefono||''; document.getElementById('emergDireccion').value=e.direccion||''; document.getElementById('emergMunicipio').value=e.municipio||''; document.getElementById('emergFechaHora').value=toLocalInput(e.fecha); document.getElementById('emergDuracion').value=e.duracion||''; document.getElementById('emergProfesional').value=e.profesional||''; document.getElementById('emergTipo').value=e.tipo_atencion||'';
+    setDiagnosticoEnForm(e.notas); setEdadEnForm('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay',e.edad,e.rango_edad); renderInsumosEmerg();
+    document.getElementById('formEmergenciaCard').classList.remove('d-none'); document.getElementById('formEmergenciaCard').scrollIntoView({behavior:'smooth'}); llenarSelectInsumos(); };
+  window.elEmerg=async(id)=>{ if(!confirm('¿Eliminar este registro?')) return; try{ const r=await sb.from('atenciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  document.getElementById('btnNuevoInsumoInventario').addEventListener('click',()=>{
-    currentEditingInvId=null;
-    document.getElementById('insumoForm').reset();
-    document.getElementById('formInsumoCard').classList.remove('d-none');
-    document.getElementById('formInsumoCard').scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('insumoForm').addEventListener('submit',async(e)=>{
-    e.preventDefault();
+  document.getElementById('btnNuevoInsumoInventario').addEventListener('click',()=>{ currentEditingInvId=null; document.getElementById('insumoForm').reset(); document.getElementById('formInsumoCard').classList.remove('d-none'); document.getElementById('formInsumoCard').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('insumoForm').addEventListener('submit',async(e)=>{ e.preventDefault();
     const payload={ nombre:document.getElementById('invNombre').value.trim(), stock:Number(document.getElementById('invStock').value)||0, usado:Number(document.getElementById('invUsado').value)||0, unidad:document.getElementById('invUnidad').value.trim()||'unidad', sede:document.getElementById('invSede').value||null };
     if(!payload.nombre){ toast('Nombre requerido','error'); return; }
-    try{
-      const r=currentEditingInvId?await sb.from('inventario').update(payload).eq('id',currentEditingInvId):await sb.from('inventario').insert(payload);
-      if(r.error) throw r.error;
-      toast(currentEditingInvId?'Actualizado':'Creado','success');
-      document.getElementById('formInsumoCard').classList.add('d-none');
-      currentEditingInvId=null; await cargarTodo();
-    }catch(err){ toast('Error: '+err.message,'error'); }
+    try{ const r=currentEditingInvId?await sb.from('inventario').update(payload).eq('id',currentEditingInvId):await sb.from('inventario').insert(payload); if(r.error) throw r.error; toast(currentEditingInvId?'Actualizado':'Creado','success'); document.getElementById('formInsumoCard').classList.add('d-none'); currentEditingInvId=null; await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edInv=(id)=>{
-    const i=inventario.find(x=>x.id===id); if(!i) return;
-    currentEditingInvId=id;
-    document.getElementById('invNombre').value=i.nombre||'';
-    document.getElementById('invStock').value=i.stock||0;
-    document.getElementById('invUsado').value=i.usado||0;
-    document.getElementById('invUnidad').value=i.unidad||'unidad';
-    document.getElementById('invSede').value=i.sede||'';
-    document.getElementById('formInsumoCard').classList.remove('d-none');
-    document.getElementById('formInsumoCard').scrollIntoView({behavior:'smooth'});
-  };
-  window.elInv=async(id)=>{
-    if(!confirm('¿Eliminar insumo?')) return;
-    try{ const r=await sb.from('inventario').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
-  };
+  window.edInv=(id)=>{ const i=inventario.find(x=>x.id===id); if(!i) return; currentEditingInvId=id; document.getElementById('invNombre').value=i.nombre||''; document.getElementById('invStock').value=i.stock||0; document.getElementById('invUsado').value=i.usado||0; document.getElementById('invUnidad').value=i.unidad||'unidad'; document.getElementById('invSede').value=i.sede||''; document.getElementById('formInsumoCard').classList.remove('d-none'); document.getElementById('formInsumoCard').scrollIntoView({behavior:'smooth'}); };
+  window.elInv=async(id)=>{ if(!confirm('¿Eliminar insumo?')) return; try{ const r=await sb.from('inventario').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  document.getElementById('btnNuevoVehiculo').addEventListener('click',()=>{
-    currentEditingVehId=null; document.getElementById('vehiculoForm').reset();
-    document.getElementById('formVehiculoCard').classList.remove('d-none');
-    document.getElementById('formVehiculoCard').scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('vehiculoForm').addEventListener('submit',async(e)=>{
-    e.preventDefault();
+  document.getElementById('btnNuevoVehiculo').addEventListener('click',()=>{ currentEditingVehId=null; document.getElementById('vehiculoForm').reset(); document.getElementById('formVehiculoCard').classList.remove('d-none'); document.getElementById('formVehiculoCard').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('vehiculoForm').addEventListener('submit',async(e)=>{ e.preventDefault();
     const payload={ ficha_unidad:document.getElementById('vehFicha').value.trim(), sede:document.getElementById('vehSede').value||null, asignacion:document.getElementById('vehAsignacion').value.trim()||null, marca_modelo:document.getElementById('vehMarcaModelo').value.trim()||null, placa:document.getElementById('vehPlaca').value.trim()||null, codigo_aceite:document.getElementById('vehCodAceite').value.trim()||null, cantidad_aceite:document.getElementById('vehCantAceite').value.trim()||null, codigo_filtro_aceite:document.getElementById('vehFiltro').value.trim()||null, codigo_filtro_gasoil:document.getElementById('vehFiltroGasoil').value.trim()||null, codigo_filtro_aire:document.getElementById('vehFiltroAire').value.trim()||null };
     if(!payload.ficha_unidad||!payload.sede){ toast('Ficha y sede requeridos','error'); return; }
-    try{
-      const r=currentEditingVehId?await sb.from('vehiculos').update(payload).eq('id',currentEditingVehId):await sb.from('vehiculos').insert(payload);
-      if(r.error) throw r.error;
-      toast('Guardado','success'); document.getElementById('formVehiculoCard').classList.add('d-none'); currentEditingVehId=null; await cargarTodo();
-    }catch(err){ toast('Error: '+err.message,'error'); }
+    try{ const r=currentEditingVehId?await sb.from('vehiculos').update(payload).eq('id',currentEditingVehId):await sb.from('vehiculos').insert(payload); if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formVehiculoCard').classList.add('d-none'); currentEditingVehId=null; await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edVeh=(id)=>{ const v=vehiculos.find(x=>x.id===id); if(!v) return; currentEditingVehId=id;
-    document.getElementById('vehFicha').value=v.ficha_unidad||''; document.getElementById('vehSede').value=v.sede||''; document.getElementById('vehAsignacion').value=v.asignacion||''; document.getElementById('vehMarcaModelo').value=v.marca_modelo||''; document.getElementById('vehPlaca').value=v.placa||''; document.getElementById('vehCodAceite').value=v.codigo_aceite||''; document.getElementById('vehCantAceite').value=v.cantidad_aceite||''; document.getElementById('vehFiltro').value=v.codigo_filtro_aceite||''; document.getElementById('vehFiltroGasoil').value=v.codigo_filtro_gasoil||''; document.getElementById('vehFiltroAire').value=v.codigo_filtro_aire||'';
-    document.getElementById('formVehiculoCard').classList.remove('d-none'); document.getElementById('formVehiculoCard').scrollIntoView({behavior:'smooth'}); };
+  window.edVeh=(id)=>{ const v=vehiculos.find(x=>x.id===id); if(!v) return; currentEditingVehId=id; document.getElementById('vehFicha').value=v.ficha_unidad||''; document.getElementById('vehSede').value=v.sede||''; document.getElementById('vehAsignacion').value=v.asignacion||''; document.getElementById('vehMarcaModelo').value=v.marca_modelo||''; document.getElementById('vehPlaca').value=v.placa||''; document.getElementById('vehCodAceite').value=v.codigo_aceite||''; document.getElementById('vehCantAceite').value=v.cantidad_aceite||''; document.getElementById('vehFiltro').value=v.codigo_filtro_aceite||''; document.getElementById('vehFiltroGasoil').value=v.codigo_filtro_gasoil||''; document.getElementById('vehFiltroAire').value=v.codigo_filtro_aire||''; document.getElementById('formVehiculoCard').classList.remove('d-none'); document.getElementById('formVehiculoCard').scrollIntoView({behavior:'smooth'}); };
   window.elVeh=async(id)=>{ if(!confirm('¿Eliminar vehículo?')) return; try{ const r=await sb.from('vehiculos').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  document.getElementById('btnNuevoMant').addEventListener('click',()=>{
-    currentEditingMantId=null; document.getElementById('mantenimientoForm').reset();
-    document.getElementById('mantFecha').value=todayInput();
-    document.getElementById('formMantCard').classList.remove('d-none');
-    document.getElementById('formMantCard').scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('mantenimientoForm').addEventListener('submit',async(e)=>{
-    e.preventDefault();
+  document.getElementById('btnNuevoMant').addEventListener('click',()=>{ currentEditingMantId=null; document.getElementById('mantenimientoForm').reset(); document.getElementById('mantFecha').value=todayInput(); document.getElementById('formMantCard').classList.remove('d-none'); document.getElementById('formMantCard').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('mantenimientoForm').addEventListener('submit',async(e)=>{ e.preventDefault();
     const payload={ vehiculo_id:document.getElementById('mantVehiculo').value, fecha:document.getElementById('mantFecha').value, km_actual:Number(document.getElementById('mantKm').value)||null, proximo_cambio:Number(document.getElementById('mantProx').value)||null, descripcion_producto:document.getElementById('mantProducto').value.trim()||null, marca:document.getElementById('mantMarca').value.trim()||null, observaciones:document.getElementById('mantObs').value.trim()||null };
     if(!payload.vehiculo_id||!payload.fecha){ toast('Vehículo y fecha requeridos','error'); return; }
-    try{
-      const r=currentEditingMantId?await sb.from('registro_mantenimiento').update(payload).eq('id',currentEditingMantId):await sb.from('registro_mantenimiento').insert(payload);
-      if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formMantCard').classList.add('d-none'); currentEditingMantId=null; await cargarTodo();
-    }catch(err){ toast('Error: '+err.message,'error'); }
+    try{ const r=currentEditingMantId?await sb.from('registro_mantenimiento').update(payload).eq('id',currentEditingMantId):await sb.from('registro_mantenimiento').insert(payload); if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formMantCard').classList.add('d-none'); currentEditingMantId=null; await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edMant=(id)=>{ const m=mantenimientos.find(x=>x.id===id); if(!m) return; currentEditingMantId=id;
-    document.getElementById('mantVehiculo').value=m.vehiculo_id||''; document.getElementById('mantFecha').value=m.fecha||''; document.getElementById('mantKm').value=m.km_actual||''; document.getElementById('mantProx').value=m.proximo_cambio||''; document.getElementById('mantProducto').value=m.descripcion_producto||''; document.getElementById('mantMarca').value=m.marca||''; document.getElementById('mantObs').value=m.observaciones||'';
-    document.getElementById('formMantCard').classList.remove('d-none'); document.getElementById('formMantCard').scrollIntoView({behavior:'smooth'}); };
+  window.edMant=(id)=>{ const m=mantenimientos.find(x=>x.id===id); if(!m) return; currentEditingMantId=id; document.getElementById('mantVehiculo').value=m.vehiculo_id||''; document.getElementById('mantFecha').value=m.fecha||''; document.getElementById('mantKm').value=m.km_actual||''; document.getElementById('mantProx').value=m.proximo_cambio||''; document.getElementById('mantProducto').value=m.descripcion_producto||''; document.getElementById('mantMarca').value=m.marca||''; document.getElementById('mantObs').value=m.observaciones||''; document.getElementById('formMantCard').classList.remove('d-none'); document.getElementById('formMantCard').scrollIntoView({behavior:'smooth'}); };
   window.elMant=async(id)=>{ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('registro_mantenimiento').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  document.getElementById('btnNuevoComb').addEventListener('click',()=>{
-    currentEditingCombId=null; document.getElementById('combustibleForm').reset();
-    document.getElementById('combFecha').value=todayInput();
-    document.getElementById('formCombCard').classList.remove('d-none');
-    document.getElementById('formCombCard').scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('combustibleForm').addEventListener('submit',async(e)=>{
-    e.preventDefault();
+  document.getElementById('btnNuevoComb').addEventListener('click',()=>{ currentEditingCombId=null; document.getElementById('combustibleForm').reset(); document.getElementById('combFecha').value=todayInput(); document.getElementById('formCombCard').classList.remove('d-none'); document.getElementById('formCombCard').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('combustibleForm').addEventListener('submit',async(e)=>{ e.preventDefault();
     const payload={ vehiculo_id:document.getElementById('combVehiculo').value, fecha:document.getElementById('combFecha').value, km_actual:Number(document.getElementById('combKm').value)||null, tipo_combustible:document.getElementById('combTipo').value.trim()||null, litros:Number(document.getElementById('combLitros').value)||null, estacion:document.getElementById('combEstacion').value.trim()||null, monto_bs:Number(document.getElementById('combMontoBs').value)||null, monto_usd:Number(document.getElementById('combMontoUsd').value)||null, responsable:document.getElementById('combResp').value.trim()||null };
     if(!payload.vehiculo_id||!payload.fecha){ toast('Vehículo y fecha requeridos','error'); return; }
-    try{
-      const r=currentEditingCombId?await sb.from('carga_combustible').update(payload).eq('id',currentEditingCombId):await sb.from('carga_combustible').insert(payload);
-      if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formCombCard').classList.add('d-none'); currentEditingCombId=null; await cargarTodo();
-    }catch(err){ toast('Error: '+err.message,'error'); }
+    try{ const r=currentEditingCombId?await sb.from('carga_combustible').update(payload).eq('id',currentEditingCombId):await sb.from('carga_combustible').insert(payload); if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formCombCard').classList.add('d-none'); currentEditingCombId=null; await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edComb=(id)=>{ const c=combustibles.find(x=>x.id===id); if(!c) return; currentEditingCombId=id;
-    document.getElementById('combVehiculo').value=c.vehiculo_id||''; document.getElementById('combFecha').value=c.fecha||''; document.getElementById('combKm').value=c.km_actual||''; document.getElementById('combTipo').value=c.tipo_combustible||''; document.getElementById('combLitros').value=c.litros||''; document.getElementById('combEstacion').value=c.estacion||''; document.getElementById('combMontoBs').value=c.monto_bs||''; document.getElementById('combMontoUsd').value=c.monto_usd||''; document.getElementById('combResp').value=c.responsable||'';
-    document.getElementById('formCombCard').classList.remove('d-none'); document.getElementById('formCombCard').scrollIntoView({behavior:'smooth'}); };
+  window.edComb=(id)=>{ const c=combustibles.find(x=>x.id===id); if(!c) return; currentEditingCombId=id; document.getElementById('combVehiculo').value=c.vehiculo_id||''; document.getElementById('combFecha').value=c.fecha||''; document.getElementById('combKm').value=c.km_actual||''; document.getElementById('combTipo').value=c.tipo_combustible||''; document.getElementById('combLitros').value=c.litros||''; document.getElementById('combEstacion').value=c.estacion||''; document.getElementById('combMontoBs').value=c.monto_bs||''; document.getElementById('combMontoUsd').value=c.monto_usd||''; document.getElementById('combResp').value=c.responsable||''; document.getElementById('formCombCard').classList.remove('d-none'); document.getElementById('formCombCard').scrollIntoView({behavior:'smooth'}); };
   window.elComb=async(id)=>{ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('carga_combustible').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  document.getElementById('btnNuevoGuardia').addEventListener('click',()=>{
-    currentEditingGuardiaId=null; document.getElementById('guardiaForm').reset();
-    document.getElementById('guardiaFecha').value=todayInput();
-    document.getElementById('formGuardiaCard').classList.remove('d-none');
-    document.getElementById('formGuardiaCard').scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('guardiaForm').addEventListener('submit',async(e)=>{
-    e.preventDefault();
+  document.getElementById('btnNuevoGuardia').addEventListener('click',()=>{ currentEditingGuardiaId=null; document.getElementById('guardiaForm').reset(); document.getElementById('guardiaFecha').value=todayInput(); document.getElementById('formGuardiaCard').classList.remove('d-none'); document.getElementById('formGuardiaCard').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('guardiaForm').addEventListener('submit',async(e)=>{ e.preventDefault();
     const payload={ vehiculo_id:document.getElementById('guardiaVehiculo').value, fecha:document.getElementById('guardiaFecha').value, hora:document.getElementById('guardiaHora').value||null, km_entrega:Number(document.getElementById('guardiaKmEnt').value)||null, km_recibe:Number(document.getElementById('guardiaKmRec').value)||null, gasolina:document.getElementById('guardiaGas').value||null, aceite_motor:document.getElementById('guardiaAceite').value||null, aceite_hidraulico:document.getElementById('guardiaHid').value||null, refrigerante:document.getElementById('guardiaRef').value||null, observaciones:document.getElementById('guardiaObs').value.trim()||null, conductor_entrega:document.getElementById('guardiaEnt').value.trim()||null, conductor_recibe:document.getElementById('guardiaRec').value.trim()||null, coordinador:document.getElementById('guardiaCoord').value.trim()||null };
     if(!payload.vehiculo_id||!payload.fecha){ toast('Vehículo y fecha requeridos','error'); return; }
-    try{
-      const r=currentEditingGuardiaId?await sb.from('entrega_guardia').update(payload).eq('id',currentEditingGuardiaId):await sb.from('entrega_guardia').insert(payload);
-      if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formGuardiaCard').classList.add('d-none'); currentEditingGuardiaId=null; await cargarTodo();
-    }catch(err){ toast('Error: '+err.message,'error'); }
+    try{ const r=currentEditingGuardiaId?await sb.from('entrega_guardia').update(payload).eq('id',currentEditingGuardiaId):await sb.from('entrega_guardia').insert(payload); if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formGuardiaCard').classList.add('d-none'); currentEditingGuardiaId=null; await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edGuardia=(id)=>{ const g=guardias.find(x=>x.id===id); if(!g) return; currentEditingGuardiaId=id;
-    document.getElementById('guardiaVehiculo').value=g.vehiculo_id||''; document.getElementById('guardiaFecha').value=g.fecha||''; document.getElementById('guardiaHora').value=g.hora||''; document.getElementById('guardiaKmEnt').value=g.km_entrega||''; document.getElementById('guardiaKmRec').value=g.km_recibe||''; document.getElementById('guardiaGas').value=g.gasolina||'FULL'; document.getElementById('guardiaAceite').value=g.aceite_motor||'FULL'; document.getElementById('guardiaHid').value=g.aceite_hidraulico||'FULL'; document.getElementById('guardiaRef').value=g.refrigerante||'FULL'; document.getElementById('guardiaObs').value=g.observaciones||''; document.getElementById('guardiaEnt').value=g.conductor_entrega||''; document.getElementById('guardiaRec').value=g.conductor_recibe||''; document.getElementById('guardiaCoord').value=g.coordinador||'';
-    document.getElementById('formGuardiaCard').classList.remove('d-none'); document.getElementById('formGuardiaCard').scrollIntoView({behavior:'smooth'}); };
+  window.edGuardia=(id)=>{ const g=guardias.find(x=>x.id===id); if(!g) return; currentEditingGuardiaId=id; document.getElementById('guardiaVehiculo').value=g.vehiculo_id||''; document.getElementById('guardiaFecha').value=g.fecha||''; document.getElementById('guardiaHora').value=g.hora||''; document.getElementById('guardiaKmEnt').value=g.km_entrega||''; document.getElementById('guardiaKmRec').value=g.km_recibe||''; document.getElementById('guardiaGas').value=g.gasolina||'FULL'; document.getElementById('guardiaAceite').value=g.aceite_motor||'FULL'; document.getElementById('guardiaHid').value=g.aceite_hidraulico||'FULL'; document.getElementById('guardiaRef').value=g.refrigerante||'FULL'; document.getElementById('guardiaObs').value=g.observaciones||''; document.getElementById('guardiaEnt').value=g.conductor_entrega||''; document.getElementById('guardiaRec').value=g.conductor_recibe||''; document.getElementById('guardiaCoord').value=g.coordinador||''; document.getElementById('formGuardiaCard').classList.remove('d-none'); document.getElementById('formGuardiaCard').scrollIntoView({behavior:'smooth'}); };
   window.elGuardia=async(id)=>{ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('entrega_guardia').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  document.getElementById('btnNuevoInvVeh').addEventListener('click',()=>{
-    currentEditingInvVehId=null; document.getElementById('invVehiculoForm').reset();
-    document.getElementById('invVehFecha').value=todayInput();
-    document.getElementById('formInvVehCard').classList.remove('d-none');
-    document.getElementById('formInvVehCard').scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('invVehiculoForm').addEventListener('submit',async(e)=>{
-    e.preventDefault();
+  document.getElementById('btnNuevoInvVeh').addEventListener('click',()=>{ currentEditingInvVehId=null; document.getElementById('invVehiculoForm').reset(); document.getElementById('invVehFecha').value=todayInput(); document.getElementById('formInvVehCard').classList.remove('d-none'); document.getElementById('formInvVehCard').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('invVehiculoForm').addEventListener('submit',async(e)=>{ e.preventDefault();
     const payload={ vehiculo_id:document.getElementById('invVehVehiculo').value, fecha:document.getElementById('invVehFecha').value, hora:document.getElementById('invVehHora').value||null, km_actual:Number(document.getElementById('invVehKm').value)||null, bateria:Number(document.getElementById('i_bateria').value)||0, aceite_motor:Number(document.getElementById('i_aceite').value)||0, aceite_hidraulico:Number(document.getElementById('i_hidraulico').value)||0, refrigerante:Number(document.getElementById('i_refri').value)||0, liga_frenos:Number(document.getElementById('i_liga').value)||0, pa_coctelera:Number(document.getElementById('i_pa').value)||0, aire_acondicionado:Number(document.getElementById('i_aire').value)||0, triangulo:Number(document.getElementById('i_triangulo').value)||0, gato:Number(document.getElementById('i_gato').value)||0, llave_cruz:Number(document.getElementById('i_llave').value)||0, camilla_impacto:Number(document.getElementById('i_camilla_imp').value)||0, camilla_raqui:Number(document.getElementById('i_camilla_raq').value)||0, silla_ruedas:Number(document.getElementById('i_silla').value)||0, bombona_oxigeno:Number(document.getElementById('i_oxigeno').value)||0, observaciones:document.getElementById('invVehObs').value.trim()||null, conductor_entrega:document.getElementById('invVehEnt').value.trim()||null, conductor_recibe:document.getElementById('invVehRec').value.trim()||null, coordinador:document.getElementById('invVehCoord').value.trim()||null };
     if(!payload.vehiculo_id||!payload.fecha){ toast('Vehículo y fecha requeridos','error'); return; }
-    try{
-      const r=currentEditingInvVehId?await sb.from('inventario_vehiculo').update(payload).eq('id',currentEditingInvVehId):await sb.from('inventario_vehiculo').insert(payload);
-      if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formInvVehCard').classList.add('d-none'); currentEditingInvVehId=null; await cargarTodo();
-    }catch(err){ toast('Error: '+err.message,'error'); }
+    try{ const r=currentEditingInvVehId?await sb.from('inventario_vehiculo').update(payload).eq('id',currentEditingInvVehId):await sb.from('inventario_vehiculo').insert(payload); if(r.error) throw r.error; toast('Guardado','success'); document.getElementById('formInvVehCard').classList.add('d-none'); currentEditingInvVehId=null; await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
   });
-  window.edInvVeh=(id)=>{ const i=invVehiculos.find(x=>x.id===id); if(!i) return; currentEditingInvVehId=id;
-    document.getElementById('invVehVehiculo').value=i.vehiculo_id||''; document.getElementById('invVehFecha').value=i.fecha||''; document.getElementById('invVehHora').value=i.hora||''; document.getElementById('invVehKm').value=i.km_actual||''; ['bateria','aceite','hidraulico','refri','liga','pa','aire','triangulo','gato','llave','camilla_imp','camilla_raq','silla','oxigeno'].forEach(k=>{ const el=document.getElementById('i_'+k); if(el){ const v=i[k==='bateria'?'bateria':k==='aceite'?'aceite_motor':k==='hidraulico'?'aceite_hidraulico':k==='refri'?'refrigerante':k==='liga'?'liga_frenos':k==='pa'?'pa_coctelera':k==='aire'?'aire_acondicionado':k==='triangulo'?'triangulo':k==='gato'?'gato':k==='llave'?'llave_cruz':k==='camilla_imp'?'camilla_impacto':k==='camilla_raq'?'camilla_raqui':k==='silla'?'silla_ruedas':k==='oxigeno'?'bombona_oxigeno':k]; el.value=v==null?1:v; } });
-    document.getElementById('invVehObs').value=i.observaciones||''; document.getElementById('invVehEnt').value=i.conductor_entrega||''; document.getElementById('invVehRec').value=i.conductor_recibe||''; document.getElementById('invVehCoord').value=i.coordinador||'';
-    document.getElementById('formInvVehCard').classList.remove('d-none'); document.getElementById('formInvVehCard').scrollIntoView({behavior:'smooth'}); };
+  window.edInvVeh=(id)=>{ const i=invVehiculos.find(x=>x.id===id); if(!i) return; currentEditingInvVehId=id; document.getElementById('invVehVehiculo').value=i.vehiculo_id||''; document.getElementById('invVehFecha').value=i.fecha||''; document.getElementById('invVehHora').value=i.hora||''; document.getElementById('invVehKm').value=i.km_actual||''; ['bateria','aceite','hidraulico','refri','liga','pa','aire','triangulo','gato','llave','camilla_imp','camilla_raq','silla','oxigeno'].forEach(k=>{ const el=document.getElementById('i_'+k); if(el){ const v=i[k==='bateria'?'bateria':k==='aceite'?'aceite_motor':k==='hidraulico'?'aceite_hidraulico':k==='refri'?'refrigerante':k==='liga'?'liga_frenos':k==='pa'?'pa_coctelera':k==='aire'?'aire_acondicionado':k==='triangulo'?'triangulo':k==='gato'?'gato':k==='llave'?'llave_cruz':k==='camilla_imp'?'camilla_impacto':k==='camilla_raq'?'camilla_raqui':k==='silla'?'silla_ruedas':k==='oxigeno'?'bombona_oxigeno':k]; el.value=v==null?1:v; } }); document.getElementById('invVehObs').value=i.observaciones||''; document.getElementById('invVehEnt').value=i.conductor_entrega||''; document.getElementById('invVehRec').value=i.conductor_recibe||''; document.getElementById('invVehCoord').value=i.coordinador||''; document.getElementById('formInvVehCard').classList.remove('d-none'); document.getElementById('formInvVehCard').scrollIntoView({behavior:'smooth'}); };
   window.elInvVeh=async(id)=>{ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('inventario_vehiculo').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado','success'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); } };
 
-  window.agregarInsumoEmerg=()=>{
-    const sel=document.getElementById('selectInsumoEmerg'); const nombre=sel.value;
-    const cantidad=Number(document.getElementById('cantidadInsumoEmerg').value)||1;
-    if(!nombre){ toast('Seleccione insumo','error'); return; }
-    const existing=tempInsumosEmerg.find(x=>x.nombre===nombre);
-    if(existing) existing.cantidad+=cantidad; else tempInsumosEmerg.push({nombre,cantidad});
-    document.getElementById('cantidadInsumoEmerg').value=1;
-    renderInsumosEmerg();
-  };
-  window.renderInsumosEmerg=()=>{
-    const cont=document.getElementById('listaInsumosEmerg');
-    if(!tempInsumosEmerg.length){ cont.innerHTML='<small class="text-muted">Sin insumos</small>'; return; }
-    cont.innerHTML=tempInsumosEmerg.map((x,i)=>'<span class="badge bg-primary">'+esc(x.nombre)+' ('+x.cantidad+') <button type="button" class="btn-close btn-close-white ms-1" style="font-size:0.5rem;" onclick="quitarInsumoEmerg('+i+')"></button></span>').join(' ');
-  };
+  window.agregarInsumoEmerg=()=>{ const sel=document.getElementById('selectInsumoEmerg'); const nombre=sel.value; const cantidad=Number(document.getElementById('cantidadInsumoEmerg').value)||1; if(!nombre){ toast('Seleccione insumo','error'); return; } const existing=tempInsumosEmerg.find(x=>x.nombre===nombre); if(existing) existing.cantidad+=cantidad; else tempInsumosEmerg.push({nombre,cantidad}); document.getElementById('cantidadInsumoEmerg').value=1; renderInsumosEmerg(); };
+  window.renderInsumosEmerg=()=>{ const cont=document.getElementById('listaInsumosEmerg'); if(!tempInsumosEmerg.length){ cont.innerHTML='<small class="text-muted">Sin insumos</small>'; return; } cont.innerHTML=tempInsumosEmerg.map((x,i)=>'<span class="badge bg-primary">'+esc(x.nombre)+' ('+x.cantidad+') <button type="button" class="btn-close btn-close-white ms-1" style="font-size:0.5rem;" onclick="quitarInsumoEmerg('+i+')"></button></span>').join(' '); };
   window.quitarInsumoEmerg=(i)=>{ tempInsumosEmerg.splice(i,1); renderInsumosEmerg(); };
 
   document.getElementById('btnGlobalPrint').addEventListener('click',(e)=>{ e.stopPropagation(); document.getElementById('printDropdownMenu').classList.toggle('show'); });
@@ -1453,112 +1307,49 @@ function setupCRUDHandlers(){
   document.getElementById('btnPrintAnalisis').addEventListener('click',()=>imprimirModulo('analisis'));
 }
 
-// ============================================================
-// INFORMES IMPRIMIBLES CON KPIS
-// ============================================================
-function setupPrintButtons(){
-  document.querySelectorAll('.print-dropdown-item').forEach(btn=>{
-    btn.addEventListener('click',()=>{ imprimirModulo(btn.dataset.mod); document.getElementById('printDropdownMenu').classList.remove('show'); });
-  });
-}
-function kpiCardHTML(label,value,color){
-  return '<div style="flex:1;min-width:140px;padding:10px 12px;border-left:5px solid '+color+';background:#f8fafc;border-radius:8px;">'
-    +'<div style="font-size:1.5rem;font-weight:700;color:'+color+';">'+value+'</div>'
-    +'<div style="font-size:.75rem;color:#475569;">'+label+'</div></div>';
-}
+// INFORMES
+function setupPrintButtons(){ document.querySelectorAll('.print-dropdown-item').forEach(btn=>{ btn.addEventListener('click',()=>{ imprimirModulo(btn.dataset.mod); document.getElementById('printDropdownMenu').classList.remove('show'); }); }); }
+function kpiCardHTML(label,value,color){ return '<div style="flex:1;min-width:140px;padding:10px 12px;border-left:5px solid '+color+';background:#f8fafc;border-radius:8px;"><div style="font-size:1.5rem;font-weight:700;color:'+color+';">'+value+'</div><div style="font-size:.75rem;color:#475569;">'+label+'</div></div>'; }
 function imprimirModulo(mod){
   let titulo='Reporte',kpis=[],columnas=[],filas=[],filtros='';
   if(mod==='llamadas'){
-    const fl=filtLL();
-    titulo='Reporte de Llamadas';
-    const total=fl.length, dur=fl.reduce((s,x)=>s+(Number(x.duracion)||0),0), prom=total?(dur/total).toFixed(1):'0';
-    const urg=fl.filter(x=>x.tipo_atencion==='Urgencia').length, con=fl.filter(x=>x.tipo_atencion==='Consulta').length;
-    const ops={}; fl.forEach(x=>{ if(x.operador) ops[x.operador]=(ops[x.operador]||0)+1; });
-    const topOp=Object.entries(ops).sort((a,b)=>b[1]-a[1])[0];
-    kpis=[kpiCardHTML('Total',total,'#1e88e5'),kpiCardHTML('Dur. promedio (min)',prom,'#2e7d64'),kpiCardHTML('Urgencias',urg,'#c0392b'),kpiCardHTML('Consultas',con,'#0b5e7e'),kpiCardHTML('Top operador',topOp?esc(topOp[0]):'—','#e67e22')];
-    columnas=['Fecha/Hora','Paciente','Edad','Rango','Cédula','Teléfono','Dur.','Tipo','Operador','Municipio'];
-    filas=fl.map(x=>[formatLocalDateTime(x.fecha),x.paciente,x.edad||'—',x.rango_edad||'—',x.cedula||'—',x.telefono,x.duracion,x.tipo_atencion,x.operador,x.municipio||'—']);
-    const sedeF=document.getElementById('filterSede');
-    filtros='Sede: '+(sedeF?sedeF.value:'todas');
+    const fl=filtLL(); titulo='Reporte de Llamadas'; const total=fl.length, dur=fl.reduce((s,x)=>s+(Number(x.duracion)||0),0), prom=total?(dur/total).toFixed(1):'0';
+    const urg=fl.filter(x=>x.tipo_atencion==='Urgencia').length, con=fl.filter(x=>x.tipo_atencion==='Consulta').length; const ops={}; fl.forEach(x=>{ if(x.operador) ops[x.operador]=(ops[x.operador]||0)+1; }); const topOp=Object.entries(ops).sort((a,b)=>b[1]-a[1])[0];
+    kpis=[kpiCardHTML('Total',total,'#1e88e5'),kpiCardHTML('Dur. promedio',prom+'m','#2e7d64'),kpiCardHTML('Urgencias',urg,'#c0392b'),kpiCardHTML('Consultas',con,'#0b5e7e'),kpiCardHTML('Top operador',topOp?esc(topOp[0]):'—','#e67e22')];
+    columnas=['Fecha/Hora','Paciente','Edad','Rango','Cédula','Teléfono','Dur.','Tipo','Operador','Municipio']; filas=fl.map(x=>[formatLocalDateTime(x.fecha),x.paciente,x.edad||'—',x.rango_edad||'—',x.cedula||'—',x.telefono,x.duracion,x.tipo_atencion,x.operador,x.municipio||'—']);
+    const sedeF=document.getElementById('filterSede'); filtros='Sede: '+(sedeF?sedeF.value:'todas');
   } else if(mod==='atenciones'){
-    const fl=filtEm();
-    titulo='Reporte de Atenciones';
-    const total=fl.length, dur=fl.reduce((s,x)=>s+(Number(x.duracion)||0),0), prom=total?(dur/total).toFixed(1):'0';
-    let totalIns=0; fl.forEach(x=>{ if(Array.isArray(x.insumos)) x.insumos.forEach(i=>totalIns+=Number(i.cantidad)||0); });
-    const pat={}; fl.forEach(x=>{ if(x.notas) pat[x.notas]=(pat[x.notas]||0)+1; });
-    const topPat=Object.entries(pat).sort((a,b)=>b[1]-a[1])[0];
-    const rangos={}; fl.forEach(x=>{ const r=x.rango_edad||'—'; rangos[r]=(rangos[r]||0)+1; });
+    const fl=filtEm(); titulo='Reporte de Atenciones'; const total=fl.length, dur=fl.reduce((s,x)=>s+(Number(x.duracion)||0),0), prom=total?(dur/total).toFixed(1):'0'; let totalIns=0; fl.forEach(x=>{ if(Array.isArray(x.insumos)) x.insumos.forEach(i=>totalIns+=Number(i.cantidad)||0); });
+    const pat={}; fl.forEach(x=>{ if(x.notas) pat[x.notas]=(pat[x.notas]||0)+1; }); const topPat=Object.entries(pat).sort((a,b)=>b[1]-a[1])[0]; const rangos={}; fl.forEach(x=>{ const r=x.rango_edad||'—'; rangos[r]=(rangos[r]||0)+1; });
     const rn=rangos['RN']||0, lact=rangos['Lactante']||0, mayor=rangos['Adulto mayor']||0;
-    kpis=[kpiCardHTML('Total',total,'#e67e22'),kpiCardHTML('Dur. promedio (min)',prom,'#2e7d64'),kpiCardHTML('Insumos usados',totalIns,'#c44536'),kpiCardHTML('Top diagnóstico',topPat?esc(topPat[0].slice(0,25)):'—','#6c5ce7'),kpiCardHTML('RN / Lact / A.Mayor',rn+' / '+lact+' / '+mayor,'#0b5e7e')];
-    columnas=['Fecha/Hora','Paciente','Edad','Rango','Cédula','Profesional','Tipo','Dur.','Municipio','Diagnóstico','Insumos'];
-    filas=fl.map(x=>[formatLocalDateTime(x.fecha),x.paciente,x.edad||'—',x.rango_edad||'—',x.cedula||'—',x.profesional,x.tipo_atencion||'—',x.duracion,x.municipio||'—',x.notas||'—',Array.isArray(x.insumos)?x.insumos.map(i=>i.nombre+'('+i.cantidad+')').join(', '):'—']);
-    const sedeF=document.getElementById('filtroEmergenciaSede');
-    filtros='Sede: '+(sedeF?sedeF.value:'todas');
+    kpis=[kpiCardHTML('Total',total,'#e67e22'),kpiCardHTML('Dur. promedio',prom+'m','#2e7d64'),kpiCardHTML('Insumos usados',totalIns,'#c44536'),kpiCardHTML('Top diagnóstico',topPat?esc(topPat[0].slice(0,25)):'—','#6c5ce7'),kpiCardHTML('RN/Lact/A.Mayor',rn+'/'+lact+'/'+mayor,'#0b5e7e')];
+    columnas=['Fecha/Hora','Paciente','Edad','Rango','Cédula','Profesional','Tipo','Dur.','Municipio','Diagnóstico','Insumos']; filas=fl.map(x=>[formatLocalDateTime(x.fecha),x.paciente,x.edad||'—',x.rango_edad||'—',x.cedula||'—',x.profesional,x.tipo_atencion||'—',x.duracion,x.municipio||'—',x.notas||'—',Array.isArray(x.insumos)?x.insumos.map(i=>i.nombre+'('+i.cantidad+')').join(', '):'—']);
+    const sedeF=document.getElementById('filtroEmergenciaSede'); filtros='Sede: '+(sedeF?sedeF.value:'todas');
   } else if(mod==='inventario'){
-    const sedeF=document.getElementById('filterInventarioSede'); const sede=sedeF?sedeF.value:'todas';
-    const lista=inventario.filter(i=>sede==='todas'||i.sede===sede);
-    titulo='Reporte de Inventario';
-    let agot=0,bajo=0,totalUsado=0,totalDisp=0;
-    lista.forEach(i=>{ const disp=(Number(i.stock)||0)-(Number(i.usado)||0); totalDisp+=disp; totalUsado+=Number(i.usado)||0; if(disp<=0) agot++; else if(disp<(Number(i.stock)*0.2)) bajo++; });
+    const sedeF=document.getElementById('filterInventarioSede'); const sede=sedeF?sedeF.value:'todas'; const lista=inventario.filter(i=>sede==='todas'||i.sede===sede); titulo='Reporte de Inventario';
+    let agot=0,bajo=0,totalUsado=0,totalDisp=0; lista.forEach(i=>{ const disp=(Number(i.stock)||0)-(Number(i.usado)||0); totalDisp+=disp; totalUsado+=Number(i.usado)||0; if(disp<=0) agot++; else if(disp<(Number(i.stock)*0.2)) bajo++; });
     kpis=[kpiCardHTML('Total insumos',lista.length,'#0b5e7e'),kpiCardHTML('Agotados',agot,'#c0392b'),kpiCardHTML('Stock bajo',bajo,'#f39c12'),kpiCardHTML('Total usado',totalUsado,'#c44536'),kpiCardHTML('Disponible',totalDisp,'#27ae60')];
-    columnas=['Insumo','Stock','Unidad','Usado','Disponible','Sede','Estado'];
-    filas=lista.map(i=>{ const disp=(Number(i.stock)||0)-(Number(i.usado)||0); const estado=disp<=0?'AGOTADO':(disp<(Number(i.stock)*0.2)?'BAJO':'OK'); return [i.nombre,i.stock,i.unidad||'—',i.usado||0,disp,i.sede||'—',estado]; });
-    filtros='Sede: '+sede;
+    columnas=['Insumo','Stock','Unidad','Usado','Disponible','Sede','Estado']; filas=lista.map(i=>{ const disp=(Number(i.stock)||0)-(Number(i.usado)||0); const estado=disp<=0?'AGOTADO':(disp<(Number(i.stock)*0.2)?'BAJO':'OK'); return [i.nombre,i.stock,i.unidad||'—',i.usado||0,disp,i.sede||'—',estado]; }); filtros='Sede: '+sede;
   } else if(mod==='vehiculos'){
-    const sedeF=document.getElementById('filterVehiculoSede'); const sede=sedeF?sedeF.value:'todas';
-    const lista=vehiculos.filter(v=>sede==='todas'||v.sede===sede);
-    titulo='Reporte de Vehículos';
-    const conMant=new Set(mantenimientos.map(m=>m.vehiculo_id)).size;
-    const conComb=new Set(combustibles.map(c=>c.vehiculo_id)).size;
-    const conGuard=new Set(guardias.map(g=>g.vehiculo_id)).size;
-    kpis=[kpiCardHTML('Total',lista.length,'#0b5e7e'),kpiCardHTML('Con mantenimiento',conMant,'#e74c3c'),kpiCardHTML('Con combustible',conComb,'#f1c40f'),kpiCardHTML('Con guardia',conGuard,'#2ecc71'),kpiCardHTML('Total mant.',mantenimientos.length,'#6c5ce7')];
-    columnas=['Ficha','Sede','Asignación','Marca/Modelo','Placa','Últ. mant.','Últ. comb.'];
-    filas=lista.map(v=>{ const m=mantenimientos.filter(x=>x.vehiculo_id===v.id).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))[0]; const c=combustibles.filter(x=>x.vehiculo_id===v.id).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))[0]; return [v.ficha_unidad,v.sede||'—',v.asignacion||'—',v.marca_modelo||'—',v.placa||'—',m?m.fecha:'—',c?c.fecha:'—']; });
-    filtros='Sede: '+sede;
+    const sedeF=document.getElementById('filterVehiculoSede'); const sede=sedeF?sedeF.value:'todas'; const lista=vehiculos.filter(v=>sede==='todas'||v.sede===sede); titulo='Reporte de Vehículos';
+    const conMant=new Set(mantenimientos.map(m=>m.vehiculo_id)).size; const conComb=new Set(combustibles.map(c=>c.vehiculo_id)).size; const conGuard=new Set(guardias.map(g=>g.vehiculo_id)).size;
+    kpis=[kpiCardHTML('Total',lista.length,'#0b5e7e'),kpiCardHTML('Con mant.',conMant,'#e74c3c'),kpiCardHTML('Con comb.',conComb,'#f1c40f'),kpiCardHTML('Con guardia',conGuard,'#2ecc71'),kpiCardHTML('Total mant.',mantenimientos.length,'#6c5ce7')];
+    columnas=['Ficha','Sede','Asignación','Marca/Modelo','Placa','Últ. mant.','Últ. comb.']; filas=lista.map(v=>{ const m=mantenimientos.filter(x=>x.vehiculo_id===v.id).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))[0]; const c=combustibles.filter(x=>x.vehiculo_id===v.id).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))[0]; return [v.ficha_unidad,v.sede||'—',v.asignacion||'—',v.marca_modelo||'—',v.placa||'—',m?m.fecha:'—',c?c.fecha:'—']; }); filtros='Sede: '+sede;
   } else if(mod==='analisis'){
-    const sedeF=document.getElementById('analisisSede'); const sede=sedeF?sedeF.value:'todas';
-    const filL=interacciones.filter(i=>sede==='todas'||i.municipio===sede);
-    const filE=emergencias.filter(e=>sede==='todas'||e.municipio===sede);
-    const all=filL.concat(filE);
-    titulo='Reporte de Análisis';
-    const total=all.length, dur=all.reduce((s,x)=>s+(Number(x.duracion)||0),0), prom=total?(dur/total).toFixed(1):'0';
-    let totalIns=0; filE.forEach(e=>{ if(Array.isArray(e.insumos)) e.insumos.forEach(i=>totalIns+=Number(i.cantidad)||0); });
-    const hourCounts={}; all.forEach(x=>{ const h=new Date(x.fecha).getHours(); if(!isNaN(h)) hourCounts[h]=(hourCounts[h]||0)+1; });
-    let peakHour='--',peakCount=0; for(const h in hourCounts){ if(hourCounts[h]>peakCount){ peakCount=hourCounts[h]; peakHour=h+':00'; } }
-    const pat={}; filE.forEach(e=>{ if(e.notas) pat[e.notas]=(pat[e.notas]||0)+1; });
-    const topPat=Object.entries(pat).sort((a,b)=>b[1]-a[1])[0];
-    kpis=[kpiCardHTML('Total registros',total,'#0b5e7e'),kpiCardHTML('Llamadas',filL.length,'#1e88e5'),kpiCardHTML('Atenciones',filE.length,'#e67e22'),kpiCardHTML('Dur. promedio (min)',prom,'#2e7d64'),kpiCardHTML('Insumos usados',totalIns,'#c44536'),kpiCardHTML('Hora pico',peakHour+' ('+peakCount+')','#6c5ce7'),kpiCardHTML('Top patología',topPat?esc(topPat[0].slice(0,25)):'—','#8e44ad')];
-    columnas=['Métrica','Valor'];
-    filas=[['Total registros',total],['Total llamadas',filL.length],['Total atenciones',filE.length],['Duración promedio',prom+' min'],['Insumos usados',totalIns],['Hora pico',peakHour+' ('+peakCount+')'],['Top patología',topPat?topPat[0]+' ('+topPat[1]+')':'—']];
-    filtros='Sede: '+sede;
+    const sedeF=document.getElementById('analisisSede'); const sede=sedeF?sedeF.value:'todas'; const filL=interacciones.filter(i=>sede==='todas'||i.municipio===sede); const filE=emergencias.filter(e=>sede==='todas'||e.municipio===sede); const all=filL.concat(filE); titulo='Reporte de Análisis';
+    const total=all.length, dur=all.reduce((s,x)=>s+(Number(x.duracion)||0),0), prom=total?(dur/total).toFixed(1):'0'; let totalIns=0; filE.forEach(e=>{ if(Array.isArray(e.insumos)) e.insumos.forEach(i=>totalIns+=Number(i.cantidad)||0); });
+    const hourCounts={}; all.forEach(x=>{ const h=new Date(x.fecha).getHours(); if(!isNaN(h)) hourCounts[h]=(hourCounts[h]||0)+1; }); let peakHour='--',peakCount=0; for(const h in hourCounts){ if(hourCounts[h]>peakCount){ peakCount=hourCounts[h]; peakHour=h+':00'; } }
+    const pat={}; filE.forEach(e=>{ if(e.notas) pat[e.notas]=(pat[e.notas]||0)+1; }); const topPat=Object.entries(pat).sort((a,b)=>b[1]-a[1])[0];
+    kpis=[kpiCardHTML('Total registros',total,'#0b5e7e'),kpiCardHTML('Llamadas',filL.length,'#1e88e5'),kpiCardHTML('Atenciones',filE.length,'#e67e22'),kpiCardHTML('Dur. promedio',prom+'m','#2e7d64'),kpiCardHTML('Insumos',totalIns,'#c44536'),kpiCardHTML('Hora pico',peakHour+'('+peakCount+')','#6c5ce7'),kpiCardHTML('Top patología',topPat?esc(topPat[0].slice(0,25)):'—','#8e44ad')];
+    columnas=['Métrica','Valor']; filas=[['Total registros',total],['Total llamadas',filL.length],['Total atenciones',filE.length],['Duración promedio',prom+' min'],['Insumos usados',totalIns],['Hora pico',peakHour+' ('+peakCount+')'],['Top patología',topPat?topPat[0]+' ('+topPat[1]+')':'—']]; filtros='Sede: '+sede;
   } else return;
 
-  const w=window.open('','_blank');
-  const kpiHtml=kpis.join('');
-  const ths=columnas.map(c=>'<th>'+c+'</th>').join('');
-  const trs=filas.map(f=>'<tr>'+f.map(c=>'<td>'+(c==null?'—':c)+'</td>').join('')+'</tr>').join('');
-  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+titulo+'</title><style>'
-    +'body{font-family:Arial,sans-serif;padding:20px;color:#1e293b;}'
-    +'h1{color:#0b5e7e;font-size:18px;margin:0;}'
-    +'.filtros{font-size:11px;color:#64748b;margin:6px 0 14px;}'
-    +'.kpis{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}'
-    +'table{width:100%;border-collapse:collapse;}'
-    +'th{background:#0b5e7e;color:#fff;padding:6px;font-size:11px;text-align:left;}'
-    +'td{padding:4px;border-bottom:1px solid #e2e8f0;font-size:11px;}'
-    +'@page{size:landscape;margin:10mm;}'
-    +'</style></head><body>'
-    +'<h1>CRM Médico Operativo — '+titulo+'</h1>'
-    +'<div class="filtros">'+filtros+' · Generado: '+new Date().toLocaleString('es-ES')+'</div>'
-    +'<div class="kpis">'+kpiHtml+'</div>'
-    +'<table><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table>'
-    +'<script>window.onload=function(){window.print();}<\/script>'
-    +'</body></html>');
+  const w=window.open('','_blank'); const kpiHtml=kpis.join(''); const ths=columnas.map(c=>'<th>'+c+'</th>').join(''); const trs=filas.map(f=>'<tr>'+f.map(c=>'<td>'+(c==null?'—':c)+'</td>').join('')+'</tr>').join('');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+titulo+'</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1e293b;}h1{color:#0b5e7e;font-size:18px;margin:0;}.filtros{font-size:11px;color:#64748b;margin:6px 0 14px;}.kpis{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}table{width:100%;border-collapse:collapse;}th{background:#0b5e7e;color:#fff;padding:6px;font-size:11px;text-align:left;}td{padding:4px;border-bottom:1px solid #e2e8f0;font-size:11px;}@page{size:landscape;margin:10mm;}</style></head><body><h1>CRM Médico Operativo — '+titulo+'</h1><div class="filtros">'+filtros+' · Generado: '+new Date().toLocaleString('es-ES')+'</div><div class="kpis">'+kpiHtml+'</div><table><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table><script>window.onload=function(){window.print();}<\/script></body></html>');
   w.document.close();
 }
 
-// ============================================================
 // BOOT
-// ============================================================
 (function boot(){
   if(!sbReady){ showOnlyPanel('cdnError'); return; }
   sb.auth.getSession().then(({data})=>{
