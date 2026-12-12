@@ -12,7 +12,7 @@
         :root { --primary: #0b5e7e; --primary-light: #1a8fa8; --primary-dark: #084c64; --bg-light: #f0f5fa; --card-shadow: 0 6px 18px rgba(0,0,0,0.06); }
         body { background: var(--bg-light); font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; margin: 0; color: #1e293b; }
         .auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0a2e44 0%, #0b5e7e 50%, #1a8fa8 100%); padding: 1rem; }
-        .auth-card { background: white; border-radius: 1.5rem; box-shadow: 0 25px 60px rgba(0,0,0,0.3); max-width: 520px; width: 100%; overflow: hidden; }
+        .auth-card { background: white; border-radius: 1.5rem; box-shadow: 0 25px 60px rgba(0,0,0,0.3); max-width: 560px; width: 100%; overflow: hidden; }
         .auth-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 2.5rem 1.5rem 1.8rem; text-align: center; }
         .auth-header .auth-icon { font-size: 3.2rem; margin-bottom: 0.5rem; opacity: 0.9; }
         .auth-header h2 { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.3px; }
@@ -37,16 +37,26 @@
         .auth-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(11,94,126,0.35); }
         .auth-btn-primary:disabled { opacity: 0.6; transform: none; box-shadow: none; cursor: not-allowed; }
         .auth-footer { text-align: center; margin-top: 1.2rem; font-size: 0.78rem; color: #94a3b8; }
-        .role-selector { display: flex; gap: 0.6rem; margin: 1rem 0 1.2rem; flex-wrap: wrap; }
-        .role-option { flex: 1 1 90px; position: relative; min-width: 90px; }
+        .role-selector { display: flex; gap: 0.5rem; margin: 0.6rem 0 1.2rem; flex-wrap: wrap; }
+        .role-option { flex: 1 1 95px; position: relative; min-width: 95px; }
         .role-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
-        .role-option label { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.8rem 0.4rem; border: 2px solid #e2e8f0; border-radius: 0.8rem; cursor: pointer; transition: 0.25s; text-align: center; height: 100%; }
+        .role-option label { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.7rem 0.3rem; border: 2px solid #e2e8f0; border-radius: 0.8rem; cursor: pointer; transition: 0.25s; text-align: center; height: 100%; }
         .role-option input:checked+label { border-color: var(--primary); background: #f0f7fc; }
         .role-option label:hover { border-color: #94a3b8; background: #f8fafc; }
-        .role-option .role-icon { font-size: 1.6rem; color: #94a3b8; transition: 0.25s; }
+        .role-option .role-icon { font-size: 1.4rem; color: #94a3b8; transition: 0.25s; }
         .role-option input:checked+label .role-icon { color: var(--primary); }
-        .role-option .role-name { font-weight: 700; font-size: 0.8rem; color: #334155; }
-        .role-option .role-desc { font-size: 0.65rem; color: #94a3b8; line-height: 1.2; }
+        .role-option .role-name { font-weight: 700; font-size: 0.72rem; color: #334155; line-height: 1.15; }
+        .role-option .role-desc { font-size: 0.6rem; color: #94a3b8; line-height: 1.1; }
+        .role-option input#roleAdmin:checked+label { border-color: #c0392b; background: #fdecea; }
+        .role-option input#roleAdmin:checked+label .role-icon { color: #c0392b; }
+        .role-option input#roleCoordMedico:checked+label { border-color: #16a085; background: #e8f8f5; }
+        .role-option input#roleCoordMedico:checked+label .role-icon { color: #16a085; }
+        .role-option input#roleCoordOperativo:checked+label { border-color: #8e44ad; background: #f4ecf7; }
+        .role-option input#roleCoordOperativo:checked+label .role-icon { color: #8e44ad; }
+        .role-option input#roleOperador:checked+label { border-color: #0b5e7e; background: #e8f0f8; }
+        .role-option input#roleOperador:checked+label .role-icon { color: #0b5e7e; }
+        .role-option input#roleFarmacia:checked+label { border-color: #27ae60; background: #eafaf1; }
+        .role-option input#roleFarmacia:checked+label .role-icon { color: #27ae60; }
         .role-option input#roleOperaciones:checked+label { border-color: #e67e22; background: #fef5ec; }
         .role-option input#roleOperaciones:checked+label .role-icon { color: #e67e22; }
 
@@ -61,11 +71,17 @@
         .user-badge { display: flex; align-items: center; gap: 0.6rem; background: white; padding: 0.3rem 1rem 0.3rem 0.6rem; border-radius: 2rem; box-shadow: var(--card-shadow); }
         .user-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; color: white; flex-shrink: 0; }
         .user-avatar.admin-avatar { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+        .user-avatar.coord-medico-avatar { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .user-avatar.coord-operativo-avatar { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
         .user-avatar.operador-avatar { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+        .user-avatar.farmacia-avatar { background: linear-gradient(135deg, #27ae60, #2ecc71); }
         .user-avatar.operaciones-avatar { background: linear-gradient(135deg, #e67e22, #f39c12); }
-        .role-badge { font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 1rem; font-weight: 600; letter-spacing: 0.3px; }
+        .role-badge { font-size: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 1rem; font-weight: 600; letter-spacing: 0.3px; }
         .role-badge.admin-badge { background: #fdecea; color: #c0392b; }
+        .role-badge.coord-medico-badge { background: #d1f2eb; color: #117a65; }
+        .role-badge.coord-operativo-badge { background: #e8daef; color: #6c3483; }
         .role-badge.operador-badge { background: #dbeafe; color: #1a5276; }
+        .role-badge.farmacia-badge { background: #d5f5e3; color: #1e8449; }
         .role-badge.operaciones-badge { background: #fff3e0; color: #e67e22; }
         .btn-logout { font-size: 0.78rem; padding: 0.3rem 0.8rem; border-radius: 2rem; border: 1px solid #e2e8f0; background: white; color: #64748b; transition: 0.2s; }
         .btn-logout:hover { background: #f1f5f9; color: #c0392b; }
@@ -215,9 +231,12 @@
                 <div class="auth-input-group"><i class="fas fa-lock input-icon"></i><input type="password" id="regPasswordConfirm" class="form-control" placeholder="Confirmar contraseña" required minlength="6"></div>
                 <label style="margin-bottom:0.5rem;font-size:0.85rem;font-weight:600;color:#334155;">Seleccione su rol en el sistema</label>
                 <div class="role-selector">
-                    <div class="role-option"><input type="radio" name="regRole" id="roleOperador" value="operador" checked><label for="roleOperador"><i class="fas fa-headset role-icon"></i><span class="role-name">Operador</span><span class="role-desc">Llamadas y atenciones</span></label></div>
-                    <div class="role-option"><input type="radio" name="regRole" id="roleOperaciones" value="operaciones"><label for="roleOperaciones"><i class="fas fa-briefcase role-icon"></i><span class="role-name">Operaciones</span><span class="role-desc">Vehículos e inventario</span></label></div>
                     <div class="role-option"><input type="radio" name="regRole" id="roleAdmin" value="admin"><label for="roleAdmin"><i class="fas fa-user-shield role-icon"></i><span class="role-name">Administrador</span><span class="role-desc">Acceso completo</span></label></div>
+                    <div class="role-option"><input type="radio" name="regRole" id="roleCoordMedico" value="coord_medico"><label for="roleCoordMedico"><i class="fas fa-user-md role-icon"></i><span class="role-name">Coord. Médico</span><span class="role-desc">Gestión clínica</span></label></div>
+                    <div class="role-option"><input type="radio" name="regRole" id="roleCoordOperativo" value="coord_operativo"><label for="roleCoordOperativo"><i class="fas fa-user-tie role-icon"></i><span class="role-name">Coord. Operativo</span><span class="role-desc">Gestión de flota</span></label></div>
+                    <div class="role-option"><input type="radio" name="regRole" id="roleOperador" value="operador" checked><label for="roleOperador"><i class="fas fa-headset role-icon"></i><span class="role-name">Operador/Médico</span><span class="role-desc">Llamadas y atenciones</span></label></div>
+                    <div class="role-option"><input type="radio" name="regRole" id="roleFarmacia" value="farmacia"><label for="roleFarmacia"><i class="fas fa-pills role-icon"></i><span class="role-name">Farmacia</span><span class="role-desc">Inventario clínico</span></label></div>
+                    <div class="role-option"><input type="radio" name="regRole" id="roleOperaciones" value="operaciones"><label for="roleOperaciones"><i class="fas fa-briefcase role-icon"></i><span class="role-name">Operaciones</span><span class="role-desc">Vehículos e inventario</span></label></div>
                 </div>
                 <label id="regSedeLabel" style="margin-top:0.4rem;margin-bottom:0.5rem;font-size:0.85rem;font-weight:600;color:#334155;">Sede asignada *</label>
                 <div class="auth-input-group">
@@ -268,7 +287,7 @@
     </div>
 
     <!-- KPIs OPERACIONES -->
-    <div class="kpi-grid hidden-by-role" id="kpiOperaciones" data-roles="admin,operaciones">
+    <div class="kpi-grid hidden-by-role" id="kpiOperaciones" data-roles="admin,coord_operativo,operaciones">
         <div class="kpi-card" style="border-left-color:#3498db;"><div><i class="fas fa-truck kpi-icon" style="color:#3498db;"></i><span class="kpi-number" id="kpiTotalVehiculos">0</span></div><div class="kpi-label">Total Vehículos</div></div>
         <div class="kpi-card" style="border-left-color:#e74c3c;"><div><i class="fas fa-tools kpi-icon" style="color:#e74c3c;"></i><span class="kpi-number" id="kpiMantenimientos">0</span></div><div class="kpi-label">Total Mantenimientos</div></div>
         <div class="kpi-card" style="border-left-color:#f1c40f;"><div><i class="fas fa-gas-pump kpi-icon" style="color:#f1c40f;"></i><span class="kpi-number" id="kpiCombustible">0</span></div><div class="kpi-label">Total Cargas Combustible</div></div>
@@ -276,7 +295,7 @@
     </div>
 
     <!-- KPIs CLÍNICOS -->
-    <div class="kpi-grid hidden-by-role" id="kpiClinicos" data-roles="admin,operador">
+    <div class="kpi-grid hidden-by-role" id="kpiClinicos" data-roles="admin,coord_medico,operador">
         <div class="kpi-card" style="border-left-color:#1e88e5;"><div><i class="fas fa-phone-volume kpi-icon" style="color:#1e88e5;"></i><span class="kpi-number" id="totalLlamadas">0</span></div><div class="kpi-label">Total Llamadas</div></div>
         <div class="kpi-card" style="border-left-color:#e67e22;"><div><i class="fas fa-truck-medical kpi-icon" style="color:#e67e22;"></i><span class="kpi-number" id="totalEmergencias">0</span></div><div class="kpi-label">Total Atenciones</div></div>
         <div class="kpi-card" style="border-left-color:#2e7d64;"><div><i class="fas fa-clock kpi-icon" style="color:#2e7d64;"></i><span class="kpi-number" id="promedioDuracionGlobal">0</span></div><div class="kpi-label">Duración Promedio (min)</div></div>
@@ -285,15 +304,15 @@
 
     <!-- PESTAÑAS -->
     <ul class="nav nav-tabs-custom" id="mainTab" role="tablist">
-        <li class="nav-item" data-roles="admin,operador"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#llamadas" type="button"><i class="fas fa-phone"></i> Llamadas</button></li>
-        <li class="nav-item" data-roles="admin,operador"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#emergencias" type="button"><i class="fas fa-hand-holding-heart"></i> Atenciones</button></li>
-        <li class="nav-item" data-roles="admin"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#inventario" type="button"><i class="fas fa-boxes"></i> Inventario Clínico</button></li>
-        <li class="nav-item" data-roles="admin,operador"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#analisis" type="button"><i class="fas fa-chart-line"></i> Análisis</button></li>
-        <li class="nav-item" data-roles="admin,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vehiculos" type="button"><i class="fas fa-truck"></i> Vehículos</button></li>
-        <li class="nav-item" data-roles="admin,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mantenimiento" type="button"><i class="fas fa-tools"></i> Mantenimiento</button></li>
-        <li class="nav-item" data-roles="admin,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#combustible" type="button"><i class="fas fa-gas-pump"></i> Combustible</button></li>
-        <li class="nav-item" data-roles="admin,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#guardias" type="button"><i class="fas fa-shield-alt"></i> Guardias</button></li>
-        <li class="nav-item" data-roles="admin,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#inv_vehiculo" type="button"><i class="fas fa-clipboard-list"></i> Inv. Vehicular</button></li>
+        <li class="nav-item" data-roles="admin,coord_medico,operador"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#llamadas" type="button"><i class="fas fa-phone"></i> Llamadas</button></li>
+        <li class="nav-item" data-roles="admin,coord_medico,operador"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#emergencias" type="button"><i class="fas fa-hand-holding-heart"></i> Atenciones</button></li>
+        <li class="nav-item" data-roles="admin,coord_medico,farmacia"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#inventario" type="button"><i class="fas fa-boxes"></i> Inventario Clínico</button></li>
+        <li class="nav-item" data-roles="admin,coord_medico,operador"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#analisis" type="button"><i class="fas fa-chart-line"></i> Análisis</button></li>
+        <li class="nav-item" data-roles="admin,coord_operativo,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vehiculos" type="button"><i class="fas fa-truck"></i> Vehículos</button></li>
+        <li class="nav-item" data-roles="admin,coord_operativo,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mantenimiento" type="button"><i class="fas fa-tools"></i> Mantenimiento</button></li>
+        <li class="nav-item" data-roles="admin,coord_operativo,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#combustible" type="button"><i class="fas fa-gas-pump"></i> Combustible</button></li>
+        <li class="nav-item" data-roles="admin,coord_operativo,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#guardias" type="button"><i class="fas fa-shield-alt"></i> Guardias</button></li>
+        <li class="nav-item" data-roles="admin,coord_operativo,operaciones"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#inv_vehiculo" type="button"><i class="fas fa-clipboard-list"></i> Inv. Vehicular</button></li>
     </ul>
 
     <div id="datosCargados" class="datos-cargados"><i class="fas fa-check-circle me-2"></i>Datos sincronizados</div>
@@ -301,7 +320,7 @@
     <div class="tab-content" id="mainTabContent">
 
         <!-- LLAMADAS -->
-        <div class="tab-pane fade" id="llamadas" role="tabpanel" data-roles="admin,operador">
+        <div class="tab-pane fade" id="llamadas" role="tabpanel" data-roles="admin,coord_medico,operador">
             <div class="filters-bar">
                 <div class="filter-group"><label>Desde</label><input type="date" id="filterFechaDesde"></div>
                 <div class="filter-group"><label>Hasta</label><input type="date" id="filterFechaHasta"></div>
@@ -368,7 +387,7 @@
         </div>
 
         <!-- ATENCIONES -->
-        <div class="tab-pane fade" id="emergencias" role="tabpanel" data-roles="admin,operador">
+        <div class="tab-pane fade" id="emergencias" role="tabpanel" data-roles="admin,coord_medico,operador">
             <div class="filters-bar">
                 <div class="filter-group"><label>Desde</label><input type="date" id="filtroEmergenciaDesde"></div>
                 <div class="filter-group"><label>Hasta</label><input type="date" id="filtroEmergenciaHasta"></div>
@@ -451,8 +470,8 @@
             </div>
         </div>
 
-        <!-- INVENTARIO CLÍNICO (solo admin) -->
-        <div class="tab-pane fade" id="inventario" role="tabpanel" data-roles="admin">
+        <!-- INVENTARIO CLÍNICO -->
+        <div class="tab-pane fade" id="inventario" role="tabpanel" data-roles="admin,coord_medico,farmacia">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="filterInventarioSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button id="btnNuevoInsumoInventario" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle"></i> Nuevo insumo</button></div>
@@ -471,7 +490,7 @@
         </div>
 
         <!-- ANÁLISIS -->
-        <div class="tab-pane fade" id="analisis" role="tabpanel" data-roles="admin,operador">
+        <div class="tab-pane fade" id="analisis" role="tabpanel" data-roles="admin,coord_medico,operador">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="analisisSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button class="btn-print" id="btnPrintAnalisis"><i class="fas fa-print me-1"></i>Imprimir reporte</button></div>
@@ -494,7 +513,7 @@
         </div>
 
         <!-- VEHÍCULOS -->
-        <div class="tab-pane fade" id="vehiculos" role="tabpanel" data-roles="admin,operaciones">
+        <div class="tab-pane fade" id="vehiculos" role="tabpanel" data-roles="admin,coord_operativo,operaciones">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="filterVehiculoSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button id="btnNuevoVehiculo" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle"></i> Nuevo Vehículo</button></div>
@@ -531,7 +550,7 @@
         </div>
 
         <!-- MANTENIMIENTO -->
-        <div class="tab-pane fade" id="mantenimiento" role="tabpanel" data-roles="admin,operaciones">
+        <div class="tab-pane fade" id="mantenimiento" role="tabpanel" data-roles="admin,coord_operativo,operaciones">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="filterMantSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button id="btnNuevoMant" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle"></i> Nuevo Registro</button></div>
@@ -565,7 +584,7 @@
         </div>
 
         <!-- COMBUSTIBLE -->
-        <div class="tab-pane fade" id="combustible" role="tabpanel" data-roles="admin,operaciones">
+        <div class="tab-pane fade" id="combustible" role="tabpanel" data-roles="admin,coord_operativo,operaciones">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="filterCombSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button id="btnNuevoComb" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle"></i> Nuevo Cargue</button></div>
@@ -601,7 +620,7 @@
         </div>
 
         <!-- GUARDIAS -->
-        <div class="tab-pane fade" id="guardias" role="tabpanel" data-roles="admin,operaciones">
+        <div class="tab-pane fade" id="guardias" role="tabpanel" data-roles="admin,coord_operativo,operaciones">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="filterGuardiaSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button id="btnNuevoGuardia" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle"></i> Nueva Entrega</button></div>
@@ -641,7 +660,7 @@
         </div>
 
         <!-- INVENTARIO VEHICULAR -->
-        <div class="tab-pane fade" id="inv_vehiculo" role="tabpanel" data-roles="admin,operaciones">
+        <div class="tab-pane fade" id="inv_vehiculo" role="tabpanel" data-roles="admin,coord_operativo,operaciones">
             <div class="filters-bar">
                 <div class="filter-group"><label>Sede</label><select id="filterInvVehSede" class="sede-selector"><option value="todas">Todas</option></select></div>
                 <div class="filter-actions"><button id="btnNuevoInvVeh" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle"></i> Nuevo Inventario</button></div>
@@ -697,7 +716,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 // ========================================================================
-// CATÁLOGO EPI-15 DE DIAGNÓSTICOS
+// CATÁLOGO EPI-15
 // ========================================================================
 const EPI15_DIAGNOSTICOS = {
   'I. Enfermedades Infecciosas y Parasitarias': [
@@ -823,57 +842,152 @@ const EPI15_DIAGNOSTICOS = {
     'V. FAMILIAR SEXUAL ADULTO (20-59 AÑOS)','V. FAMILIAR SEXUAL ADULTA (20-59 AÑOS)',
     'V. FAMILIAR SEXUAL ADULTO MAYOR (60+ AÑOS)','V. FAMILIAR SEXUAL ADULTA MAYOR (60+ AÑOS)'
   ],
-  'Otras Causas': [
-    'OTRAS CAUSAS DE CONSULTA (R69)','PACIENTE HOSPITALIZADO O REFERIDO PARA HOSPITALIZACION'
-  ]
+  'Otras Causas': ['OTRAS CAUSAS DE CONSULTA (R69)','PACIENTE HOSPITALIZADO O REFERIDO PARA HOSPITALIZACION']
 };
 
 const DIAG_OTRO_VALUE = '__OTRO__';
+const MUNICIPIOS = ['Ezequiel Zamora','Romulo Gallegos','Tinaco','Tinaquillo','Pao','Girardot','Lima Blanco','Anzoategui','Ricaurte'];
 
+// ========================================================================
+// CONSTANTES DE ROLES
+// ========================================================================
+const ROLE_LABELS = {
+    admin: 'ADMIN',
+    coord_medico: 'COORD. MÉDICO',
+    coord_operativo: 'COORD. OPERATIVO',
+    operador: 'OPERADOR/MÉDICO',
+    farmacia: 'FARMACIA',
+    operaciones: 'OPERACIONES'
+};
+const ROLE_AVATAR_CLASS = {
+    admin: 'admin-avatar',
+    coord_medico: 'coord-medico-avatar',
+    coord_operativo: 'coord-operativo-avatar',
+    operador: 'operador-avatar',
+    farmacia: 'farmacia-avatar',
+    operaciones: 'operaciones-avatar'
+};
+const ROLE_BADGE_CLASS = {
+    admin: 'admin-badge',
+    coord_medico: 'coord-medico-badge',
+    coord_operativo: 'coord-operativo-badge',
+    operador: 'operador-badge',
+    farmacia: 'farmacia-badge',
+    operaciones: 'operaciones-badge'
+};
+
+// Módulos accesibles por rol
+function canAccess(modulo){
+    const acceso = {
+        llamadas:      ['admin','coord_medico','operador'],
+        atenciones:    ['admin','coord_medico','operador'],
+        inventario:    ['admin','coord_medico','farmacia'],
+        analisis:      ['admin','coord_medico','operador'],
+        vehiculos:     ['admin','coord_operativo','operaciones'],
+        mantenimiento: ['admin','coord_operativo','operaciones'],
+        combustible:   ['admin','coord_operativo','operaciones'],
+        guardias:      ['admin','coord_operativo','operaciones'],
+        inv_vehiculo:  ['admin','coord_operativo','operaciones']
+    };
+    return (acceso[modulo] || []).includes(userRole);
+}
+
+// ========================================================================
+// GRUPOS ETARIOS
+// ========================================================================
+const DIAS_POR_ANIO = 365.25;
+const DIAS_POR_MES = 30.4375;
+
+function convertirADias(valor, unidad){
+    if(valor == null || isNaN(valor) || valor < 0) return null;
+    if(unidad === 'días') return Math.round(valor);
+    if(unidad === 'meses') return Math.round(valor * DIAS_POR_MES);
+    return Math.round(valor * DIAS_POR_ANIO);
+}
+function diasAAnios(dias){ return (dias == null || dias < 0) ? null : Math.floor(dias / DIAS_POR_ANIO); }
+function obtenerRangoDias(dias){
+    if(dias == null || dias < 0) return '—';
+    if(dias < 7) return 'RN';
+    if(dias < 2 * DIAS_POR_ANIO) return 'Lactante';
+    if(dias < 7 * DIAS_POR_ANIO) return 'Preescolar';
+    if(dias < 13 * DIAS_POR_ANIO) return 'Escolar';
+    if(dias < 20 * DIAS_POR_ANIO) return 'Adolescente';
+    if(dias <= 60 * DIAS_POR_ANIO) return 'Adulto';
+    return 'Adulto mayor';
+}
+function actualizarDisplayRango(idEdad, idUnidad, idDisplay){
+    const e = document.getElementById(idEdad);
+    const u = document.getElementById(idUnidad);
+    const d = document.getElementById(idDisplay);
+    if(!e || !u || !d) return;
+    const v = parseFloat(e.value);
+    if(isNaN(v) || v < 0){ d.classList.add('empty'); d.innerHTML = '<i class="fas fa-user-clock me-1"></i>Rango: —'; return; }
+    const dias = convertirADias(v, u.value);
+    d.classList.remove('empty');
+    d.innerHTML = '<i class="fas fa-user-clock me-1"></i>Rango: <strong>' + obtenerRangoDias(dias) + '</strong> <span class="text-muted" style="font-weight:400;">(~' + dias + ' días)</span>';
+}
+function leerEdadFormulario(idEdad, idUnidad){
+    const inputEdad = document.getElementById(idEdad);
+    const selectUnidad = document.getElementById(idUnidad);
+    if(!inputEdad || !selectUnidad) return { dias:null, edadAnios:null, rango:null };
+    const valor = parseFloat(inputEdad.value);
+    if(isNaN(valor) || valor < 0) return { dias:null, edadAnios:null, rango:null };
+    const dias = convertirADias(valor, selectUnidad.value);
+    return { dias, edadAnios: diasAAnios(dias), rango: obtenerRangoDias(dias) };
+}
+function setEdadEnForm(idEdad, idUnidad, idDisplay, edadAnios, rangoGuardado){
+    const input = document.getElementById(idEdad);
+    const unidad = document.getElementById(idUnidad);
+    if(!input || !unidad) return;
+    if(edadAnios == null || edadAnios === ''){
+        input.value = ''; unidad.value = 'años';
+        if(idDisplay) actualizarDisplayRango(idEdad, idUnidad, idDisplay);
+        return;
+    }
+    if(rangoGuardado === 'RN'){ input.value = ''; unidad.value = 'días'; const d = document.getElementById(idDisplay); if(d) d.innerHTML = '<i class="fas fa-info-circle me-1"></i>RN · reingrese días exactos si edita'; }
+    else if(rangoGuardado === 'Lactante' && edadAnios < 1){ input.value = ''; unidad.value = 'meses'; const d = document.getElementById(idDisplay); if(d) d.innerHTML = '<i class="fas fa-info-circle me-1"></i>Lactante · reingrese meses exactos si edita'; }
+    else { input.value = edadAnios; unidad.value = 'años'; actualizarDisplayRango(idEdad, idUnidad, idDisplay); }
+}
+function setupEdadDisplays(){
+    const e1 = document.getElementById('edad'), u1 = document.getElementById('edadUnidad');
+    if(e1) e1.addEventListener('input', () => actualizarDisplayRango('edad','edadUnidad','rangoEdadDisplay'));
+    if(u1) u1.addEventListener('change', () => actualizarDisplayRango('edad','edadUnidad','rangoEdadDisplay'));
+    const e2 = document.getElementById('emergEdad'), u2 = document.getElementById('emergEdadUnidad');
+    if(e2) e2.addEventListener('input', () => actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay'));
+    if(u2) u2.addEventListener('change', () => actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay'));
+}
+
+// ========================================================================
+// DIAGNÓSTICO EPI-15
+// ========================================================================
 function llenarSelectDiagnostico(){
     const sel = document.getElementById('emergNotas');
-    if(!sel) return;
-    if(sel.dataset.loaded === 'true') return;
+    if(!sel || sel.dataset.loaded === 'true') return;
     sel.dataset.loaded = 'true';
     while(sel.options.length > 1) sel.remove(1);
     for(const categoria in EPI15_DIAGNOSTICOS){
-        const og = document.createElement('optgroup');
-        og.label = categoria;
-        EPI15_DIAGNOSTICOS[categoria].forEach(d => {
-            const o = document.createElement('option');
-            o.value = d; o.textContent = d;
-            og.appendChild(o);
-        });
+        const og = document.createElement('optgroup'); og.label = categoria;
+        EPI15_DIAGNOSTICOS[categoria].forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; og.appendChild(o); });
         sel.appendChild(og);
     }
-    const ogOtro = document.createElement('optgroup');
-    ogOtro.label = 'Otros';
-    const oOtro = document.createElement('option');
-    oOtro.value = DIAG_OTRO_VALUE;
-    oOtro.textContent = 'OTRO / PERSONALIZADO (especificar)';
-    ogOtro.appendChild(oOtro);
-    sel.appendChild(ogOtro);
+    const ogOtro = document.createElement('optgroup'); ogOtro.label = 'Otros';
+    const oOtro = document.createElement('option'); oOtro.value = DIAG_OTRO_VALUE; oOtro.textContent = 'OTRO / PERSONALIZADO (especificar)';
+    ogOtro.appendChild(oOtro); sel.appendChild(ogOtro);
 }
-
 function toggleDiagOtro(){
-    const sel = document.getElementById('emergNotas');
-    const otro = document.getElementById('emergNotasOtro');
+    const sel = document.getElementById('emergNotas'), otro = document.getElementById('emergNotasOtro');
     if(!sel || !otro) return;
     if(sel.value === DIAG_OTRO_VALUE){ otro.style.display = 'block'; otro.focus(); }
     else { otro.style.display = 'none'; otro.value = ''; }
 }
-
 function obtenerDiagnostico(){
-    const sel = document.getElementById('emergNotas');
-    const otro = document.getElementById('emergNotasOtro');
+    const sel = document.getElementById('emergNotas'), otro = document.getElementById('emergNotasOtro');
     if(!sel) return '';
     if(sel.value === DIAG_OTRO_VALUE) return (otro ? otro.value.trim() : '');
     return sel.value || '';
 }
-
 function setDiagnosticoEnForm(notasActual){
-    const sel = document.getElementById('emergNotas');
-    const otro = document.getElementById('emergNotasOtro');
+    const sel = document.getElementById('emergNotas'), otro = document.getElementById('emergNotasOtro');
     if(!sel || !otro) return;
     const valor = (notasActual || '').trim();
     if(!valor){ sel.value = ''; otro.style.display = 'none'; otro.value = ''; return; }
@@ -884,129 +998,17 @@ function setDiagnosticoEnForm(notasActual){
 }
 
 // ========================================================================
-// GRUPOS ETARIOS (NUEVA LÓGICA BASADA EN DÍAS)
-// ========================================================================
-const DIAS_POR_ANIO = 365.25;
-const DIAS_POR_MES = 30.4375;
-
-function convertirADias(valor, unidad){
-    if(valor == null || isNaN(valor) || valor < 0) return null;
-    if(unidad === 'días') return Math.round(valor);
-    if(unidad === 'meses') return Math.round(valor * DIAS_POR_MES);
-    return Math.round(valor * DIAS_POR_ANIO); // años
-}
-
-function diasAAnios(dias){
-    if(dias == null || dias < 0) return null;
-    return Math.floor(dias / DIAS_POR_ANIO);
-}
-
-// Nuevos grupos etarios según requerimiento
-function obtenerRangoDias(dias){
-    if(dias == null || dias < 0) return '—';
-    if(dias < 7) return 'RN';                       // < 7 días
-    if(dias < 2 * DIAS_POR_ANIO) return 'Lactante'; // 7 días a < 2 años
-    if(dias < 7 * DIAS_POR_ANIO) return 'Preescolar'; // 2 a < 7 años
-    if(dias < 13 * DIAS_POR_ANIO) return 'Escolar';   // 7 a < 13 años
-    if(dias < 20 * DIAS_POR_ANIO) return 'Adolescente'; // 13 a < 20 años
-    if(dias <= 60 * DIAS_POR_ANIO) return 'Adulto';   // 20 a 60 años (inclusive)
-    return 'Adulto mayor';                              // > 60 años
-}
-
-// Compatibilidad con llamadas antiguas que pasan años
-function obtenerRango(edadAnios){
-    if(edadAnios == null || edadAnios < 0) return '—';
-    return obtenerRangoDias(convertirADias(edadAnios, 'años'));
-}
-
-// Actualiza el display de rango de edad en tiempo real
-function actualizarDisplayRango(idEdad, idUnidad, idDisplay){
-    const e = document.getElementById(idEdad);
-    const u = document.getElementById(idUnidad);
-    const d = document.getElementById(idDisplay);
-    if(!e || !u || !d) return;
-    const v = parseFloat(e.value);
-    if(isNaN(v) || v < 0){
-        d.classList.add('empty');
-        d.innerHTML = '<i class="fas fa-user-clock me-1"></i>Rango: —';
-        return;
-    }
-    const dias = convertirADias(v, u.value);
-    const rango = obtenerRangoDias(dias);
-    d.classList.remove('empty');
-    d.innerHTML = '<i class="fas fa-user-clock me-1"></i>Rango: <strong>' + rango + '</strong> <span class="text-muted" style="font-weight:400;">(~' + dias + ' días)</span>';
-}
-
-// Configuración del input de edad: convierte edad+unidad a días/años/rango
-function leerEdadFormulario(idEdad, idUnidad){
-    const inputEdad = document.getElementById(idEdad);
-    const selectUnidad = document.getElementById(idUnidad);
-    if(!inputEdad || !selectUnidad) return { dias:null, edadAnios:null, rango:null };
-    const valor = parseFloat(inputEdad.value);
-    if(isNaN(valor) || valor < 0) return { dias:null, edadAnios:null, rango:null };
-    const dias = convertirADias(valor, selectUnidad.value);
-    return {
-        dias,
-        edadAnios: diasAAnios(dias),
-        rango: obtenerRangoDias(dias)
-    };
-}
-
-// Setea el formulario de edad al editar (reconstruye unidad según rango guardado)
-function setEdadEnForm(idEdad, idUnidad, idDisplay, edadAnios, rangoGuardado){
-    const input = document.getElementById(idEdad);
-    const unidad = document.getElementById(idUnidad);
-    if(!input || !unidad) return;
-    if(edadAnios == null || edadAnios === ''){
-        input.value = ''; unidad.value = 'años';
-        if(idDisplay) actualizarDisplayRango(idEdad, idUnidad, idDisplay);
-        return;
-    }
-    // Para RN y Lactante (menores de 1 año), dejamos el campo editable con unidad
-    // por defecto 'meses' o 'días' y valor vacío para que el usuario reingrese el exacto.
-    if(rangoGuardado === 'RN'){
-        input.value = ''; unidad.value = 'días';
-        const d = document.getElementById(idDisplay);
-        if(d) d.innerHTML = '<i class="fas fa-info-circle me-1"></i>RN · reingrese días exactos si edita';
-    } else if(rangoGuardado === 'Lactante' && edadAnios < 1){
-        input.value = ''; unidad.value = 'meses';
-        const d = document.getElementById(idDisplay);
-        if(d) d.innerHTML = '<i class="fas fa-info-circle me-1"></i>Lactante · reingrese meses exactos si edita';
-    } else {
-        input.value = edadAnios;
-        unidad.value = 'años';
-        actualizarDisplayRango(idEdad, idUnidad, idDisplay);
-    }
-}
-
-function setupEdadDisplays(){
-    const e1 = document.getElementById('edad');
-    const u1 = document.getElementById('edadUnidad');
-    if(e1) e1.addEventListener('input', () => actualizarDisplayRango('edad', 'edadUnidad', 'rangoEdadDisplay'));
-    if(u1) u1.addEventListener('change', () => actualizarDisplayRango('edad', 'edadUnidad', 'rangoEdadDisplay'));
-    const e2 = document.getElementById('emergEdad');
-    const u2 = document.getElementById('emergEdadUnidad');
-    if(e2) e2.addEventListener('input', () => actualizarDisplayRango('emergEdad', 'emergEdadUnidad', 'rangoEmergEdadDisplay'));
-    if(u2) u2.addEventListener('change', () => actualizarDisplayRango('emergEdad', 'emergEdadUnidad', 'rangoEmergEdadDisplay'));
-}
-
-// ========================================================================
-// CONFIGURACIÓN
+// CONFIGURACIÓN SUPABASE
 // ========================================================================
 const SUPABASE_URL = 'https://cqquaitkuvwdzinqsmxi.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxcXVhaXRrdXZ3ZHppbnFzbXhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczOTM4MTgsImV4cCI6MjA5Mjk2OTgxOH0.VEsN5KNy3CulwbuyKMXTNctmo-nmw_YwRe-KT_zDM9E';
-const MUNICIPIOS = ['Ezequiel Zamora','Romulo Gallegos','Tinaco','Tinaquillo','Pao','Girardot','Lima Blanco','Anzoategui','Ricaurte'];
 
 let sb=null, sbReady=false;
 let currentUser=null, userRole='operador', userSede=null;
 let realtimeChannel=null;
-
 let interacciones=[], emergencias=[], inventario=[];
 let vehiculos=[], mantenimientos=[], combustibles=[], guardias=[], invVehiculos=[];
-
-let pagLlamadas={page:0, size:15};
-let pagEmergencias={page:0, size:15};
-
+let pagLlamadas={page:0, size:15}, pagEmergencias={page:0, size:15};
 const chartsMap = {};
 let currentEditingId=null, currentEditingEmergId=null;
 let tempInsumosEmerg=[];
@@ -1048,8 +1050,7 @@ function llenarSedeRegistro(){
     MUNICIPIOS.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); });
 }
 function llenarSelectoresMunicipio(){
-    const selects=['municipio','emergMunicipio'];
-    selects.forEach(id=>{
+    ['municipio','emergMunicipio'].forEach(id=>{
         const sel=document.getElementById(id); if(!sel) return;
         while(sel.options.length>1) sel.remove(1);
         const opciones=(userRole!=='admin'&&userSede)?[userSede]:MUNICIPIOS;
@@ -1071,6 +1072,12 @@ function llenarSelectsFiltroSede(){
             sel.addEventListener('change', ()=>{ syncAllSedes(sel.value); });
         });
     }
+    // Llenar select de sede en form vehículo
+    const vs=document.getElementById('vehSede'); if(vs){
+        while(vs.options.length>0) vs.remove(0);
+        sorted.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; vs.appendChild(o); });
+        if(userRole!=='admin'&&userSede){ vs.value=userSede; vs.disabled=true; }
+    }
 }
 function syncAllSedes(val){
     document.querySelectorAll('.sede-selector').forEach(s=>{ if(!s.disabled) s.value=val; });
@@ -1080,7 +1087,7 @@ function llenarSelectsVehiculos(){
     ['mantVehiculo','combVehiculo','guardiaVehiculo','invVehVehiculo'].forEach(id=>{
         const sel=document.getElementById(id); if(!sel) return;
         while(sel.options.length>0) sel.remove(0);
-        vehiculos.forEach(v=>{ const o=document.createElement('option'); o.value=v.id; o.textContent=v.ficha_unidad+' ('+v.placa+')'; sel.appendChild(o); });
+        vehiculos.forEach(v=>{ const o=document.createElement('option'); o.value=v.id; o.textContent=v.ficha_unidad+' ('+(v.placa||'—')+')'; sel.appendChild(o); });
     });
 }
 
@@ -1089,7 +1096,6 @@ function llenarSelectsVehiculos(){
 // ========================================================================
 document.getElementById('tabLogin').addEventListener('click',function(){ this.classList.add('active'); document.getElementById('tabRegister').classList.remove('active'); document.getElementById('loginForm').classList.add('active'); document.getElementById('registerForm').classList.remove('active'); hideAuthMsg(); });
 document.getElementById('tabRegister').addEventListener('click',function(){ this.classList.add('active'); document.getElementById('tabLogin').classList.remove('active'); document.getElementById('registerForm').classList.add('active'); document.getElementById('loginForm').classList.remove('active'); hideAuthMsg(); });
-
 document.querySelectorAll('input[name="regRole"]').forEach(r=>{
     r.addEventListener('change',function(){
         const lbl=document.getElementById('regSedeLabel'); if(!lbl) return;
@@ -1127,7 +1133,7 @@ document.getElementById('registerForm').addEventListener('submit',async function
     if(!email||!isValidEmail(email)) return showAuthError('Correo inválido');
     if(pass.length<6) return showAuthError('Contraseña mínimo 6 caracteres');
     if(pass!==pass2) return showAuthError('Contraseñas no coinciden');
-    if((role==='operador'||role==='operaciones')&&!sede) return showAuthError('Seleccione sede');
+    if(role!=='admin'&&!sede) return showAuthError('Seleccione su sede asignada');
     const btn=document.getElementById('btnRegister'); setBtnLoading(btn,true);
     try{
         const res=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name,role,sede:sede||null}}});
@@ -1149,7 +1155,6 @@ document.getElementById('btnLogout').addEventListener('click',async function(){
     if(realtimeChannel){ try{ await sb.removeChannel(realtimeChannel); }catch(e){} }
     try{ await sb.auth.signOut(); }catch(e){}
     currentUser=null; userRole='operador'; userSede=null;
-    document.body.classList.remove('es-admin','es-operaciones');
     document.getElementById('liveIndicator').style.display='none';
     showOnlyPanel('authPanel');
 });
@@ -1171,10 +1176,9 @@ async function onLoginSuccess(user){
     document.getElementById('userAvatar').textContent=(meta.full_name||'U').charAt(0).toUpperCase();
     const avatar=document.getElementById('userAvatar'), badge=document.getElementById('userRoleBadge');
     avatar.className='user-avatar'; badge.className='role-badge';
-    document.body.classList.remove('es-admin','es-operaciones');
-    if(userRole==='admin'){ avatar.classList.add('admin-avatar'); badge.classList.add('admin-badge'); badge.textContent='ADMIN'; document.body.classList.add('es-admin'); }
-    else if(userRole==='operaciones'){ avatar.classList.add('operaciones-avatar'); badge.classList.add('operaciones-badge'); badge.textContent='OPERACIONES'; document.body.classList.add('es-operaciones'); }
-    else { avatar.classList.add('operador-avatar'); badge.classList.add('operador-badge'); badge.textContent='OPERADOR'; }
+    avatar.classList.add(ROLE_AVATAR_CLASS[userRole]||'operador-avatar');
+    badge.classList.add(ROLE_BADGE_CLASS[userRole]||'operador-badge');
+    badge.textContent=ROLE_LABELS[userRole]||'OPERADOR';
 
     const sedeEl=document.getElementById('userDisplaySede');
     if(sedeEl){
@@ -1182,14 +1186,16 @@ async function onLoginSuccess(user){
         else if(userSede) sedeEl.innerHTML='<span style="color:#0b5e7e;"><i class="fas fa-map-marker-alt me-1"></i>'+esc(userSede)+'</span>';
         else sedeEl.innerHTML='<span style="color:#c0392b;"><i class="fas fa-exclamation-triangle me-1"></i>Sin sede</span>';
     }
-    document.getElementById('footerRol').textContent=userRole.toUpperCase();
+    document.getElementById('footerRol').textContent=ROLE_LABELS[userRole]||'OPERADOR';
 
+    // Mostrar/ocultar elementos según rol
     document.querySelectorAll('[data-roles]').forEach(el=>{
-        const roles=el.getAttribute('data-roles').split(',');
-        if(roles.includes(userRole)||roles.includes('admin')) el.classList.remove('hidden-by-role');
+        const roles=el.getAttribute('data-roles').split(',').map(s=>s.trim());
+        if(userRole==='admin'||roles.includes(userRole)) el.classList.remove('hidden-by-role');
         else el.classList.add('hidden-by-role');
     });
 
+    // Activar primera pestaña visible
     setTimeout(()=>{
         const firstVisibleItem = document.querySelector('.nav-tabs-custom .nav-item:not(.hidden-by-role)');
         if(!firstVisibleItem) return;
@@ -1235,14 +1241,23 @@ async function cargarTodo(){
             return all;
         };
 
-        if(userRole==='admin'||userRole==='operador'){
+        const isAdminOrCoordMedico = ['admin','coord_medico'].includes(userRole);
+        const isAdminOrCoordOp = ['admin','coord_operativo'].includes(userRole);
+
+        // Carga de datos clínicos
+        if(isAdminOrCoordMedico || userRole==='operador'){
             interacciones = await paginar('interacciones','fecha');
+        }
+        if(isAdminOrCoordMedico || userRole==='operador' || userRole==='farmacia'){
             const ats = await paginar('atenciones','fecha');
             emergencias = ats.map(r=>Object.assign({},r,{tipoEmergencia:r.tipo_atencion||''}));
+        }
+        if(isAdminOrCoordMedico || userRole==='farmacia'){
             inventario = await paginar('inventario','nombre');
         }
 
-        if(userRole==='admin'||userRole==='operaciones'){
+        // Carga de datos operativos
+        if(isAdminOrCoordOp || userRole==='operaciones'){
             vehiculos = await paginar('vehiculos','ficha_unidad');
             mantenimientos = await paginar('registro_mantenimiento','fecha');
             combustibles = await paginar('carga_combustible','fecha');
@@ -1250,6 +1265,7 @@ async function cargarTodo(){
             invVehiculos = await paginar('inventario_vehiculo','fecha');
         }
 
+        // Filtrado por sede para no-admin
         if(userRole!=='admin'&&userSede){
             interacciones=interacciones.filter(i=>i.municipio===userSede);
             emergencias=emergencias.filter(e=>e.municipio===userSede);
@@ -1267,7 +1283,7 @@ async function cargarTodo(){
 
         const msg = (userRole==='admin')
             ? 'Datos cargados globalmente'
-            : 'Datos de '+userSede+' cargados ('+interacciones.length+' llamadas, '+emergencias.length+' atenciones'+(vehiculos.length?' , '+vehiculos.length+' vehículos':'')+')';
+            : 'Datos de '+userSede+' cargados';
         toast(msg,'success');
         const dc=document.getElementById('datosCargados');
         if(dc){ dc.innerHTML='<i class="fas fa-check-circle me-2"></i>'+msg; dc.style.display='block'; setTimeout(()=>dc.style.display='none',3000); }
@@ -1284,21 +1300,13 @@ function renderTodo(){
     updKpis(); renLL(); renEm(); updInv(); updAnal();
     renderVehiculos(); renderMantenimientos(); renderCombustibles(); renderGuardias(); renderInvVehiculos();
 }
-
 function updKpis(){
     const a=document.getElementById('totalLlamadas'); if(a) a.innerText=interacciones.length;
     const b=document.getElementById('totalEmergencias'); if(b) b.innerText=emergencias.length;
     const c=document.getElementById('promedioDuracionGlobal');
-    if(c){
-        const td=interacciones.concat(emergencias);
-        const total=td.reduce((s,x)=>s+(x.duracion||0),0);
-        c.innerText=td.length?(total/td.length).toFixed(1):'0';
-    }
+    if(c){ const td=interacciones.concat(emergencias); const total=td.reduce((s,x)=>s+(x.duracion||0),0); c.innerText=td.length?(total/td.length).toFixed(1):'0'; }
     const d=document.getElementById('totalInsumosGlobal');
-    if(d){
-        let ti=0; emergencias.forEach(e=>{ if(e.insumos) e.insumos.forEach(i=>ti+=i.cantidad); });
-        d.innerText=ti;
-    }
+    if(d){ let ti=0; emergencias.forEach(e=>{ if(e.insumos) e.insumos.forEach(i=>ti+=i.cantidad); }); d.innerText=ti; }
     const e1=document.getElementById('kpiTotalVehiculos'); if(e1) e1.innerText=vehiculos.length;
     const e2=document.getElementById('kpiMantenimientos'); if(e2) e2.innerText=mantenimientos.length;
     const e3=document.getElementById('kpiCombustible'); if(e3) e3.innerText=combustibles.length;
@@ -1314,22 +1322,18 @@ function filtLL(){
     if(h) h.setHours(23,59,59,999);
     return interacciones.filter(i=>{
         const f=new Date(i.fecha);
-        if(d&&f<d) return false;
-        if(h&&f>h) return false;
+        if(d&&f<d) return false; if(h&&f>h) return false;
         if(tv!=='todos'&&i.tipo_atencion!==tv) return false;
         if(sv&&i.paciente.toLowerCase().indexOf(sv)===-1&&(!i.telefono||i.telefono.toLowerCase().indexOf(sv)===-1)) return false;
         if(sede!=='todas'&&i.municipio!==sede) return false;
         return true;
     }).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
 }
-
 function renLL(){
     const fl=filtLL();
     const c=document.getElementById('registrosCountHeader'); if(c) c.innerText=interacciones.length;
     const tb=document.getElementById('tablaBodyLlamadas'); if(!tb) return;
-    const total=fl.length;
-    const start=pagLlamadas.page*pagLlamadas.size;
-    const end=Math.min(start+pagLlamadas.size,total);
+    const total=fl.length, start=pagLlamadas.page*pagLlamadas.size, end=Math.min(start+pagLlamadas.size,total);
     const display=fl.slice(start,end);
     const pi=document.getElementById('pageInfoLlamadas'); if(pi) pi.textContent='Mostrando '+(total?start+1:0)+'-'+end+' de '+total;
     const prev=document.getElementById('prevPageLlamadas'), next=document.getElementById('nextPageLlamadas');
@@ -1339,13 +1343,12 @@ function renLL(){
     tb.innerHTML='';
     display.forEach(i=>{
         const bc=i.tipo_atencion==='Urgencia'?'bg-danger':(i.tipo_atencion==='Consulta'?'bg-primary':(i.tipo_atencion==='Seguimiento'?'bg-success':'bg-secondary'));
-        const tr=document.createElement('tr');
         const mun=(i.municipio&&MUNICIPIOS.includes(i.municipio))?i.municipio:'—';
-        tr.innerHTML='<td class="text-nowrap">'+formatLocalDateTime(i.fecha)+'</td><td><strong>'+esc(i.paciente)+'</strong></td><td>'+(i.edad!=null?i.edad:'—')+'</td><td>'+(i.rango_edad||'—')+'</td><td>'+(i.cedula?esc(i.cedula):'—')+'</td><td>'+esc(i.telefono)+'</td><td>'+i.duracion+' min</td><td><span class="badge '+bc+'">'+esc(i.tipo_atencion)+'</span></td><td>'+esc(i.operador)+'</td><td>'+(i.direccion?esc(i.direccion):'—')+'</td><td>'+(mun!=='—'?'<span class="badge bg-info bg-opacity-25 text-dark">'+esc(mun)+'</span>':'—')+'</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-secondary" onclick="edLL(\''+i.id+'\')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="elLL(\''+i.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td class="text-nowrap">'+formatLocalDateTime(i.fecha)+'</td><td><strong>'+esc(i.paciente)+'</strong></td><td>'+(i.edad!=null?i.edad:'—')+'</td><td>'+(i.rango_edad||'—')+'</td><td>'+(i.cedula?esc(i.cedula):'—')+'</td><td>'+esc(i.telefono||'')+'</td><td>'+(i.duracion||0)+' min</td><td><span class="badge '+bc+'">'+esc(i.tipo_atencion||'')+'</span></td><td>'+esc(i.operador||'')+'</td><td>'+(i.direccion?esc(i.direccion):'—')+'</td><td>'+(mun!=='—'?'<span class="badge bg-info bg-opacity-25 text-dark">'+esc(mun)+'</span>':'—')+'</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-secondary" onclick="edLL(\''+i.id+'\')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="elLL(\''+i.id+'\')"><i class="fas fa-trash"></i></button></td>';
         tb.appendChild(tr);
     });
 }
-
 document.getElementById('prevPageLlamadas').addEventListener('click',()=>{ if(pagLlamadas.page>0){ pagLlamadas.page--; renLL(); } });
 document.getElementById('nextPageLlamadas').addEventListener('click',()=>{ if((pagLlamadas.page+1)*pagLlamadas.size<filtLL().length){ pagLlamadas.page++; renLL(); } });
 document.getElementById('btnAplicarFiltros').addEventListener('click',()=>{ pagLlamadas.page=0; renLL(); });
@@ -1361,22 +1364,18 @@ function filtEm(){
     if(h) h.setHours(23,59,59,999);
     return emergencias.filter(e=>{
         const f=new Date(e.fecha);
-        if(d&&f<d) return false;
-        if(h&&f>h) return false;
+        if(d&&f<d) return false; if(h&&f>h) return false;
         if(pv&&(!e.profesional||e.profesional.toLowerCase().indexOf(pv)===-1)) return false;
         if(sv&&e.paciente.toLowerCase().indexOf(sv)===-1) return false;
         if(sede!=='todas'&&e.municipio!==sede) return false;
         return true;
     }).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
 }
-
 function renEm(){
     const fl=filtEm();
     const c=document.getElementById('emergenciasCountHeader'); if(c) c.innerText=emergencias.length;
     const tb=document.getElementById('emergenciasBody'); if(!tb) return;
-    const total=fl.length;
-    const start=pagEmergencias.page*pagEmergencias.size;
-    const end=Math.min(start+pagEmergencias.size,total);
+    const total=fl.length, start=pagEmergencias.page*pagEmergencias.size, end=Math.min(start+pagEmergencias.size,total);
     const display=fl.slice(start,end);
     const pi=document.getElementById('pageInfoEmergencias'); if(pi) pi.textContent='Mostrando '+(total?start+1:0)+'-'+end+' de '+total;
     const prev=document.getElementById('prevPageEmergencias'), next=document.getElementById('nextPageEmergencias');
@@ -1385,15 +1384,13 @@ function renEm(){
     if(!display.length){ tb.innerHTML='<tr><td colspan="13" class="text-center py-3 text-muted">Sin registros</td></tr>'; return; }
     tb.innerHTML='';
     display.forEach(e=>{
-        const ins=e.insumos&&e.insumos.length?e.insumos.map(i=>'<span class="badge bg-info bg-opacity-25 text-dark me-1">'+esc(i.nombre)+' x'+i.cantidad+'</span>').join(''):'—';
-        const tr=document.createElement('tr');
+        const insumosStr=(e.insumos&&e.insumos.length)?e.insumos.map(i=>esc(i.nombre)+' x'+i.cantidad).join(', '):'—';
         const mun=(e.municipio&&MUNICIPIOS.includes(e.municipio))?e.municipio:'—';
-        const diag = e.notas ? '<span class="badge bg-secondary bg-opacity-25 text-dark" title="'+esc(e.notas)+'">'+esc(e.notas.length > 42 ? e.notas.substring(0,42)+'…' : e.notas)+'</span>' : '—';
-        tr.innerHTML='<td class="text-nowrap">'+formatLocalDateTime(e.fecha)+'</td><td><strong>'+esc(e.paciente)+'</strong></td><td>'+(e.edad!=null?e.edad:'—')+'</td><td>'+(e.rango_edad||'—')+'</td><td>'+(e.cedula?esc(e.cedula):'—')+'</td><td><strong>'+esc(e.profesional||'—')+'</strong></td><td>'+(e.tipoEmergencia?esc(e.tipoEmergencia):'—')+'</td><td>'+e.duracion+' min</td><td>'+(e.direccion?esc(e.direccion):'—')+'</td><td>'+(mun!=='—'?'<span class="badge bg-info bg-opacity-25 text-dark">'+esc(mun)+'</span>':'—')+'</td><td>'+diag+'</td><td>'+ins+'</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-secondary" onclick="edEm(\''+e.id+'\')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="elEm(\''+e.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td class="text-nowrap">'+formatLocalDateTime(e.fecha)+'</td><td><strong>'+esc(e.paciente)+'</strong></td><td>'+(e.edad!=null?e.edad:'—')+'</td><td>'+(e.rango_edad||'—')+'</td><td>'+(e.cedula?esc(e.cedula):'—')+'</td><td>'+esc(e.profesional||'—')+'</td><td>'+esc(e.tipo_atencion||e.tipoEmergencia||'—')+'</td><td>'+(e.duracion||0)+' min</td><td>'+(e.direccion?esc(e.direccion):'—')+'</td><td>'+(mun!=='—'?'<span class="badge bg-info bg-opacity-25 text-dark">'+esc(mun)+'</span>':'—')+'</td><td>'+(e.notas?esc(e.notas):'—')+'</td><td><small>'+insumosStr+'</small></td><td class="text-nowrap"><button class="btn btn-sm btn-outline-secondary" onclick="edEm(\''+e.id+'\')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="elEm(\''+e.id+'\')"><i class="fas fa-trash"></i></button></td>';
         tb.appendChild(tr);
     });
 }
-
 document.getElementById('prevPageEmergencias').addEventListener('click',()=>{ if(pagEmergencias.page>0){ pagEmergencias.page--; renEm(); } });
 document.getElementById('nextPageEmergencias').addEventListener('click',()=>{ if((pagEmergencias.page+1)*pagEmergencias.size<filtEm().length){ pagEmergencias.page++; renEm(); } });
 document.getElementById('btnFiltrarEmergencias').addEventListener('click',()=>{ pagEmergencias.page=0; renEm(); });
@@ -1401,689 +1398,636 @@ document.getElementById('btnLimpiarEmergencias').addEventListener('click',()=>{ 
 
 // ----- INVENTARIO -----
 function updInv(){
+    const usedMap={};
+    emergencias.forEach(e=>{ if(e.insumos) e.insumos.forEach(i=>{ usedMap[i.nombre]=(usedMap[i.nombre]||0)+i.cantidad; }); });
+    const sedeSel=document.getElementById('filterInventarioSede'); const sedeFilter=sedeSel?sedeSel.value:'todas';
+    const filtered=inventario.filter(i=>sedeFilter==='todas'||i.sede===sedeFilter);
+    const c=document.getElementById('inventarioCountHeader'); if(c) c.innerText=filtered.length;
     const tb=document.getElementById('inventarioBody'); if(!tb) return;
-    const sedeFiltro=document.getElementById('filterInventarioSede').value;
-    let inv=inventario;
-    if(sedeFiltro&&sedeFiltro!=='todas') inv=inv.filter(i=>i.sede===sedeFiltro);
-    if(userRole!=='admin'&&userSede) inv=inv.filter(i=>i.sede===userSede);
-    const c=document.getElementById('inventarioCountHeader'); if(c) c.innerText=inventario.length;
-    const um={};
-    emergencias.forEach(e=>{ if(e.insumos) e.insumos.forEach(i=>{ um[i.nombre]=(um[i.nombre]||0)+i.cantidad; }); });
+    if(!filtered.length){ tb.innerHTML='<tr><td colspan="7" class="text-center py-3 text-muted">Sin insumos</td></tr>'; return; }
     tb.innerHTML='';
-    inv.forEach(item=>{
-        const u=um[item.nombre]||0, d=item.stock-u, lb=item.stock<20;
+    filtered.forEach(i=>{
+        const usado=usedMap[i.nombre]||0;
+        const disponible=(i.stock||0)-usado;
+        const estado=disponible<=0?'<span class="badge bg-danger">Sin stock</span>':(disponible<5?'<span class="badge bg-warning text-dark">Bajo</span>':'<span class="badge bg-success">OK</span>');
         const tr=document.createElement('tr');
-        if(lb) tr.className='table-warning';
-        tr.innerHTML='<td><strong>'+esc(item.nombre)+'</strong> <span class="badge bg-light text-dark">'+esc(item.sede||'General')+'</span></td><td>'+item.stock+'</td><td>'+esc(item.unidad)+'</td><td>'+u+'</td><td>'+d+'</td><td>'+(lb?'<span class="badge bg-warning text-dark">Bajo</span>':'<span class="badge bg-success">OK</span>')+'</td><td><button class="btn btn-sm btn-outline-primary" onclick="ajStock(\''+item.id+'\')"><i class="fas fa-plus-minus"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="delInv(\''+item.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        tr.innerHTML='<td><strong>'+esc(i.nombre)+'</strong></td><td>'+(i.stock||0)+'</td><td>'+esc(i.unidad||'u')+'</td><td>'+usado+'</td><td>'+disponible+'</td><td>'+estado+'</td><td><button class="btn btn-sm btn-outline-secondary" onclick="edInv(\''+i.id+'\')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-outline-danger" onclick="elInv(\''+i.id+'\')"><i class="fas fa-trash"></i></button></td>';
         tb.appendChild(tr);
     });
 }
-async function ajStock(id){
-    const it=inventario.find(i=>i.id===id); if(!it) return;
-    const v=prompt('Ajuste (+5, -3):','0');
-    if(v===null||isNaN(parseFloat(v))) return;
-    try{ const ns=Math.max(0,it.stock+parseFloat(v)); const r=await sb.from('inventario').update({stock:ns}).eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); }
-}
-async function delInv(id){ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('inventario').delete().eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); } }
 
-// ----- VEHICULOS -----
+// ----- VEHÍCULOS -----
 function renderVehiculos(){
+    const sedeSel=document.getElementById('filterVehiculoSede'); const sf=sedeSel?sedeSel.value:'todas';
+    const filtered=vehiculos.filter(v=>sf==='todas'||v.sede===sf);
+    const c=document.getElementById('vehiculosCountHeader'); if(c) c.innerText=filtered.length;
     const tb=document.getElementById('vehiculosBody'); if(!tb) return;
-    const sedeFiltro=document.getElementById('filterVehiculoSede').value;
-    let veh=vehiculos;
-    if(sedeFiltro&&sedeFiltro!=='todas') veh=veh.filter(v=>v.sede===sedeFiltro);
-    if(userRole!=='admin'&&userSede) veh=veh.filter(v=>v.sede===userSede);
-    const c=document.getElementById('vehiculosCountHeader'); if(c) c.innerText=vehiculos.length;
+    if(!filtered.length){ tb.innerHTML='<tr><td colspan="6" class="text-center py-3 text-muted">Sin vehículos</td></tr>'; return; }
     tb.innerHTML='';
-    veh.forEach(v=>{
-        tb.innerHTML+='<tr><td>'+esc(v.ficha_unidad)+'</td><td><span class="badge bg-info text-dark">'+esc(v.sede||'—')+'</span></td><td>'+esc(v.asignacion||'—')+'</td><td>'+esc(v.marca_modelo||'—')+'</td><td>'+esc(v.placa||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="delVehiculo(\''+v.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+    filtered.forEach(v=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td><strong>'+esc(v.ficha_unidad||'')+'</strong></td><td>'+esc(v.sede||'—')+'</td><td>'+esc(v.asignacion||'—')+'</td><td>'+esc(v.marca_modelo||'—')+'</td><td>'+esc(v.placa||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="elVeh(\''+v.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        tb.appendChild(tr);
     });
 }
-async function delVehiculo(id){ if(!confirm('¿Eliminar vehículo?')) return; try{ const r=await sb.from('vehiculos').delete().eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); } }
 
 // ----- MANTENIMIENTO -----
 function renderMantenimientos(){
+    const vMap={}; vehiculos.forEach(v=>vMap[v.id]=v.ficha_unidad);
+    const sedeSel=document.getElementById('filterMantSede'); const sf=sedeSel?sedeSel.value:'todas';
+    const filtered=mantenimientos.filter(m=>{ const v=vehiculos.find(x=>x.id===m.vehiculo_id); return sf==='todas'||(v&&v.sede===sf); });
+    const c=document.getElementById('mantenimientoCountHeader'); if(c) c.innerText=filtered.length;
     const tb=document.getElementById('mantenimientoBody'); if(!tb) return;
-    let mants=mantenimientos;
-    const sedeFiltro=document.getElementById('filterMantSede').value;
-    if(sedeFiltro&&sedeFiltro!=='todas'){ const vIds=vehiculos.filter(v=>v.sede===sedeFiltro).map(v=>v.id); mants=mants.filter(m=>vIds.includes(m.vehiculo_id)); }
-    const c=document.getElementById('mantenimientoCountHeader'); if(c) c.innerText=mantenimientos.length;
+    if(!filtered.length){ tb.innerHTML='<tr><td colspan="7" class="text-center py-3 text-muted">Sin registros</td></tr>'; return; }
     tb.innerHTML='';
-    mants.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(m=>{
-        const v=vehiculos.find(x=>x.id===m.vehiculo_id);
-        tb.innerHTML+='<tr><td>'+m.fecha+'</td><td>'+(v?esc(v.ficha_unidad):'?')+'</td><td>'+(m.km_actual||'—')+'</td><td>'+(m.proximo_cambio||'—')+'</td><td>'+esc(m.descripcion_producto||'—')+'</td><td>'+esc(m.marca||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="delMant(\''+m.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+    filtered.forEach(m=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+formatLocalDateTime(m.fecha)+'</td><td>'+esc(vMap[m.vehiculo_id]||'—')+'</td><td>'+esc(m.km_actual||m.km||'—')+'</td><td>'+esc(m.prox_cambio||'—')+'</td><td>'+esc(m.producto||'—')+'</td><td>'+esc(m.marca||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="elMant(\''+m.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        tb.appendChild(tr);
     });
 }
-async function delMant(id){ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('registro_mantenimiento').delete().eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); } }
 
 // ----- COMBUSTIBLE -----
 function renderCombustibles(){
+    const vMap={}; vehiculos.forEach(v=>vMap[v.id]=v.ficha_unidad);
+    const sedeSel=document.getElementById('filterCombSede'); const sf=sedeSel?sedeSel.value:'todas';
+    const filtered=combustibles.filter(c=>{ const v=vehiculos.find(x=>x.id===c.vehiculo_id); return sf==='todas'||(v&&v.sede===sf); });
+    const c=document.getElementById('combustibleCountHeader'); if(c) c.innerText=filtered.length;
     const tb=document.getElementById('combustibleBody'); if(!tb) return;
-    let combs=combustibles;
-    const sedeFiltro=document.getElementById('filterCombSede').value;
-    if(sedeFiltro&&sedeFiltro!=='todas'){ const vIds=vehiculos.filter(v=>v.sede===sedeFiltro).map(v=>v.id); combs=combs.filter(c=>vIds.includes(c.vehiculo_id)); }
-    const c=document.getElementById('combustibleCountHeader'); if(c) c.innerText=combustibles.length;
+    if(!filtered.length){ tb.innerHTML='<tr><td colspan="8" class="text-center py-3 text-muted">Sin registros</td></tr>'; return; }
     tb.innerHTML='';
-    combs.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(c=>{
-        const v=vehiculos.find(x=>x.id===c.vehiculo_id);
-        tb.innerHTML+='<tr><td>'+c.fecha+'</td><td>'+(v?esc(v.ficha_unidad):'?')+'</td><td>'+(c.km_actual||'—')+'</td><td>'+(c.litros||'—')+' L</td><td>'+esc(c.estacion||'—')+'</td><td>'+(c.monto_bs||'—')+'</td><td>'+esc(c.responsable||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="delComb(\''+c.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+    filtered.forEach(c=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+formatLocalDateTime(c.fecha)+'</td><td>'+esc(vMap[c.vehiculo_id]||'—')+'</td><td>'+esc(c.km||'—')+'</td><td>'+esc(c.litros||'—')+'</td><td>'+esc(c.estacion||'—')+'</td><td>'+esc(c.monto_bs||'—')+'</td><td>'+esc(c.responsable||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="elComb(\''+c.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        tb.appendChild(tr);
     });
 }
-async function delComb(id){ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('carga_combustible').delete().eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); } }
 
 // ----- GUARDIAS -----
 function renderGuardias(){
+    const vMap={}; vehiculos.forEach(v=>vMap[v.id]=v.ficha_unidad);
+    const sedeSel=document.getElementById('filterGuardiaSede'); const sf=sedeSel?sedeSel.value:'todas';
+    const filtered=guardias.filter(g=>{ const v=vehiculos.find(x=>x.id===g.vehiculo_id); return sf==='todas'||(v&&v.sede===sf); });
+    const c=document.getElementById('guardiasCountHeader'); if(c) c.innerText=filtered.length;
     const tb=document.getElementById('guardiasBody'); if(!tb) return;
-    let gs=guardias;
-    const sedeFiltro=document.getElementById('filterGuardiaSede').value;
-    if(sedeFiltro&&sedeFiltro!=='todas'){ const vIds=vehiculos.filter(v=>v.sede===sedeFiltro).map(v=>v.id); gs=gs.filter(g=>vIds.includes(g.vehiculo_id)); }
-    const c=document.getElementById('guardiasCountHeader'); if(c) c.innerText=guardias.length;
+    if(!filtered.length){ tb.innerHTML='<tr><td colspan="8" class="text-center py-3 text-muted">Sin registros</td></tr>'; return; }
     tb.innerHTML='';
-    gs.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(g=>{
-        const v=vehiculos.find(x=>x.id===g.vehiculo_id);
-        tb.innerHTML+='<tr><td>'+g.fecha+' '+g.hora+'</td><td>'+(v?esc(v.ficha_unidad):'?')+'</td><td>'+(g.km_entrega||'—')+'</td><td>'+(g.km_recibe||'—')+'</td><td>'+esc(g.nivel_gasolina||'—')+'</td><td>'+esc(g.conductor_entrega||'—')+'</td><td>'+esc(g.conductor_recibe||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="delGuardia(\''+g.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+    filtered.forEach(g=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+formatLocalDateTime(g.fecha)+(g.hora?' '+g.hora:'')+'</td><td>'+esc(vMap[g.vehiculo_id]||'—')+'</td><td>'+esc(g.km_entrega||'—')+'</td><td>'+esc(g.km_recibe||'—')+'</td><td>'+esc(g.gasolina||'—')+'</td><td>'+esc(g.conductor_entrega||'—')+'</td><td>'+esc(g.conductor_recibe||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="elGuardia(\''+g.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        tb.appendChild(tr);
     });
 }
-async function delGuardia(id){ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('entrega_guardia').delete().eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); } }
 
 // ----- INV VEHICULAR -----
 function renderInvVehiculos(){
+    const vMap={}; vehiculos.forEach(v=>vMap[v.id]=v.ficha_unidad);
+    const sedeSel=document.getElementById('filterInvVehSede'); const sf=sedeSel?sedeSel.value:'todas';
+    const filtered=invVehiculos.filter(i=>{ const v=vehiculos.find(x=>x.id===i.vehiculo_id); return sf==='todas'||(v&&v.sede===sf); });
+    const c=document.getElementById('invVehiculoCountHeader'); if(c) c.innerText=filtered.length;
     const tb=document.getElementById('invVehiculoBody'); if(!tb) return;
-    let invs=invVehiculos;
-    const sedeFiltro=document.getElementById('filterInvVehSede').value;
-    if(sedeFiltro&&sedeFiltro!=='todas'){ const vIds=vehiculos.filter(v=>v.sede===sedeFiltro).map(v=>v.id); invs=invs.filter(i=>vIds.includes(i.vehiculo_id)); }
-    const c=document.getElementById('invVehiculoCountHeader'); if(c) c.innerText=invVehiculos.length;
+    if(!filtered.length){ tb.innerHTML='<tr><td colspan="5" class="text-center py-3 text-muted">Sin registros</td></tr>'; return; }
     tb.innerHTML='';
-    invs.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).forEach(i=>{
-        const v=vehiculos.find(x=>x.id===i.vehiculo_id);
-        tb.innerHTML+='<tr><td>'+i.fecha+'</td><td>'+(v?esc(v.ficha_unidad):'?')+'</td><td>'+(i.km_actual||'—')+'</td><td>'+esc(i.observaciones||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="delInvVeh(\''+i.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+    filtered.forEach(i=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML='<td>'+formatLocalDateTime(i.fecha)+'</td><td>'+esc(vMap[i.vehiculo_id]||'—')+'</td><td>'+esc(i.km||'—')+'</td><td>'+esc(i.observaciones||'—')+'</td><td><button class="btn btn-sm btn-outline-danger" onclick="elInvVeh(\''+i.id+'\')"><i class="fas fa-trash"></i></button></td>';
+        tb.appendChild(tr);
     });
 }
-async function delInvVeh(id){ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('inventario_vehiculo').delete().eq('id',id); if(r.error) throw r.error; }catch(err){ toast(err.message,'error'); } }
 
 // ========================================================================
-// FORM: LLAMADAS
+// ANÁLISIS
+// ========================================================================
+function updAnal(){
+    if(typeof Chart==='undefined') return;
+    const sedeSel=document.getElementById('analisisSede');
+    const sf=sedeSel?sedeSel.value:'todas';
+    let datosL=interacciones.filter(i=>sf==='todas'||i.municipio===sf);
+    let datosE=emergencias.filter(e=>sf==='todas'||e.municipio===sf);
+
+    const destroyIf=id=>{ if(chartsMap[id]){ chartsMap[id].destroy(); delete chartsMap[id]; } };
+    const mk=(id,cfg)=>{ destroyIf(id); const el=document.getElementById(id); if(!el) return; chartsMap[id]=new Chart(el,cfg); };
+
+    // Evolución diaria
+    const dayMap={};
+    datosL.concat(datosE).forEach(x=>{ const d=new Date(x.fecha).toISOString().slice(0,10); dayMap[d]=(dayMap[d]||0)+1; });
+    const days=Object.keys(dayMap).sort().slice(-14);
+    mk('evolucionDiariaChart',{type:'line',data:{labels:days,datasets:[{label:'Atenciones',data:days.map(d=>dayMap[d]),borderColor:'#0b5e7e',backgroundColor:'rgba(11,94,126,0.12)',tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+    // Comunidades
+    const comMap={};
+    datosE.forEach(e=>{ if(e.direccion) comMap[e.direccion]=(comMap[e.direccion]||0)+1; });
+    const comTop=Object.entries(comMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    mk('atencionesPorSedeChart',{type:'bar',data:{labels:comTop.map(c=>c[0].substring(0,20)),datasets:[{label:'Atenciones',data:comTop.map(c=>c[1]),backgroundColor:'#1a8fa8'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},indexAxis:'y'}});
+    const ct=document.getElementById('comunidadesTable'); if(ct) ct.innerHTML=comTop.map(c=>'<span class="badge bg-light text-dark me-1">'+esc(c[0])+': '+c[1]+'</span>').join('');
+
+    // Top patologías
+    const diagMap={};
+    datosE.forEach(e=>{ if(e.notas){ const key=e.notas.split('(')[0].trim(); diagMap[key]=(diagMap[key]||0)+1; } });
+    const diagTop=Object.entries(diagMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    mk('tiposEmergenciasChart',{type:'bar',data:{labels:diagTop.map(d=>d[0].substring(0,25)),datasets:[{data:diagTop.map(d=>d[1]),backgroundColor:'#e67e22'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},indexAxis:'y'}});
+    const dt=document.getElementById('tiposEmergenciasTable'); if(dt) dt.innerHTML=diagTop.map(d=>'<span class="badge bg-light text-dark me-1">'+esc(d[0])+': '+d[1]+'</span>').join('');
+
+    // Tipos llamadas
+    const tipoMap={};
+    datosL.forEach(l=>{ const k=l.tipo_atencion||'Otro'; tipoMap[k]=(tipoMap[k]||0)+1; });
+    const tipoTop=Object.entries(tipoMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    mk('tiposLlamadasChart',{type:'bar',data:{labels:tipoTop.map(t=>t[0]),datasets:[{data:tipoTop.map(t=>t[1]),backgroundColor:'#1e88e5'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+    const tt=document.getElementById('tiposLlamadasTable'); if(tt) tt.innerHTML=tipoTop.map(t=>'<span class="badge bg-light text-dark me-1">'+esc(t[0])+': '+t[1]+'</span>').join('');
+
+    // Días semana
+    const dowMap=[0,0,0,0,0,0,0];
+    datosE.forEach(e=>{ dowMap[new Date(e.fecha).getDay()]++; });
+    mk('atencionesPorDiaSemanaChart',{type:'bar',data:{labels:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],datasets:[{data:dowMap,backgroundColor:'#2e7d64'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+    // Top insumos
+    const insMap={};
+    datosE.forEach(e=>{ if(e.insumos) e.insumos.forEach(i=>{ insMap[i.nombre]=(insMap[i.nombre]||0)+i.cantidad; }); });
+    const insTop=Object.entries(insMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    mk('topInsumosChart',{type:'doughnut',data:{labels:insTop.map(i=>i[0].substring(0,20)),datasets:[{data:insTop.map(i=>i[1]),backgroundColor:['#0b5e7e','#1a8fa8','#e67e22','#2ecc71','#9b59b6']}]},options:{responsive:true,maintainAspectRatio:false}});
+    const it=document.getElementById('topInsumosTable'); if(it) it.innerHTML=insTop.map(i=>'<span class="badge bg-light text-dark me-1">'+esc(i[0])+': '+i[1]+'</span>').join('');
+
+    // Por hora
+    const hourMap=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+    datosL.forEach(l=>{ hourMap[new Date(l.fecha).getHours()]++; });
+    mk('llamadasPorHoraChart',{type:'bar',data:{labels:hourMap.map((_,i)=>i+':00'),datasets:[{data:hourMap,backgroundColor:'#8e44ad'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+    // Duración por hora
+    const durMap=Array(24).fill(0), cntMap=Array(24).fill(0);
+    datosL.concat(datosE).forEach(x=>{ const h=new Date(x.fecha).getHours(); durMap[h]+=(x.duracion||0); cntMap[h]++; });
+    const durAvg=durMap.map((d,i)=>cntMap[i]?parseFloat((d/cntMap[i]).toFixed(1)):0);
+    mk('duracionPorHoraChart',{type:'line',data:{labels:durAvg.map((_,i)=>i+':00'),datasets:[{data:durAvg,borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,0.1)',tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+    // Indicadores
+    let peak=0, peakCount=0;
+    hourMap.forEach((v,i)=>{ if(v>peakCount){ peakCount=v; peak=i; } });
+    const ph=document.getElementById('peakHour'); if(ph) ph.innerText=peakCount?peak+':00':'--';
+    const phc=document.getElementById('peakHourCount'); if(phc) phc.innerText=peakCount||'--';
+    let maxDur=0, maxDurHour='--';
+    durAvg.forEach((v,i)=>{ if(v>maxDur){ maxDur=v; maxDurHour=i+':00'; } });
+    const mdh=document.getElementById('maxAvgDurationHour'); if(mdh) mdh.innerText=maxDurHour;
+}
+
+// ========================================================================
+// CRUD LLAMADAS
 // ========================================================================
 document.getElementById('btnCrearNuevoLlamada').addEventListener('click',()=>{
-    document.getElementById('interaccionForm').reset();
-    document.getElementById('formTitleLlamada').textContent='Registrar nueva atención telefónica';
     currentEditingId=null;
-    document.getElementById('edadUnidad').value='años';
-    actualizarDisplayRango('edad','edadUnidad','rangoEdadDisplay');
+    document.getElementById('formTitleLlamada').textContent='Registrar nueva atención telefónica';
+    document.getElementById('interaccionForm').reset();
+    document.getElementById('fechaHora').value=toLocalInput(new Date().toISOString());
+    document.getElementById('operador').value=currentUser?document.getElementById('userDisplayName').textContent:'';
     document.getElementById('formLlamadaCard').classList.remove('d-none');
-    if(userRole!=='admin'&&userSede) document.getElementById('municipio').value=userSede;
 });
 
-document.getElementById('interaccionForm').addEventListener('submit',async(e)=>{
+document.getElementById('interaccionForm').addEventListener('submit', async function(e){
     e.preventDefault();
     const btn=document.getElementById('btnSubmitLlamada'); setBtnLoading(btn,true);
-    const fechaLocal=document.getElementById('fechaHora').value;
-    if(!fechaLocal){ toast('Seleccione fecha','error'); setBtnLoading(btn,false); return; }
-    const parts=fechaLocal.split('T'), dp=parts[0].split('-'), tp=parts[1].split(':');
-    const fechaObj=new Date(parseInt(dp[0]),parseInt(dp[1])-1,parseInt(dp[2]),parseInt(tp[0]),parseInt(tp[1]));
-    const fechaISO=toISOStringLocal(fechaObj);
-
-    const edadData = leerEdadFormulario('edad','edadUnidad');
-    let mun=document.getElementById('municipio').value;
-    if(userRole!=='admin'&&userSede) mun=userSede;
-    const p={
-        fecha:fechaISO, paciente:document.getElementById('paciente').value.trim(),
-        edad:edadData.edadAnios, rango_edad:edadData.rango,
-        cedula:document.getElementById('cedula').value.trim()||null,
-        telefono:document.getElementById('telefono').value.trim(),
-        duracion:parseFloat(document.getElementById('duracion').value)||0,
-        operador:document.getElementById('operador').value.trim(),
-        tipo_atencion:document.getElementById('tipoAtencion').value,
-        descripcion:document.getElementById('descripcion').value.trim()||null,
-        direccion:document.getElementById('direccion').value.trim()||null,
-        municipio:mun||null
-    };
     try{
+        const edadData=leerEdadFormulario('edad','edadUnidad');
+        const dtVal=document.getElementById('fechaHora').value;
+        const payload={
+            fecha: dtVal?new Date(dtVal).toISOString():new Date().toISOString(),
+            paciente: document.getElementById('paciente').value.trim(),
+            edad: edadData.edadAnios,
+            rango_edad: edadData.rango,
+            cedula: document.getElementById('cedula').value.trim(),
+            telefono: document.getElementById('telefono').value.trim(),
+            direccion: document.getElementById('direccion').value.trim(),
+            municipio: document.getElementById('municipio').value,
+            duracion: parseFloat(document.getElementById('duracion').value)||0,
+            operador: document.getElementById('operador').value.trim(),
+            tipo_atencion: document.getElementById('tipoAtencion').value,
+            descripcion: document.getElementById('descripcion').value.trim()
+        };
+        if(!payload.paciente||!payload.telefono) throw new Error('Complete los campos obligatorios');
         if(currentEditingId){
-            const r=await sb.from('interacciones').update(p).eq('id',currentEditingId);
+            const r=await sb.from('interacciones').update(payload).eq('id',currentEditingId);
             if(r.error) throw r.error;
-            toast('Llamada actualizada','success');
+            toast('Llamada actualizada');
         } else {
-            const r=await sb.from('interacciones').insert([p]);
+            const r=await sb.from('interacciones').insert([payload]);
             if(r.error) throw r.error;
-            toast('Llamada registrada','success');
+            toast('Llamada registrada');
         }
-        currentEditingId=null;
         document.getElementById('formLlamadaCard').classList.add('d-none');
-    }catch(err){ toast(err.message,'error'); }
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
     setBtnLoading(btn,false);
 });
 
-window.edLL=(id)=>{
+window.edLL=function(id){
     const i=interacciones.find(x=>x.id===id); if(!i) return;
     currentEditingId=id;
+    document.getElementById('formTitleLlamada').textContent='Editar atención telefónica';
     document.getElementById('paciente').value=i.paciente||'';
-    setEdadEnForm('edad','edadUnidad','rangoEdadDisplay', i.edad, i.rango_edad);
+    setEdadEnForm('edad','edadUnidad','rangoEdadDisplay',i.edad,i.rango_edad);
     document.getElementById('cedula').value=i.cedula||'';
     document.getElementById('telefono').value=i.telefono||'';
+    document.getElementById('direccion').value=i.direccion||'';
+    document.getElementById('municipio').value=i.municipio||'';
     document.getElementById('fechaHora').value=toLocalInput(i.fecha);
-    document.getElementById('duracion').value=i.duracion;
+    document.getElementById('duracion').value=i.duracion||'';
     document.getElementById('operador').value=i.operador||'';
     document.getElementById('tipoAtencion').value=i.tipo_atencion||'Consulta';
     document.getElementById('descripcion').value=i.descripcion||'';
-    document.getElementById('direccion').value=i.direccion||'';
-    document.getElementById('municipio').value=MUNICIPIOS.includes(i.municipio)?i.municipio:'';
     document.getElementById('formLlamadaCard').classList.remove('d-none');
-    document.getElementById('formTitleLlamada').textContent='Editar atención telefónica';
-    document.getElementById('formLlamadaCard').scrollIntoView({behavior:'smooth',block:'start'});
 };
-window.elLL=async(id)=>{ if(!confirm('¿Eliminar?')) return; try{ const r=await sb.from('interacciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminada','info'); }catch(err){ toast(err.message,'error'); } };
+window.elLL=async function(id){
+    if(!confirm('¿Eliminar esta llamada?')) return;
+    try{ const r=await sb.from('interacciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminada'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
-// FORM: EMERGENCIAS
+// CRUD EMERGENCIAS
 // ========================================================================
-document.getElementById('btnCrearNuevoEmergencia').addEventListener('click',()=>{
-    document.getElementById('emergenciaForm').reset();
-    document.getElementById('emergenciaFormTitle').textContent='Registrar nueva atención';
-    currentEditingEmergId=null;
-    tempInsumosEmerg=[]; updInsUI();
-    setDiagnosticoEnForm('');
-    document.getElementById('emergEdadUnidad').value='años';
-    actualizarDisplayRango('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay');
-    document.getElementById('formEmergenciaCard').classList.remove('d-none');
-    if(userRole!=='admin'&&userSede) document.getElementById('emergMunicipio').value=userSede;
-    updDropIns();
-});
+function renderListaInsumosEmerg(){
+    const el=document.getElementById('listaInsumosEmerg'); if(!el) return;
+    if(!tempInsumosEmerg.length){ el.innerHTML='<small class="text-muted">Sin insumos</small>'; return; }
+    el.innerHTML=tempInsumosEmerg.map((i,idx)=>'<span class="badge bg-primary bg-opacity-75">'+esc(i.nombre)+' x'+i.cantidad+' <a href="#" onclick="event.preventDefault();tempInsumosEmerg.splice('+idx+',1);renderListaInsumosEmerg();" class="text-white ms-1">×</a></span>').join('');
+}
+window.renderListaInsumosEmerg=renderListaInsumosEmerg;
 
-document.getElementById('emergMunicipio').addEventListener('change',updDropIns);
-document.getElementById('emergNotas').addEventListener('change',toggleDiagOtro);
+function llenarSelectInsumos(){
+    const sel=document.getElementById('selectInsumoEmerg'); if(!sel) return;
+    while(sel.options.length>0) sel.remove(0);
+    const lista=inventario.filter(i=>userRole==='admin'||!userSede||i.sede===userSede);
+    const opt0=document.createElement('option'); opt0.value=''; opt0.textContent='Seleccione insumo...'; sel.appendChild(opt0);
+    lista.forEach(i=>{ const o=document.createElement('option'); o.value=i.nombre; o.textContent=i.nombre; sel.appendChild(o); });
+}
 
 document.getElementById('btnAgregarInsumoEmerg').addEventListener('click',()=>{
-    const n=document.getElementById('selectInsumoEmerg').value;
-    if(!n) return toast('Seleccione insumo','error');
-    let c=parseInt(document.getElementById('cantidadInsumoEmerg').value); if(isNaN(c)||c<1) c=1;
-    const ex=tempInsumosEmerg.find(i=>i.nombre===n);
-    if(ex) ex.cantidad+=c; else tempInsumosEmerg.push({nombre:n,cantidad:c});
-    updInsUI();
+    const nombre=document.getElementById('selectInsumoEmerg').value;
+    const cant=parseInt(document.getElementById('cantidadInsumoEmerg').value)||1;
+    if(!nombre) return toast('Seleccione insumo','error');
+    tempInsumosEmerg.push({nombre,cantidad:cant});
+    document.getElementById('selectInsumoEmerg').value='';
     document.getElementById('cantidadInsumoEmerg').value=1;
+    renderListaInsumosEmerg();
 });
 
-function updInsUI(){
-    const c=document.getElementById('listaInsumosEmerg'); if(!c) return;
-    c.innerHTML='';
-    if(!tempInsumosEmerg.length){ c.innerHTML='<small class="text-muted">Sin insumos</small>'; return; }
-    tempInsumosEmerg.forEach((ins,idx)=>{
-        const d=document.createElement('div');
-        d.className='dynamic-insumo-item badge bg-primary me-1';
-        d.innerHTML=esc(ins.nombre)+' x'+ins.cantidad+' <button class="btn btn-sm text-white p-0 ms-1" onclick="remIns('+idx+')">×</button>';
-        c.appendChild(d);
-    });
-}
-window.remIns=(idx)=>{ if(idx>=0&&idx<tempInsumosEmerg.length){ tempInsumosEmerg.splice(idx,1); updInsUI(); } };
+document.getElementById('emergNotas').addEventListener('change',toggleDiagOtro);
 
-function updDropIns(){
-    const s=document.getElementById('selectInsumoEmerg'); if(!s) return;
-    s.innerHTML='';
-    const sede=document.getElementById('emergMunicipio').value||(userSede||'');
-    const inv=inventario.filter(i=>i.sede===sede);
-    if(!inv.length){ s.innerHTML='<option value="">Sin insumos en esta sede</option>'; return; }
-    inv.forEach(i=>{ const o=document.createElement('option'); o.value=i.nombre; o.textContent=i.nombre+' ('+i.stock+' '+i.unidad+')'; s.appendChild(o); });
-}
+document.getElementById('btnCrearNuevoEmergencia').addEventListener('click',()=>{
+    currentEditingEmergId=null;
+    document.getElementById('emergenciaFormTitle').textContent='Registrar nueva atención';
+    document.getElementById('emergenciaForm').reset();
+    tempInsumosEmerg=[]; renderListaInsumosEmerg();
+    document.getElementById('emergFechaHora').value=toLocalInput(new Date().toISOString());
+    document.getElementById('emergProfesional').value=currentUser?document.getElementById('userDisplayName').textContent:'';
+    llenarSelectInsumos();
+    document.getElementById('formEmergenciaCard').classList.remove('d-none');
+});
 
-async function aplicarDeltaStock(insumosNuevos, insumosAnteriores, sede){
-    const delta={};
-    (insumosNuevos||[]).forEach(i=>{ delta[i.nombre]=(delta[i.nombre]||0)+i.cantidad; });
-    (insumosAnteriores||[]).forEach(i=>{ delta[i.nombre]=(delta[i.nombre]||0)-i.cantidad; });
-    const errores=[];
-    for(const nombre in delta){
-        const diff=delta[nombre];
-        if(diff===0) continue;
-        const item=inventario.find(x=>x.nombre===nombre&&x.sede===sede);
-        if(!item){ errores.push('"'+nombre+'" no existe en sede "'+sede+'"'); continue; }
-        const nuevoStock=Math.max(0,item.stock-diff);
-        try{
-            const r=await sb.from('inventario').update({stock:nuevoStock}).eq('id',item.id);
-            if(r.error) throw r.error;
-        }catch(err){ errores.push('"'+nombre+'": '+err.message); }
-    }
-    if(errores.length){ toast('Error stock: '+errores[0],'error'); return false; }
-    return true;
-}
-
-document.getElementById('emergenciaForm').addEventListener('submit',async(e)=>{
+document.getElementById('emergenciaForm').addEventListener('submit', async function(e){
     e.preventDefault();
     const btn=document.getElementById('btnSubmitEmergencia'); setBtnLoading(btn,true);
-    const fechaLocal=document.getElementById('emergFechaHora').value;
-    if(!fechaLocal){ toast('Seleccione fecha','error'); setBtnLoading(btn,false); return; }
-    const parts=fechaLocal.split('T'), dp=parts[0].split('-'), tp=parts[1].split(':');
-    const fechaObj=new Date(parseInt(dp[0]),parseInt(dp[1])-1,parseInt(dp[2]),parseInt(tp[0]),parseInt(tp[1]));
-    const fechaISO=toISOStringLocal(fechaObj);
-
-    const edadData = leerEdadFormulario('emergEdad','emergEdadUnidad');
-    let mun=document.getElementById('emergMunicipio').value;
-    if(userRole!=='admin'&&userSede) mun=userSede;
-
-    const diagnostico = obtenerDiagnostico();
-    if(!diagnostico){ toast('Seleccione un diagnóstico','error'); setBtnLoading(btn,false); return; }
-
-    const p={
-        fecha:fechaISO, paciente:document.getElementById('emergPaciente').value.trim(),
-        edad:edadData.edadAnios, rango_edad:edadData.rango,
-        cedula:document.getElementById('emergCedula').value.trim()||null,
-        telefono:document.getElementById('emergTelefono').value.trim()||null,
-        duracion:parseFloat(document.getElementById('emergDuracion').value)||0,
-        profesional:document.getElementById('emergProfesional').value.trim(),
-        tipo_atencion:document.getElementById('emergTipo').value.trim()||null,
-        notas:diagnostico,
-        insumos:tempInsumosEmerg||[],
-        direccion:document.getElementById('emergDireccion').value.trim()||null,
-        municipio:mun||null
-    };
     try{
+        const edadData=leerEdadFormulario('emergEdad','emergEdadUnidad');
+        const dtVal=document.getElementById('emergFechaHora').value;
+        const payload={
+            fecha: dtVal?new Date(dtVal).toISOString():new Date().toISOString(),
+            paciente: document.getElementById('emergPaciente').value.trim(),
+            edad: edadData.edadAnios,
+            rango_edad: edadData.rango,
+            cedula: document.getElementById('emergCedula').value.trim(),
+            telefono: document.getElementById('emergTelefono').value.trim(),
+            direccion: document.getElementById('emergDireccion').value.trim(),
+            municipio: document.getElementById('emergMunicipio').value,
+            duracion: parseFloat(document.getElementById('emergDuracion').value)||0,
+            profesional: document.getElementById('emergProfesional').value.trim(),
+            tipo_atencion: document.getElementById('emergTipo').value.trim()||'Consulta',
+            notas: obtenerDiagnostico(),
+            insumos: tempInsumosEmerg.slice()
+        };
+        if(!payload.paciente||!payload.profesional) throw new Error('Complete los campos obligatorios');
+        if(!payload.notas) throw new Error('Seleccione diagnóstico');
         if(currentEditingEmergId){
-            const ant=emergencias.find(a=>a.id===currentEditingEmergId);
-            const insAnt=(ant&&ant.insumos)?JSON.parse(JSON.stringify(ant.insumos)):[];
-            const r=await sb.from('atenciones').update(p).eq('id',currentEditingEmergId);
+            const r=await sb.from('atenciones').update(payload).eq('id',currentEditingEmergId);
             if(r.error) throw r.error;
-            await aplicarDeltaStock(tempInsumosEmerg, insAnt, mun);
-            toast('Atención actualizada','success');
+            toast('Atención actualizada');
         } else {
-            const r=await sb.from('atenciones').insert([p]);
+            const r=await sb.from('atenciones').insert([payload]);
             if(r.error) throw r.error;
-            await aplicarDeltaStock(tempInsumosEmerg, [], mun);
-            toast('Atención registrada','success');
+            toast('Atención registrada');
         }
-        currentEditingEmergId=null;
-        tempInsumosEmerg=[]; updInsUI();
-        setDiagnosticoEnForm('');
         document.getElementById('formEmergenciaCard').classList.add('d-none');
-    }catch(err){ toast(err.message,'error'); }
+        tempInsumosEmerg=[];
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
     setBtnLoading(btn,false);
 });
 
-window.edEm=(id)=>{
+window.edEm=function(id){
     const e=emergencias.find(x=>x.id===id); if(!e) return;
     currentEditingEmergId=id;
+    document.getElementById('emergenciaFormTitle').textContent='Editar atención';
     document.getElementById('emergPaciente').value=e.paciente||'';
-    setEdadEnForm('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay', e.edad, e.rango_edad);
+    setEdadEnForm('emergEdad','emergEdadUnidad','rangoEmergEdadDisplay',e.edad,e.rango_edad);
     document.getElementById('emergCedula').value=e.cedula||'';
     document.getElementById('emergTelefono').value=e.telefono||'';
-    document.getElementById('emergFechaHora').value=toLocalInput(e.fecha);
-    document.getElementById('emergDuracion').value=e.duracion;
-    document.getElementById('emergProfesional').value=e.profesional||'';
-    document.getElementById('emergTipo').value=e.tipoEmergencia||'';
     document.getElementById('emergDireccion').value=e.direccion||'';
-    document.getElementById('emergMunicipio').value=MUNICIPIOS.includes(e.municipio)?e.municipio:'';
-    setDiagnosticoEnForm(e.notas || '');
-    tempInsumosEmerg=e.insumos?JSON.parse(JSON.stringify(e.insumos)):[];
-    updInsUI(); updDropIns();
+    document.getElementById('emergMunicipio').value=e.municipio||'';
+    document.getElementById('emergFechaHora').value=toLocalInput(e.fecha);
+    document.getElementById('emergDuracion').value=e.duracion||'';
+    document.getElementById('emergProfesional').value=e.profesional||'';
+    document.getElementById('emergTipo').value=e.tipo_atencion||'';
+    setDiagnosticoEnForm(e.notas);
+    tempInsumosEmerg=(e.insumos||[]).slice();
+    llenarSelectInsumos();
+    renderListaInsumosEmerg();
     document.getElementById('formEmergenciaCard').classList.remove('d-none');
-    document.getElementById('emergenciaFormTitle').textContent='Editar atención';
-    document.getElementById('formEmergenciaCard').scrollIntoView({behavior:'smooth',block:'start'});
 };
-
-window.elEm=async(id)=>{
-    const e=emergencias.find(x=>x.id===id); if(!e) return;
-    if(!confirm('¿Eliminar? Se restaurará stock.')) return;
-    try{
-        const r=await sb.from('atenciones').delete().eq('id',id);
-        if(r.error) throw r.error;
-        const insAnt=e.insumos?JSON.parse(JSON.stringify(e.insumos)):[];
-        await aplicarDeltaStock([], insAnt, e.municipio||'General');
-        toast('Eliminada','info');
-    }catch(err){ toast(err.message,'error'); }
+window.elEm=async function(id){
+    if(!confirm('¿Eliminar esta atención?')) return;
+    try{ const r=await sb.from('atenciones').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminada'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
 };
 
 // ========================================================================
-// INVENTARIO NUEVO
+// CRUD INVENTARIO
 // ========================================================================
-document.getElementById('btnNuevoInsumoInventario').addEventListener('click',async()=>{
-    const n=prompt('Nombre del insumo:'); if(!n) return;
-    const u=prompt('Unidad:','unidad')||'unidad';
-    let s=parseInt(prompt('Stock inicial:','0'))||0;
-    let sede=prompt('Sede:','General')||'General';
-    if(userRole!=='admin'&&userSede) sede=userSede;
-    try{
-        const r=await sb.from('inventario').insert([{nombre:n.trim(),stock:s,unidad:u.trim(),sede}]);
-        if(r.error) throw r.error;
-        toast('Insumo agregado','success');
-    }catch(err){ toast(err.message,'error'); }
+document.getElementById('btnNuevoInsumoInventario').addEventListener('click', async ()=>{
+    const nombre=prompt('Nombre del insumo:'); if(!nombre) return;
+    const stock=parseInt(prompt('Stock inicial:','0'))||0;
+    const unidad=prompt('Unidad (ej: u, caja, frasco):','u')||'u';
+    const sede=userRole==='admin'?(prompt('Sede:','')||''):userSede;
+    try{ const r=await sb.from('inventario').insert([{nombre,stock,unidad,sede}]); if(r.error) throw r.error; toast('Insumo creado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
 });
+window.edInv=async function(id){
+    const i=inventario.find(x=>x.id===id); if(!i) return;
+    const stock=prompt('Stock ('+i.nombre+'):',i.stock); if(stock===null) return;
+    try{ const r=await sb.from('inventario').update({stock:parseInt(stock)||0}).eq('id',id); if(r.error) throw r.error; toast('Actualizado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
+window.elInv=async function(id){
+    if(!confirm('¿Eliminar insumo?')) return;
+    try{ const r=await sb.from('inventario').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
-// VEHICULOS NUEVO
+// CRUD VEHÍCULOS
 // ========================================================================
 document.getElementById('btnNuevoVehiculo').addEventListener('click',()=>{
     document.getElementById('vehiculoForm').reset();
+    if(userRole!=='admin'&&userSede){ document.getElementById('vehSede').value=userSede; }
     document.getElementById('formVehiculoCard').classList.remove('d-none');
-    const g=document.getElementById('vehSedeGroup');
-    if(userRole!=='admin'){ g.style.display='none'; } else { g.style.display='block'; }
-    const sel=document.getElementById('vehSede');
-    while(sel.options.length>0) sel.remove(0);
-    if(userRole!=='admin'&&userSede){ const o=document.createElement('option'); o.value=userSede; o.textContent=userSede; sel.appendChild(o); }
-    else MUNICIPIOS.forEach(m=>{ const o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); });
 });
-
-document.getElementById('vehiculoForm').addEventListener('submit',async(e)=>{
+document.getElementById('vehiculoForm').addEventListener('submit', async function(e){
     e.preventDefault();
-    const btn=document.getElementById('btnSubmitVehiculo'); setBtnLoading(btn,true);
-    const p={
-        sede:(userRole==='admin')?document.getElementById('vehSede').value:userSede,
-        ficha_unidad:document.getElementById('vehFicha').value.trim(),
-        asignacion:document.getElementById('vehAsignacion').value.trim()||null,
-        marca_modelo:document.getElementById('vehMarcaModelo').value.trim()||null,
-        placa:document.getElementById('vehPlaca').value.trim()||null,
-        cod_aceite:document.getElementById('vehCodAceite').value.trim()||null,
-        cant_aceite:document.getElementById('vehCantAceite').value.trim()||null,
-        cod_filtro:document.getElementById('vehFiltro').value.trim()||null,
-        cod_filtro_gasoil:document.getElementById('vehFiltroGasoil').value.trim()||null,
-        cod_filtro_aire:document.getElementById('vehFiltroAire').value.trim()||null
-    };
     try{
-        const r=await sb.from('vehiculos').insert([p]);
+        const payload={
+            sede: document.getElementById('vehSede').value,
+            ficha_unidad: document.getElementById('vehFicha').value.trim(),
+            asignacion: document.getElementById('vehAsignacion').value.trim(),
+            marca_modelo: document.getElementById('vehMarcaModelo').value.trim(),
+            placa: document.getElementById('vehPlaca').value.trim(),
+            cod_aceite: document.getElementById('vehCodAceite').value.trim(),
+            cant_aceite: document.getElementById('vehCantAceite').value.trim(),
+            filtro_aceite: document.getElementById('vehFiltro').value.trim(),
+            filtro_gasoil: document.getElementById('vehFiltroGasoil').value.trim(),
+            filtro_aire: document.getElementById('vehFiltroAire').value.trim()
+        };
+        if(!payload.ficha_unidad) throw new Error('Ficha requerida');
+        const r=await sb.from('vehiculos').insert([payload]);
         if(r.error) throw r.error;
+        toast('Vehículo registrado');
         document.getElementById('formVehiculoCard').classList.add('d-none');
-        toast('Vehículo registrado','success');
-    }catch(err){ toast(err.message,'error'); }
-    setBtnLoading(btn,false);
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
 });
+window.elVeh=async function(id){
+    if(!confirm('¿Eliminar vehículo?')) return;
+    try{ const r=await sb.from('vehiculos').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
-// MANT NUEVO
+// CRUD MANTENIMIENTO
 // ========================================================================
 document.getElementById('btnNuevoMant').addEventListener('click',()=>{
     document.getElementById('mantenimientoForm').reset();
-    document.getElementById('mantFecha').valueAsDate=new Date();
+    document.getElementById('mantFecha').value=new Date().toISOString().slice(0,10);
     document.getElementById('formMantCard').classList.remove('d-none');
 });
-document.getElementById('mantenimientoForm').addEventListener('submit',async(e)=>{
+document.getElementById('mantenimientoForm').addEventListener('submit', async function(e){
     e.preventDefault();
-    const p={
-        vehiculo_id:document.getElementById('mantVehiculo').value,
-        fecha:document.getElementById('mantFecha').value,
-        km_actual:parseFloat(document.getElementById('mantKm').value)||0,
-        proximo_cambio:parseFloat(document.getElementById('mantProx').value)||0,
-        descripcion_producto:document.getElementById('mantProducto').value.trim()||null,
-        marca:document.getElementById('mantMarca').value.trim()||null,
-        observaciones:document.getElementById('mantObs').value.trim()||null
-    };
     try{
-        const r=await sb.from('registro_mantenimiento').insert([p]);
+        const payload={
+            vehiculo_id: document.getElementById('mantVehiculo').value,
+            fecha: document.getElementById('mantFecha').value,
+            km_actual: parseFloat(document.getElementById('mantKm').value)||0,
+            prox_cambio: parseFloat(document.getElementById('mantProx').value)||0,
+            producto: document.getElementById('mantProducto').value.trim(),
+            marca: document.getElementById('mantMarca').value.trim(),
+            observaciones: document.getElementById('mantObs').value.trim()
+        };
+        if(!payload.vehiculo_id) throw new Error('Seleccione vehículo');
+        const r=await sb.from('registro_mantenimiento').insert([payload]);
         if(r.error) throw r.error;
+        toast('Mantenimiento registrado');
         document.getElementById('formMantCard').classList.add('d-none');
-        toast('Mantenimiento registrado','success');
-    }catch(err){ toast(err.message,'error'); }
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
 });
+window.elMant=async function(id){
+    if(!confirm('¿Eliminar registro?')) return;
+    try{ const r=await sb.from('registro_mantenimiento').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
-// COMB NUEVO
+// CRUD COMBUSTIBLE
 // ========================================================================
 document.getElementById('btnNuevoComb').addEventListener('click',()=>{
     document.getElementById('combustibleForm').reset();
-    document.getElementById('combFecha').valueAsDate=new Date();
+    document.getElementById('combFecha').value=new Date().toISOString().slice(0,10);
     document.getElementById('formCombCard').classList.remove('d-none');
 });
-document.getElementById('combustibleForm').addEventListener('submit',async(e)=>{
+document.getElementById('combustibleForm').addEventListener('submit', async function(e){
     e.preventDefault();
-    const p={
-        vehiculo_id:document.getElementById('combVehiculo').value,
-        fecha:document.getElementById('combFecha').value,
-        km_actual:parseFloat(document.getElementById('combKm').value)||0,
-        tipo_combustible:document.getElementById('combTipo').value.trim()||null,
-        litros:parseFloat(document.getElementById('combLitros').value)||0,
-        estacion:document.getElementById('combEstacion').value.trim()||null,
-        monto_bs:parseFloat(document.getElementById('combMontoBs').value)||0,
-        monto_usd:parseFloat(document.getElementById('combMontoUsd').value)||0,
-        responsable:document.getElementById('combResp').value.trim()||null
-    };
     try{
-        const r=await sb.from('carga_combustible').insert([p]);
+        const payload={
+            vehiculo_id: document.getElementById('combVehiculo').value,
+            fecha: document.getElementById('combFecha').value,
+            km: parseFloat(document.getElementById('combKm').value)||0,
+            tipo: document.getElementById('combTipo').value.trim(),
+            litros: parseFloat(document.getElementById('combLitros').value)||0,
+            estacion: document.getElementById('combEstacion').value.trim(),
+            monto_bs: parseFloat(document.getElementById('combMontoBs').value)||0,
+            monto_usd: parseFloat(document.getElementById('combMontoUsd').value)||0,
+            responsable: document.getElementById('combResp').value.trim()
+        };
+        if(!payload.vehiculo_id) throw new Error('Seleccione vehículo');
+        const r=await sb.from('carga_combustible').insert([payload]);
         if(r.error) throw r.error;
+        toast('Carga registrada');
         document.getElementById('formCombCard').classList.add('d-none');
-        toast('Carga registrada','success');
-    }catch(err){ toast(err.message,'error'); }
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
 });
+window.elComb=async function(id){
+    if(!confirm('¿Eliminar registro?')) return;
+    try{ const r=await sb.from('carga_combustible').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
-// GUARDIA NUEVA
+// CRUD GUARDIAS
 // ========================================================================
 document.getElementById('btnNuevoGuardia').addEventListener('click',()=>{
     document.getElementById('guardiaForm').reset();
-    document.getElementById('guardiaFecha').valueAsDate=new Date();
+    document.getElementById('guardiaFecha').value=new Date().toISOString().slice(0,10);
     document.getElementById('formGuardiaCard').classList.remove('d-none');
 });
-document.getElementById('guardiaForm').addEventListener('submit',async(e)=>{
+document.getElementById('guardiaForm').addEventListener('submit', async function(e){
     e.preventDefault();
-    const p={
-        vehiculo_id:document.getElementById('guardiaVehiculo').value,
-        fecha:document.getElementById('guardiaFecha').value,
-        hora:document.getElementById('guardiaHora').value,
-        km_entrega:parseFloat(document.getElementById('guardiaKmEnt').value)||0,
-        km_recibe:parseFloat(document.getElementById('guardiaKmRec').value)||0,
-        nivel_gasolina:document.getElementById('guardiaGas').value,
-        nivel_aceite:document.getElementById('guardiaAceite').value,
-        nivel_hidraulico:document.getElementById('guardiaHid').value,
-        nivel_refrigerante:document.getElementById('guardiaRef').value,
-        observaciones:document.getElementById('guardiaObs').value.trim()||null,
-        conductor_entrega:document.getElementById('guardiaEnt').value.trim()||null,
-        conductor_recibe:document.getElementById('guardiaRec').value.trim()||null,
-        coordinador:document.getElementById('guardiaCoord').value.trim()||null
-    };
     try{
-        const r=await sb.from('entrega_guardia').insert([p]);
+        const payload={
+            vehiculo_id: document.getElementById('guardiaVehiculo').value,
+            fecha: document.getElementById('guardiaFecha').value,
+            hora: document.getElementById('guardiaHora').value,
+            km_entrega: parseFloat(document.getElementById('guardiaKmEnt').value)||0,
+            km_recibe: parseFloat(document.getElementById('guardiaKmRec').value)||0,
+            gasolina: document.getElementById('guardiaGas').value,
+            aceite: document.getElementById('guardiaAceite').value,
+            hidraulico: document.getElementById('guardiaHid').value,
+            refrigerante: document.getElementById('guardiaRef').value,
+            observaciones: document.getElementById('guardiaObs').value.trim(),
+            conductor_entrega: document.getElementById('guardiaEnt').value.trim(),
+            conductor_recibe: document.getElementById('guardiaRec').value.trim(),
+            coordinador: document.getElementById('guardiaCoord').value.trim()
+        };
+        if(!payload.vehiculo_id) throw new Error('Seleccione vehículo');
+        const r=await sb.from('entrega_guardia').insert([payload]);
         if(r.error) throw r.error;
+        toast('Guardia registrada');
         document.getElementById('formGuardiaCard').classList.add('d-none');
-        toast('Guardia registrada','success');
-    }catch(err){ toast(err.message,'error'); }
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
 });
+window.elGuardia=async function(id){
+    if(!confirm('¿Eliminar registro?')) return;
+    try{ const r=await sb.from('entrega_guardia').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
-// INV VEH NUEVO
+// CRUD INVENTARIO VEHICULAR
 // ========================================================================
 document.getElementById('btnNuevoInvVeh').addEventListener('click',()=>{
     document.getElementById('invVehiculoForm').reset();
-    document.getElementById('invVehFecha').valueAsDate=new Date();
+    document.getElementById('invVehFecha').value=new Date().toISOString().slice(0,10);
     document.getElementById('formInvVehCard').classList.remove('d-none');
 });
-document.getElementById('invVehiculoForm').addEventListener('submit',async(e)=>{
+document.getElementById('invVehiculoForm').addEventListener('submit', async function(e){
     e.preventDefault();
-    const p={
-        vehiculo_id:document.getElementById('invVehVehiculo').value,
-        fecha:document.getElementById('invVehFecha').value,
-        hora:document.getElementById('invVehHora').value,
-        km_actual:parseFloat(document.getElementById('invVehKm').value)||0,
-        bateria:parseInt(document.getElementById('i_bateria').value)||0,
-        aceite:parseInt(document.getElementById('i_aceite').value)||0,
-        hidraulico:parseInt(document.getElementById('i_hidraulico').value)||0,
-        refrigerante:parseInt(document.getElementById('i_refri').value)||0,
-        liga_frenos:parseInt(document.getElementById('i_liga').value)||0,
-        pa_coctelera:parseInt(document.getElementById('i_pa').value)||0,
-        aire_acond:parseInt(document.getElementById('i_aire').value)||0,
-        triangulo:parseInt(document.getElementById('i_triangulo').value)||0,
-        gato:parseInt(document.getElementById('i_gato').value)||0,
-        llave_cruz:parseInt(document.getElementById('i_llave').value)||0,
-        camilla_impacto:parseInt(document.getElementById('i_camilla_imp').value)||0,
-        camilla_raq:parseInt(document.getElementById('i_camilla_raq').value)||0,
-        silla_ruedas:parseInt(document.getElementById('i_silla').value)||0,
-        bombona_o2:parseInt(document.getElementById('i_oxigeno').value)||0,
-        observaciones:document.getElementById('invVehObs').value.trim()||null,
-        conductor_entrega:document.getElementById('invVehEnt').value.trim()||null,
-        conductor_recibe:document.getElementById('invVehRec').value.trim()||null,
-        coordinador:document.getElementById('invVehCoord').value.trim()||null
-    };
     try{
-        const r=await sb.from('inventario_vehiculo').insert([p]);
+        const payload={
+            vehiculo_id: document.getElementById('invVehVehiculo').value,
+            fecha: document.getElementById('invVehFecha').value,
+            hora: document.getElementById('invVehHora').value,
+            km: parseFloat(document.getElementById('invVehKm').value)||0,
+            bateria: parseFloat(document.getElementById('i_bateria').value)||0,
+            aceite: parseFloat(document.getElementById('i_aceite').value)||0,
+            hidraulico: parseFloat(document.getElementById('i_hidraulico').value)||0,
+            refrigerante: parseFloat(document.getElementById('i_refri').value)||0,
+            liga: parseFloat(document.getElementById('i_liga').value)||0,
+            pa: parseFloat(document.getElementById('i_pa').value)||0,
+            aire: parseFloat(document.getElementById('i_aire').value)||0,
+            triangulo: parseFloat(document.getElementById('i_triangulo').value)||0,
+            gato: parseFloat(document.getElementById('i_gato').value)||0,
+            llave: parseFloat(document.getElementById('i_llave').value)||0,
+            camilla_impacto: parseFloat(document.getElementById('i_camilla_imp').value)||0,
+            camilla_raqui: parseFloat(document.getElementById('i_camilla_raq').value)||0,
+            silla: parseFloat(document.getElementById('i_silla').value)||0,
+            oxigeno: parseFloat(document.getElementById('i_oxigeno').value)||0,
+            observaciones: document.getElementById('invVehObs').value.trim(),
+            conductor_entrega: document.getElementById('invVehEnt').value.trim(),
+            conductor_recibe: document.getElementById('invVehRec').value.trim(),
+            coordinador: document.getElementById('invVehCoord').value.trim()
+        };
+        if(!payload.vehiculo_id) throw new Error('Seleccione vehículo');
+        const r=await sb.from('inventario_vehiculo').insert([payload]);
         if(r.error) throw r.error;
+        toast('Inventario registrado');
         document.getElementById('formInvVehCard').classList.add('d-none');
-        toast('Inventario registrado','success');
-    }catch(err){ toast(err.message,'error'); }
+        await cargarTodo();
+    }catch(err){ toast('Error: '+err.message,'error'); }
 });
-
-// ========================================================================
-// ANÁLISIS (charts)
-// ========================================================================
-function destroyChart(key){
-    if(chartsMap[key]){ try{ chartsMap[key].destroy(); }catch(e){} delete chartsMap[key]; }
-}
-
-function updAnal(){
-    const sede=document.getElementById('analisisSede').value;
-    let ll=interacciones.slice(), em=emergencias.slice();
-    if(sede&&sede!=='todas'){ ll=ll.filter(i=>i.municipio===sede); em=em.filter(e=>e.municipio===sede); }
-
-    const dailyMap={};
-    ll.concat(em).forEach(r=>{ const f=new Date(r.fecha); if(isNaN(f)) return; const key=f.toISOString().split('T')[0]; dailyMap[key]=(dailyMap[key]||0)+1; });
-    const dias=Object.keys(dailyMap).sort();
-    destroyChart('evolucionDiariaChart');
-    const ctx1=document.getElementById('evolucionDiariaChart');
-    if(ctx1) chartsMap.evolucionDiariaChart=new Chart(ctx1,{ type:'line', data:{ labels:dias, datasets:[{ label:'Atenciones', data:dias.map(d=>dailyMap[d]), borderColor:'#0b5e7e', backgroundColor:'rgba(11,94,126,0.12)', fill:true, tension:0.3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } } });
-
-    const comMap={};
-    em.forEach(e=>{ const d=(e.direccion||'Sin dirección').trim().substring(0,30); comMap[d]=(comMap[d]||0)+1; });
-    const comTop=Object.entries(comMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
-    destroyChart('atencionesPorSedeChart');
-    const ctx2=document.getElementById('atencionesPorSedeChart');
-    if(ctx2) chartsMap.atencionesPorSedeChart=new Chart(ctx2,{ type:'bar', data:{ labels:comTop.map(x=>x[0]), datasets:[{ label:'Atenciones', data:comTop.map(x=>x[1]), backgroundColor:'#1a8fa8' }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } } } });
-    const cTab=document.getElementById('comunidadesTable');
-    if(cTab) cTab.innerHTML=comTop.map(x=>'<span class="badge bg-light text-dark me-1">'+esc(x[0])+' ('+x[1]+')</span>').join('');
-
-    const patMap={};
-    em.forEach(e=>{ const d=(e.notas||'Sin diagnóstico').trim(); patMap[d]=(patMap[d]||0)+1; });
-    const patTop=Object.entries(patMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
-    destroyChart('tiposEmergenciasChart');
-    const ctx3=document.getElementById('tiposEmergenciasChart');
-    if(ctx3) chartsMap.tiposEmergenciasChart=new Chart(ctx3,{ type:'bar', data:{ labels:patTop.map(x=>x[0].length>28?x[0].substring(0,28)+'…':x[0]), datasets:[{ label:'Casos', data:patTop.map(x=>x[1]), backgroundColor:'#e67e22' }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } } } });
-    const pTab=document.getElementById('tiposEmergenciasTable');
-    if(pTab) pTab.innerHTML=patTop.map(x=>'<div class="d-flex justify-content-between"><span>'+esc(x[0])+'</span><strong class="ms-2">'+x[1]+'</strong></div>').join('');
-
-    const tlMap={};
-    ll.forEach(i=>{ tlMap[i.tipo_atencion||'Otro']=(tlMap[i.tipo_atencion||'Otro']||0)+1; });
-    const tlTop=Object.entries(tlMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
-    destroyChart('tiposLlamadasChart');
-    const ctx4=document.getElementById('tiposLlamadasChart');
-    if(ctx4) chartsMap.tiposLlamadasChart=new Chart(ctx4,{ type:'doughnut', data:{ labels:tlTop.map(x=>x[0]), datasets:[{ data:tlTop.map(x=>x[1]), backgroundColor:['#0b5e7e','#1a8fa8','#27ae60','#e67e22','#c0392b','#8e44ad','#2980b9','#f39c12','#16a085','#7f8c8d'] }] }, options:{ responsive:true, maintainAspectRatio:false } });
-    const tlTab=document.getElementById('tiposLlamadasTable');
-    if(tlTab) tlTab.innerHTML=tlTop.map(x=>'<span class="badge bg-light text-dark me-1">'+esc(x[0])+' ('+x[1]+')</span>').join('');
-
-    const daysNames=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-    const daysCount=[0,0,0,0,0,0,0];
-    em.forEach(e=>{ const d=new Date(e.fecha); if(isNaN(d)) return; daysCount[d.getDay()]++; });
-    destroyChart('atencionesPorDiaSemanaChart');
-    const ctx5=document.getElementById('atencionesPorDiaSemanaChart');
-    if(ctx5) chartsMap.atencionesPorDiaSemanaChart=new Chart(ctx5,{ type:'bar', data:{ labels:daysNames, datasets:[{ label:'Atenciones', data:daysCount, backgroundColor:'#0b5e7e' }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } } });
-
-    const insMap={};
-    em.forEach(e=>{ if(e.insumos) e.insumos.forEach(i=>{ insMap[i.nombre]=(insMap[i.nombre]||0)+i.cantidad; }); });
-    const insTop=Object.entries(insMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
-    destroyChart('topInsumosChart');
-    const ctx6=document.getElementById('topInsumosChart');
-    if(ctx6) chartsMap.topInsumosChart=new Chart(ctx6,{ type:'bar', data:{ labels:insTop.map(x=>x[0]), datasets:[{ label:'Unidades', data:insTop.map(x=>x[1]), backgroundColor:'#27ae60' }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } } });
-    const insTab=document.getElementById('topInsumosTable');
-    if(insTab) insTab.innerHTML=insTop.map(x=>'<span class="badge bg-light text-dark me-1">'+esc(x[0])+' ('+x[1]+')</span>').join('');
-
-    const hourCount=new Array(24).fill(0);
-    const hourDur=new Array(24).fill(0);
-    ll.forEach(i=>{ const d=new Date(i.fecha); if(isNaN(d)) return; const h=d.getHours(); hourCount[h]++; hourDur[h]+=(i.duracion||0); });
-    destroyChart('llamadasPorHoraChart');
-    const ctx7=document.getElementById('llamadasPorHoraChart');
-    if(ctx7) chartsMap.llamadasPorHoraChart=new Chart(ctx7,{ type:'line', data:{ labels:hourCount.map((_,i)=>i+'h'), datasets:[{ label:'Llamadas', data:hourCount, borderColor:'#1e88e5', backgroundColor:'rgba(30,136,229,0.15)', fill:true, tension:0.3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } } });
-
-    const hourAvg=hourCount.map((c,i)=>c?+(hourDur[i]/c).toFixed(1):0);
-    destroyChart('duracionPorHoraChart');
-    const ctx8=document.getElementById('duracionPorHoraChart');
-    if(ctx8) chartsMap.duracionPorHoraChart=new Chart(ctx8,{ type:'line', data:{ labels:hourAvg.map((_,i)=>i+'h'), datasets:[{ label:'Min', data:hourAvg, borderColor:'#c0392b', backgroundColor:'rgba(192,57,43,0.15)', fill:true, tension:0.3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } } });
-
-    let peakH=0,peakC=0;
-    hourCount.forEach((c,i)=>{ if(c>peakC){ peakC=c; peakH=i; } });
-    let maxDur=0,maxDurH=0;
-    hourAvg.forEach((v,i)=>{ if(v>maxDur){ maxDur=v; maxDurH=i; } });
-    const ph=document.getElementById('peakHour'); if(ph) ph.innerText=peakH+'h';
-    const phc=document.getElementById('peakHourCount'); if(phc) phc.innerText=peakC;
-    const mdh=document.getElementById('maxAvgDurationHour'); if(mdh) mdh.innerText=maxDurH+'h ('+maxDur+'m)';
-}
-
-document.addEventListener('DOMContentLoaded',()=>{
-    const as=document.getElementById('analisisSede');
-    if(as) as.addEventListener('change',updAnal);
-    setupEdadDisplays();
-});
+window.elInvVeh=async function(id){
+    if(!confirm('¿Eliminar registro?')) return;
+    try{ const r=await sb.from('inventario_vehiculo').delete().eq('id',id); if(r.error) throw r.error; toast('Eliminado'); await cargarTodo(); }catch(err){ toast('Error: '+err.message,'error'); }
+};
 
 // ========================================================================
 // REALTIME
 // ========================================================================
 function setupRealtime(){
-    if(!sb||!sbReady) return;
-    if(realtimeChannel){ try{ sb.removeChannel(realtimeChannel); }catch(e){} }
     try{
-        realtimeChannel=sb.channel('crm-realtime')
-            .on('postgres_changes',{event:'*',schema:'public',table:'interacciones'},()=>{ cargarTodo(); })
-            .on('postgres_changes',{event:'*',schema:'public',table:'atenciones'},()=>{ cargarTodo(); })
-            .on('postgres_changes',{event:'*',schema:'public',table:'inventario'},()=>{ cargarTodo(); })
-            .on('postgres_changes',{event:'*',schema:'public',table:'vehiculos'},()=>{ cargarTodo(); })
-            .subscribe((status)=>{
-                const li=document.getElementById('liveIndicator');
-                if(li) li.style.display=(status==='SUBSCRIBED')?'inline-flex':'none';
-            });
-    }catch(err){ console.error('Realtime:',err); }
+        if(realtimeChannel) sb.removeChannel(realtimeChannel);
+        realtimeChannel=sb.channel('crm-realtime');
+        realtimeChannel.on('postgres_changes',{event:'*',schema:'public'},payload=>{
+            console.log('Realtime change:',payload);
+            cargarTodo();
+        }).subscribe(status=>{
+            const li=document.getElementById('liveIndicator');
+            if(li) li.style.display=(status==='SUBSCRIBED')?'inline-flex':'none';
+        });
+    }catch(e){ console.warn('Realtime no disponible',e); }
 }
 
 // ========================================================================
-// IMPRESIÓN
+// PRINT
 // ========================================================================
 function setupPrintButtons(){
-    const btnGlobal=document.getElementById('btnGlobalPrint');
     const menu=document.getElementById('printDropdownMenu');
-    if(btnGlobal){ btnGlobal.addEventListener('click',(e)=>{ e.stopPropagation(); if(menu) menu.classList.toggle('show'); }); }
+    const btn=document.getElementById('btnGlobalPrint');
+    if(btn) btn.addEventListener('click',e=>{ e.stopPropagation(); menu.classList.toggle('show'); });
     document.addEventListener('click',()=>{ if(menu) menu.classList.remove('show'); });
-    document.querySelectorAll('.print-dropdown-item').forEach(item=>{
-        item.addEventListener('click',()=>{ const mod=item.getAttribute('data-mod'); if(menu) menu.classList.remove('show'); printModule(mod); });
+    document.querySelectorAll('.print-dropdown-item').forEach(it=>{
+        it.addEventListener('click',()=>{ printReport(it.getAttribute('data-mod')); menu.classList.remove('show'); });
     });
-    const bpa=document.getElementById('btnPrintAnalisis');
-    if(bpa) bpa.addEventListener('click',()=>printModule('analisis'));
+    const bp=document.getElementById('btnPrintAnalisis'); if(bp) bp.addEventListener('click',()=>printReport('analisis'));
 }
-
-function printModule(mod){
-    const title=document.querySelector('.app-brand h1')?.innerText||'CRM';
-    const date=new Date().toLocaleString('es-ES');
-    let content='';
-    const header='<div style="text-align:center;margin-bottom:1.5rem;padding-bottom:0.5rem;border-bottom:2px solid #0b5e7e;"><h2 style="margin:0;color:#0b5e7e;">'+esc(title)+'</h2><p style="margin:0.3rem 0 0;font-size:0.85rem;color:#64748b;">Generado: '+esc(date)+' · Rol: '+esc(userRole.toUpperCase())+(userSede?' · Sede: '+esc(userSede):'')+'</p></div>';
-
-    if(mod==='llamadas'){
-        const fl=filtLL();
-        content='<h3 style="color:#0b5e7e;">Reporte de Llamadas ('+fl.length+')</h3><table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-top:0.5rem;"><thead><tr style="background:#f8fafc;"><th style="padding:0.4rem;border:1px solid #e2e8f0;">Fecha</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Paciente</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Edad</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Rango</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Teléfono</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Duración</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Tipo</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Operador</th></tr></thead><tbody>';
-        fl.forEach(i=>{ content+='<tr><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+formatLocalDateTime(i.fecha)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.paciente)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+(i.edad!=null?i.edad:'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+(i.rango_edad||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.telefono)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+i.duracion+'min</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.tipo_atencion)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.operador)+'</td></tr>'; });
-        content+='</tbody></table>';
-    } else if(mod==='atenciones'){
-        const fl=filtEm();
-        content='<h3 style="color:#0b5e7e;">Reporte de Atenciones ('+fl.length+')</h3><table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-top:0.5rem;"><thead><tr style="background:#f8fafc;"><th style="padding:0.4rem;border:1px solid #e2e8f0;">Fecha</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Paciente</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Edad</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Rango</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Profesional</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Diagnóstico</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Duración</th></tr></thead><tbody>';
-        fl.forEach(e=>{ content+='<tr><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+formatLocalDateTime(e.fecha)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(e.paciente)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+(e.edad!=null?e.edad:'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+(e.rango_edad||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(e.profesional||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(e.notas||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+e.duracion+'min</td></tr>'; });
-        content+='</tbody></table>';
-    } else if(mod==='inventario'){
-        content='<h3 style="color:#0b5e7e;">Reporte de Inventario ('+inventario.length+')</h3><table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-top:0.5rem;"><thead><tr style="background:#f8fafc;"><th style="padding:0.4rem;border:1px solid #e2e8f0;">Insumo</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Sede</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Stock</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Unidad</th></tr></thead><tbody>';
-        inventario.forEach(i=>{ content+='<tr><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.nombre)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.sede||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+i.stock+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(i.unidad)+'</td></tr>'; });
-        content+='</tbody></table>';
-    } else if(mod==='vehiculos'){
-        content='<h3 style="color:#0b5e7e;">Reporte de Vehículos ('+vehiculos.length+')</h3><table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-top:0.5rem;"><thead><tr style="background:#f8fafc;"><th style="padding:0.4rem;border:1px solid #e2e8f0;">Ficha</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Sede</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Asignación</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Marca/Modelo</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Placa</th></tr></thead><tbody>';
-        vehiculos.forEach(v=>{ content+='<tr><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(v.ficha_unidad)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(v.sede||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(v.asignacion||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(v.marca_modelo||'—')+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(v.placa||'—')+'</td></tr>'; });
-        content+='</tbody></table>';
-    } else if(mod==='analisis'){
-        const patMap={};
-        emergencias.forEach(e=>{ const d=e.notas||'Sin diagnóstico'; patMap[d]=(patMap[d]||0)+1; });
-        const patTop=Object.entries(patMap).sort((a,b)=>b[1]-a[1]).slice(0,15);
-        content='<h3 style="color:#0b5e7e;">Reporte de Análisis</h3><p style="font-size:0.8rem;">Total Llamadas: <strong>'+interacciones.length+'</strong> · Total Atenciones: <strong>'+emergencias.length+'</strong></p><h4 style="margin-top:1rem;font-size:0.9rem;color:#0b5e7e;">Top 15 Diagnósticos (EPI-15)</h4><table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-top:0.5rem;"><thead><tr style="background:#f8fafc;"><th style="padding:0.4rem;border:1px solid #e2e8f0;">#</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Diagnóstico</th><th style="padding:0.4rem;border:1px solid #e2e8f0;">Casos</th></tr></thead><tbody>';
-        patTop.forEach((p,i)=>{ content+='<tr><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+(i+1)+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+esc(p[0])+'</td><td style="padding:0.35rem;border:1px solid #e2e8f0;">'+p[1]+'</td></tr>'; });
-        content+='</tbody></table>';
-    }
-
-    const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Reporte</title></head><body style="font-family:Arial,sans-serif;padding:1.5rem;color:#1e293b;">'+header+content+'<p style="text-align:center;margin-top:2rem;font-size:0.7rem;color:#94a3b8;">— Fin del reporte —</p></body></html>';
+function printReport(mod){
     const w=window.open('','_blank');
-    if(w){ w.document.write(html); w.document.close(); setTimeout(()=>{ w.print(); },300); }
-    else toast('Permita ventanas emergentes para imprimir','error');
+    if(!w) return toast('Habilite ventanas emergentes','error');
+    const sedeSel=document.getElementById('analisisSede');
+    const sede=sedeSel?sedeSel.value:'todas';
+    let html='<html><head><title>Reporte '+mod+'</title><style>body{font-family:Arial;padding:20px}h1{color:#0b5e7e;font-size:18px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #ccc;padding:4px}th{background:#0b5e7e;color:#fff}</style></head><body>';
+    html+='<h1>CRM 0800-COJEDES — Reporte: '+mod+'</h1><p>Sede: '+(sede==='todas'?'Todas':sede)+' · '+new Date().toLocaleString('es-ES')+'</p>';
+    if(mod==='llamadas'){
+        html+='<table><tr><th>Fecha</th><th>Paciente</th><th>Teléfono</th><th>Duración</th><th>Tipo</th><th>Operador</th></tr>';
+        interacciones.filter(i=>sede==='todas'||i.municipio===sede).forEach(i=>{
+            html+='<tr><td>'+formatLocalDateTime(i.fecha)+'</td><td>'+esc(i.paciente)+'</td><td>'+esc(i.telefono||'')+'</td><td>'+i.duracion+'</td><td>'+esc(i.tipo_atencion||'')+'</td><td>'+esc(i.operador||'')+'</td></tr>';
+        });
+        html+='</table>';
+    } else if(mod==='atenciones'){
+        html+='<table><tr><th>Fecha</th><th>Paciente</th><th>Profesional</th><th>Diagnóstico</th><th>Insumos</th></tr>';
+        emergencias.filter(e=>sede==='todas'||e.municipio===sede).forEach(e=>{
+            const ins=(e.insumos||[]).map(i=>i.nombre+' x'+i.cantidad).join(', ');
+            html+='<tr><td>'+formatLocalDateTime(e.fecha)+'</td><td>'+esc(e.paciente)+'</td><td>'+esc(e.profesional||'')+'</td><td>'+esc(e.notas||'')+'</td><td>'+esc(ins)+'</td></tr>';
+        });
+        html+='</table>';
+    } else if(mod==='inventario'){
+        html+='<table><tr><th>Insumo</th><th>Stock</th><th>Unidad</th><th>Sede</th></tr>';
+        inventario.filter(i=>sede==='todas'||i.sede===sede).forEach(i=>{
+            html+='<tr><td>'+esc(i.nombre)+'</td><td>'+i.stock+'</td><td>'+esc(i.unidad||'')+'</td><td>'+esc(i.sede||'')+'</td></tr>';
+        });
+        html+='</table>';
+    } else if(mod==='vehiculos'){
+        html+='<table><tr><th>Ficha</th><th>Sede</th><th>Asignación</th><th>Marca/Modelo</th><th>Placa</th></tr>';
+        vehiculos.filter(v=>sede==='todas'||v.sede===sede).forEach(v=>{
+            html+='<tr><td>'+esc(v.ficha_unidad||'')+'</td><td>'+esc(v.sede||'')+'</td><td>'+esc(v.asignacion||'')+'</td><td>'+esc(v.marca_modelo||'')+'</td><td>'+esc(v.placa||'')+'</td></tr>';
+        });
+        html+='</table>';
+    } else if(mod==='analisis'){
+        html+='<h2 style="font-size:14px;color:#0b5e7e">Resumen de indicadores</h2>';
+        html+='<p>Total llamadas: '+interacciones.length+'</p><p>Total atenciones: '+emergencias.length+'</p>';
+        html+='<h2 style="font-size:14px;color:#0b5e7e">Top Patologías</h2><table><tr><th>Diagnóstico</th><th>Casos</th></tr>';
+        const diagMap={}; emergencias.forEach(e=>{ if(e.notas){ const k=e.notas.split('(')[0].trim(); diagMap[k]=(diagMap[k]||0)+1; } });
+        Object.entries(diagMap).sort((a,b)=>b[1]-a[1]).slice(0,15).forEach(([k,v])=>{ html+='<tr><td>'+esc(k)+'</td><td>'+v+'</td></tr>'; });
+        html+='</table>';
+    }
+    html+='</body></html>';
+    w.document.write(html); w.document.close();
+    setTimeout(()=>w.print(),500);
 }
-
-// ========================================================================
-// ARRANQUE
-// ========================================================================
-if(!sbReady){ document.getElementById('cdnError').style.display='flex'; document.getElementById('authPanel').style.display='none'; }
-else { document.getElementById('authPanel').style.display='flex'; }
-
-llenarSelectDiagnostico();
-setupEdadDisplays();
 </script>
 </body>
 </html>
