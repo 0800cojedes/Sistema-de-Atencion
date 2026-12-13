@@ -77,8 +77,8 @@
     display: flex; flex-direction: column; align-items: center; gap: 15px; margin-bottom: 25px;
   }
   .login-logos img { object-fit: contain; max-width: 100%; }
-  .login-logos .logo-gob { height: 90px; } /* Tamaño del Sol */
-  .login-logos .logo-0800 { height: 40px; } /* Tamaño del 0800 */
+  .login-logos .logo-gob { height: 90px; }
+  .login-logos .logo-0800 { height: 40px; }
 
   .tabs{display:flex;gap:4px;background:var(--panel2);padding:4px;border-radius:10px;margin-bottom:20px}
   .tabs button{flex:1;padding:10px;background:transparent;border:none;color:var(--muted);cursor:pointer;border-radius:8px;font-weight:700;font-family:'Montserrat',sans-serif;transition:.2s}
@@ -253,12 +253,10 @@
 <div id="appView" class="app hidden">
   <aside class="sidebar">
     <div class="brand">
-      <!-- Logos en Sidebar -->
       <div class="sidebar-logos">
         <img src="logo-gobierno.png" alt="Gobierno" class="logo-gob">
         <img src="logo-0800.png" alt="0800 Cojedes" class="logo-0800">
       </div>
-      
       <div style="display: flex; align-items: center; gap: 6px;">
         <small>CRM MÉDICO</small>
         <span class="badge">EN VIVO</span>
@@ -471,7 +469,6 @@ const val = id => document.getElementById(id)?.value?.trim() ?? '';
 const num = id => { const v = parseFloat(document.getElementById(id)?.value); return isNaN(v) ? 0 : v; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Helper para obtener el nombre de la sede por ID
 function getSedeName(id) {
   const sede = data.sedes.find(s => s.id === id);
   return sede ? sede.nombre : '—';
@@ -528,13 +525,30 @@ function dxOptions(selected){
   ).join('');
 }
 
-// Llenar los select de filtros de sede
+/* Llenar los select de filtros de sede */
 function populateSedeFilters() {
   const opts = `<option value="">Todas las sedes</option>` + data.sedes.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('');
   ['fLlamadasSede', 'fAtencionesSede', 'fInsumosSede', 'fVehiculosSede'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.innerHTML = opts;
   });
+}
+
+/* Actualizar el select de comunidad/sector dependiendo de la sede */
+function updateComunidades(sedeId, selectedComunidad = '') {
+  const sede = data.sedes.find(s => s.id === sedeId);
+  const select = document.getElementById('m_sector');
+  if(!select) return;
+  
+  if(!sede) {
+    select.innerHTML = '<option value="">— Primero seleccione sede —</option>';
+    return;
+  }
+
+  const comunidades = data.sectores.filter(s => s.municipio_id === sede.municipio_id);
+  select.innerHTML = '<option value="">— Seleccionar —</option>' + comunidades.map(s => 
+    `<option value="${esc(s.nombre)}" ${selectedComunidad === s.nombre ? 'selected' : ''}>${esc(s.nombre)}</option>`
+  ).join('');
 }
 
 /* ============================================
@@ -594,7 +608,7 @@ sb.auth.onAuthStateChange(async (event, session) => {
     document.getElementById('appView').classList.remove('hidden');
     applyRoleUI(currentProfile?.role);
     await loadCatalogs();
-    populateSedeFilters(); // Llenar filtros al cargar
+    populateSedeFilters();
     await loadAll();
     subscribeRealtime();
   } else if(event === 'SIGNED_OUT'){
@@ -906,7 +920,6 @@ function openModal(tipo, id=null){
   const c = document.getElementById('modalContent');
   let html = '';
 
-  // Generar opciones de sede (por defecto la del perfil si tiene)
   const defaultSede = currentProfile?.sede_id || '';
   const sedesOptions = (selectedId) => data.sedes.map(s => 
     `<option value="${s.id}" ${(selectedId || defaultSede) === s.id ? 'selected' : ''}>${esc(s.nombre)}</option>`
@@ -914,6 +927,7 @@ function openModal(tipo, id=null){
 
   if(tipo==='llamada'){
     const r = id ? data.llamadas.find(x=>x.id===id) : {};
+    const activeSede = r.sede_id || defaultSede;
     html = `<h3>${id?'Editar':'Nueva'} llamada</h3>
       <div class="row2">
         <div class="field"><label>Paciente *</label><input id="m_paciente" value="${esc(r.paciente||'')}" required /></div>
@@ -925,8 +939,8 @@ function openModal(tipo, id=null){
         <div class="field"><label>Duración (min)</label><input type="number" id="m_duracion" value="${r.duracion_min||0}" /></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Sede *</label><select id="m_sede">${sedesOptions(r.sede_id)}</select></div>
-        <div class="field"><label>Sector</label><select id="m_sector"><option value="">—</option>${data.sectores.map(s=>`<option ${r.sector===s.nombre?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
+        <div class="field"><label>Sede *</label><select id="m_sede" onchange="updateComunidades(this.value)">${sedesOptions(activeSede)}</select></div>
+        <div class="field"><label>Comunidad / Sector</label><select id="m_sector"></select></div>
       </div>
       <div class="row2">
         <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='consulta'?'selected':''}>consulta</option><option ${r.tipo==='urgencia'?'selected':''}>urgencia</option><option ${r.tipo==='seguimiento'?'selected':''}>seguimiento</option><option ${r.tipo==='otro'?'selected':''}>otro</option></select></div>
@@ -944,6 +958,7 @@ function openModal(tipo, id=null){
 
   else if(tipo==='atencion'){
     const r = id ? data.atenciones.find(x=>x.id===id) : {};
+    const activeSede = r.sede_id || defaultSede;
     html = `<h3>${id?'Editar':'Nueva'} atención</h3>
       <div class="row2">
         <div class="field"><label>Paciente *</label><input id="m_paciente" value="${esc(r.paciente||'')}" required /></div>
@@ -955,20 +970,20 @@ function openModal(tipo, id=null){
         <div class="field"><label>Duración (min)</label><input type="number" id="m_duracion" value="${r.duracion_min||0}" /></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Sede *</label><select id="m_sede">${sedesOptions(r.sede_id)}</select></div>
-        <div class="field"><label>Rango de edad</label><select id="m_rango"><option value="">—</option>${data.rangos.map(x=>`<option ${r.rango_edad===x.nombre?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></div>
-      </div>
-      <div class="field"><label>Dirección</label><input id="m_direccion" value="${esc(r.direccion||'')}" /></div>
-      <div class="row3">
-        <div class="field"><label>Sector</label><select id="m_sector"><option value="">—</option>${data.sectores.map(s=>`<option ${r.sector===s.nombre?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
-        <div class="field"><label>Profesional *</label><input id="m_profesional" value="${esc(r.profesional||currentProfile?.full_name||'')}" required /></div>
-        <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='consulta'?'selected':''}>consulta</option><option ${r.tipo==='urgencia'?'selected':''}>urgencia</option><option ${r.tipo==='seguimiento'?'selected':''}>seguimiento</option><option ${r.tipo==='otro'?'selected':''}>otro</option></select></div>
+        <div class="field"><label>Sede *</label><select id="m_sede" onchange="updateComunidades(this.value)">${sedesOptions(activeSede)}</select></div>
+        <div class="field"><label>Comunidad / Sector</label><select id="m_sector"></select></div>
       </div>
       <div class="row2">
+        <div class="field"><label>Rango de edad</label><select id="m_rango"><option value="">—</option>${data.rangos.map(x=>`<option ${r.rango_edad===x.nombre?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></div>
+        <div class="field"><label>Dirección exacta</label><input id="m_direccion" value="${esc(r.direccion||'')}" /></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Profesional *</label><input id="m_profesional" value="${esc(r.profesional||currentProfile?.full_name||'')}" required /></div>
+        <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='consulta'?'selected':''}>consulta</option><option ${r.tipo==='urgencia'?'selected':''}>urgencia</option><option ${r.tipo==='seguimiento'?'selected':''}>seguimiento</option><option ${r.tipo==='otro'?'selected':''}>otro</option></select></div>
         <div class="field"><label>Resultado</label><select id="m_resultado"><option ${r.resultado==='estabilizado'?'selected':''}>estabilizado</option><option ${r.resultado==='traslado'?'selected':''}>traslado</option><option ${r.resultado==='sin_efecto'?'selected':''}>sin_efecto</option><option ${r.resultado==='fallecido'?'selected':''}>fallecido</option></select></div>
-        <div class="field"><label>Diagnóstico (patología EPI-15)</label>
-          <select id="m_diagnostico"><option value="">— Seleccionar —</option>${dxOptions(r.diagnostico||'')}</select>
-        </div>
+      </div>
+      <div class="field"><label>Diagnóstico (patología EPI-15)</label>
+        <select id="m_diagnostico"><option value="">— Seleccionar —</option>${dxOptions(r.diagnostico||'')}</select>
       </div>
       <div class="field"><label>Insumos utilizados (texto libre)</label><textarea id="m_insumos" rows="2" placeholder="Ej: Jeringa 3cc (1), Scalp #23 (1)">${esc(r.insumos||'')}</textarea></div>
       <div class="field"><label>Observaciones</label><textarea id="m_obs" rows="2">${esc(r.observaciones||'')}</textarea></div>
@@ -1091,6 +1106,14 @@ function openModal(tipo, id=null){
   }
 
   c.innerHTML = html;
+  
+  // Si es llamada o atención, inicializar los sectores dependiendo de la sede activa
+  if(tipo === 'llamada' || tipo === 'atencion') {
+    const r = id ? (tipo==='llamada' ? data.llamadas : data.atenciones).find(x=>x.id===id) : {};
+    const activeSede = r.sede_id || defaultSede;
+    updateComunidades(activeSede, r.sector || '');
+  }
+
   document.getElementById('modalBg').classList.remove('hidden');
 }
 
