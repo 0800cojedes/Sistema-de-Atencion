@@ -12,13 +12,11 @@
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
   :root{
-    /* Paleta Corporativa */
     --primary: #1D53A1;      
     --primary-hover: #154080;     
     --secondary: #3FB1E6;    
     --accent: #F4E600;       
     
-    /* Tema Oscuro Suave (Mejor legibilidad) */
     --bg-body: #0b1120;           
     --bg-panel: #111827;        
     --bg-input: #1f2937;       
@@ -27,12 +25,10 @@
     --text-main: #f3f4f6;         
     --text-muted: #9ca3af;        
     
-    /* Estados */
     --success: #10b981;      
     --warn: #f59e0b;         
     --danger: #ef4444;       
     
-    /* Espaciado y Radios */
     --radius: 12px;
     --radius-sm: 8px;
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -52,7 +48,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Fondo Marca de Agua */
   body::before {
     content: "";
     position: fixed;
@@ -71,7 +66,7 @@
   .hidden{display:none !important}
   
   /* ============================================
-     UTILIDADES (Botones, Inputs, Alertas)
+     UTILIDADES
      ============================================ */
   .btn {
     padding: 10px 16px; border: none; border-radius: var(--radius-sm);
@@ -100,30 +95,24 @@
   .field input:focus, .field select:focus, .field textarea:focus {
     outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(63, 177, 230, 0.15);
   }
+  .field input:disabled, .field select:disabled { opacity: 0.6; cursor: not-allowed; }
   .field textarea { resize: vertical; min-height: 80px; }
 
-  /* Spinner de carga */
-  .spinner {
-    width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.2);
-    border-top-color: var(--secondary); border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
+  .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.2); border-top-color: var(--secondary); border-radius: 50%; animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Toast Notifications */
   .toast {
     position: fixed; bottom: 24px; right: 24px; background: var(--bg-panel);
     border-left: 4px solid var(--secondary); padding: 16px 20px; border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg); z-index: 9999; font-weight: 500; font-size: 14px;
-    display: flex; align-items: center; gap: 12px; animation: slideUp 0.3s ease-out;
-    max-width: 350px;
+    display: flex; align-items: center; gap: 12px; animation: slideUp 0.3s ease-out; max-width: 350px;
   }
   .toast.success { border-left-color: var(--success); }
   .toast.error { border-left-color: var(--danger); }
   @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
   /* ============================================
-     PANTALLA DE LOGIN (MEJORADA ESTÉTICAMENTE)
+     PANTALLA DE LOGIN
      ============================================ */
   .auth-wrap {
     min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -139,87 +128,36 @@
     background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
   }
   
-  /* Logos uno al lado del otro, más grandes y con bordes redondeados */
-  .login-logos { 
-    display: flex; 
-    flex-direction: row; 
-    align-items: center; 
-    justify-content: center; 
-    gap: 20px; 
-    margin-bottom: 24px; 
-  }
-  .login-logos img { 
-    object-fit: contain; 
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  }
-  .login-logos .logo-gob { 
-    height: 100px; 
-    border-radius: 50%; /* Redondeo circular perfecto */
-    background-color: white; /* Fondo blanco para que resalte */
-    padding: 4px;
-  }
-  .login-logos .logo-0800 { 
-    height: 60px; 
-    border-radius: 12px; /* Bordes redondeados tipo tarjeta */
-  }
+  .login-logos { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 20px; margin-bottom: 24px; }
+  .login-logos img { object-fit: contain; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .login-logos .logo-gob { height: 100px; border-radius: 50%; background-color: white; padding: 4px; }
+  .login-logos .logo-0800 { height: 60px; border-radius: 12px; }
 
-  /* Título llamativo y notable */
-  .login-title {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 900; /* Extra negrita */
-    color: var(--text-main);
-    margin-bottom: 28px;
-    line-height: 1.3;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-    letter-spacing: -0.5px;
-  }
-  .login-title span {
-    display: block;
-    font-size: 13px;
-    color: var(--accent); /* Amarillo corporativo */
-    font-weight: 800;
-    margin-top: 8px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
+  .login-title { text-align: center; font-size: 22px; font-weight: 900; color: var(--text-main); margin-bottom: 28px; line-height: 1.3; text-shadow: 0 2px 4px rgba(0,0,0,0.6); letter-spacing: -0.5px; }
+  .login-title span { display: block; font-size: 13px; color: var(--accent); font-weight: 800; margin-top: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
   
   .tabs { display: flex; background: var(--bg-input); padding: 4px; border-radius: var(--radius-sm); margin-bottom: 24px; }
-  .tabs button {
-    flex: 1; padding: 10px; background: transparent; border: none; color: var(--text-muted);
-    font-weight: 600; font-family: inherit; border-radius: 6px; cursor: pointer; transition: var(--transition);
-  }
+  .tabs button { flex: 1; padding: 10px; background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-family: inherit; border-radius: 6px; cursor: pointer; transition: var(--transition); }
   .tabs button.active { background: var(--primary); color: white; box-shadow: var(--shadow-sm); }
 
   /* ============================================
-     LAYOUT PRINCIPAL (Sidebar + Main)
+     LAYOUT PRINCIPAL
      ============================================ */
   .app { display: flex; min-height: 100vh; }
   
-  /* Sidebar */
   .sidebar {
     width: 260px; background: var(--bg-panel); border-right: 1px solid var(--border);
     display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0;
     z-index: 50; transition: transform 0.3s ease;
   }
-  .sidebar-header {
-    padding: 24px 20px; border-bottom: 1px solid var(--border);
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
+  .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .sidebar-header img { object-fit: contain; }
   .sidebar-header .logo-gob { height: 60px; border-radius: 50%; }
   .sidebar-header .logo-0800 { height: 25px; border-radius: 4px; }
-  .sidebar-badge { 
-    background: var(--accent); color: #000; font-size: 10px; font-weight: 800; 
-    padding: 2px 8px; border-radius: 12px; letter-spacing: 0.5px;
-  }
+  .sidebar-badge { background: var(--accent); color: #000; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 12px; letter-spacing: 0.5px; }
 
   .nav { padding: 16px 12px; flex: 1; overflow-y: auto; }
-  .nav-item {
-    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-    border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer;
-    font-size: 14px; font-weight: 500; transition: var(--transition); margin-bottom: 4px;
-  }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer; font-size: 14px; font-weight: 500; transition: var(--transition); margin-bottom: 4px; }
   .nav-item:hover { background: var(--bg-input); color: var(--text-main); }
   .nav-item.active { background: rgba(63, 177, 230, 0.1); color: var(--secondary); font-weight: 600; }
   .nav-item svg { width: 20px; height: 20px; }
@@ -227,32 +165,20 @@
   .user-profile { padding: 20px; border-top: 1px solid var(--border); text-align: center; }
   .user-profile .name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
   .user-profile .role { font-size: 11px; color: var(--secondary); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+  .user-profile .sede-tag { font-size: 11px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
   .user-profile .email { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; word-break: break-all; }
 
-  /* Main Content */
-  .main-content {
-    flex: 1; margin-left: 260px; padding: 24px 32px;
-    transition: margin-left 0.3s ease; width: calc(100% - 260px);
-  }
+  .main-content { flex: 1; margin-left: 260px; padding: 24px 32px; transition: margin-left 0.3s ease; width: calc(100% - 260px); }
   
-  .mobile-header {
-    display: none; background: var(--bg-panel); padding: 16px; 
-    align-items: center; justify-content: space-between;
-    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
-  }
+  .mobile-header { display: none; background: var(--bg-panel); padding: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
 
   .topbar { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
   .topbar h1 { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
   .topbar .crumbs { color: var(--text-muted); font-size: 13px; margin-top: 4px; font-weight: 500; }
   
-  /* ============================================
-     COMPONENTES (Cards, Tablas, Filtros)
-     ============================================ */
+  /* COMPONENTES */
   .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 32px; }
-  .stat-card {
-    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 24px; position: relative; box-shadow: var(--shadow-sm); transition: var(--transition);
-  }
+  .stat-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; box-shadow: var(--shadow-sm); transition: var(--transition); }
   .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--secondary); }
   .stat-card .label { color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
   .stat-card .value { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
@@ -263,13 +189,9 @@
   .panel-header h3 { font-size: 18px; font-weight: 700; }
 
   .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-  .filters input, .filters select {
-    padding: 10px 14px; background: var(--bg-input); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); color: var(--text-main); font-size: 13px; font-family: inherit;
-  }
+  .filters input, .filters select { padding: 10px 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-main); font-size: 13px; font-family: inherit; }
   .filters input:focus, .filters select:focus { outline: none; border-color: var(--secondary); }
 
-  /* Tablas Responsivas */
   .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); border: 1px solid var(--border); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
   th { background: var(--bg-input); padding: 14px 16px; text-align: left; font-weight: 700; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -283,20 +205,10 @@
   .pill-yellow { background: rgba(244, 230, 0, 0.15); color: #fbbf24; }
   .pill-gray { background: rgba(156, 163, 175, 0.15); color: #d1d5db; }
 
-  /* ============================================
-     MODALES
-     ============================================ */
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-  }
+  /* MODALES */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
   .modal-bg.active { opacity: 1; pointer-events: auto; }
-  .modal {
-    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
-    width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto;
-    box-shadow: var(--shadow-lg); transform: translateY(20px); transition: transform 0.3s ease;
-  }
+  .modal { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); transform: translateY(20px); transition: transform 0.3s ease; }
   .modal-bg.active .modal { transform: translateY(0); }
   .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
   .modal-header h3 { font-size: 18px; font-weight: 700; }
@@ -306,13 +218,10 @@
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 
-  /* ============================================
-     MEDIA QUERIES (Responsive Mobile)
-     ============================================ */
+  /* MEDIA QUERIES */
   @media (max-width: 992px) {
     .row3 { grid-template-columns: 1fr 1fr; }
   }
-
   @media (max-width: 768px) {
     .sidebar { transform: translateX(-100%); }
     .sidebar.open { transform: translateX(0); }
@@ -327,28 +236,20 @@
     .modal-footer button { width: 100%; }
     .toast { bottom: 20px; left: 20px; right: 20px; max-width: none; }
   }
-
-  /* Overlay para móvil */
-  .sidebar-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 45;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-  }
+  .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 45; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
   .sidebar-overlay.active { opacity: 1; pointer-events: auto; }
 </style>
 </head>
 <body>
 
-<!-- ============ AUTH (LOGIN) ============ -->
+<!-- ============ AUTH (LOGIN/REGISTRO) ============ -->
 <div id="authView" class="auth-wrap">
   <div class="auth-card">
-    
-    <!-- Logos lado a lado, redondeados y grandes -->
     <div class="login-logos">
       <img src="logo-gobierno.png" alt="Gobierno de Cojedes" class="logo-gob">
       <img src="logo-0800.png" alt="0800 Cojedes" class="logo-0800">
     </div>
 
-    <!-- Título llamativo y visible -->
     <div class="login-title">
       Sistema de Gestión Médico
       <span>Atención Integral 0800 Cojedes</span>
@@ -374,17 +275,29 @@
         <label>Contraseña</label>
         <input type="password" id="authPass" required minlength="6" placeholder="Mínimo 6 caracteres" />
       </div>
-      <div class="field" id="roleField" style="display:none">
-        <label>Rol</label>
-        <select id="authRole">
-          <option value="operador_medico">Operador / Médico</option>
-          <option value="farmacia">Farmacia</option>
-          <option value="operaciones">Operaciones</option>
-          <option value="coordinador_medico">Coordinador Médico</option>
-          <option value="coordinador_operativo">Coordinador Operativo</option>
-          <option value="administrador">Administrador</option>
-        </select>
+      
+      <!-- Campos solo para registro -->
+      <div id="registerOnlyFields" style="display:none">
+        <div class="field">
+          <label>Rol</label>
+          <select id="authRole" onchange="toggleSedeField()">
+            <option value="operador_medico">Operador / Médico</option>
+            <option value="farmacia">Farmacia</option>
+            <option value="operaciones">Operaciones</option>
+            <option value="coordinador_medico">Coordinador Médico</option>
+            <option value="coordinador_operativo">Coordinador Operativo</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </div>
+        <div class="field" id="authSedeField">
+          <label>Sede Asignada *</label>
+          <select id="authSede" required>
+            <option value="">Cargando sedes...</option>
+          </select>
+          <small style="color:var(--text-muted); font-size:11px; margin-top:4px; display:block;">Solo podrá ver y editar datos de esta sede.</small>
+        </div>
       </div>
+
       <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px; padding: 14px;" id="authBtn">Iniciar sesión</button>
     </form>
     <p style="text-align:center;margin-top:24px;font-size:11px;color:var(--text-muted)">🔒 Conexión segura · Gobierno de Cojedes</p>
@@ -394,10 +307,8 @@
 <!-- ============ APP ============ -->
 <div id="appView" class="app hidden">
   
-  <!-- Overlay móvil -->
   <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-  <!-- Sidebar -->
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
       <img src="logo-gobierno.png" alt="Gobierno" class="logo-gob">
@@ -447,12 +358,12 @@
     <div class="user-profile">
       <div class="name" id="userName">—</div>
       <div class="role" id="userRole">—</div>
+      <div class="sede-tag" id="userSede">—</div>
       <div class="email" id="userEmail">—</div>
       <button class="btn btn-ghost btn-sm" style="width:100%" onclick="logout()">Cerrar Sesión</button>
     </div>
   </aside>
 
-  <!-- Header Móvil -->
   <div class="mobile-header">
     <div style="display: flex; align-items: center; gap: 12px;">
       <img src="logo-0800.png" alt="Logo" style="height: 24px;">
@@ -508,7 +419,8 @@
       <div class="panel">
         <div class="filters">
           <input type="text" id="fLlamadasQ" placeholder="Buscar paciente..." oninput="renderLlamadas()" style="flex:1; min-width:200px;" />
-          <select id="fLlamadasSede" onchange="renderLlamadas()"><option value="">Todas las sedes</option></select>
+          <!-- Este select se oculta para no-admins -->
+          <select id="fLlamadasSede" onchange="renderLlamadas()" class="sede-filter"><option value="">Todas las sedes</option></select>
           <select id="fLlamadasTipo" onchange="renderLlamadas()"><option value="">Todos los tipos</option><option>consulta</option><option>urgencia</option><option>seguimiento</option><option>otro</option></select>
           <input type="date" id="fLlamadasDesde" onchange="renderLlamadas()" />
           <input type="date" id="fLlamadasHasta" onchange="renderLlamadas()" />
@@ -531,7 +443,7 @@
       <div class="panel">
         <div class="filters">
           <input type="text" id="fAtencionesQ" placeholder="Buscar paciente..." oninput="renderAtenciones()" style="flex:1; min-width:200px;" />
-          <select id="fAtencionesSede" onchange="renderAtenciones()"><option value="">Todas las sedes</option></select>
+          <select id="fAtencionesSede" onchange="renderAtenciones()" class="sede-filter"><option value="">Todas las sedes</option></select>
           <select id="fAtencionesTipo" onchange="renderAtenciones()"><option value="">Todos los tipos</option><option>consulta</option><option>urgencia</option><option>seguimiento</option><option>otro</option></select>
         </div>
         <div class="table-responsive">
@@ -552,7 +464,7 @@
       <div class="panel">
         <div class="filters">
           <input type="text" id="fInsumosQ" placeholder="Buscar insumo..." oninput="renderInsumos()" style="flex:1; min-width:200px;" />
-          <select id="fInsumosSede" onchange="renderInsumos()"><option value="">Todas las sedes</option></select>
+          <select id="fInsumosSede" onchange="renderInsumos()" class="sede-filter"><option value="">Todas las sedes</option></select>
           <select id="fInsumosCat" onchange="renderInsumos()"><option value="">Todas las categorías</option><option>medicamento</option><option>material</option><option>equipo</option><option>inyectable</option></select>
           <select id="fInsumosEstado" onchange="renderInsumos()"><option value="">Todos los estados</option><option>disponible</option><option>bajo_stock</option><option>agotado</option><option>vencido</option></select>
         </div>
@@ -573,7 +485,7 @@
       </div>
       <div class="panel">
         <div class="filters">
-          <select id="fVehiculosSede" onchange="renderVehiculos()"><option value="">Todas las sedes</option></select>
+          <select id="fVehiculosSede" onchange="renderVehiculos()" class="sede-filter"><option value="">Todas las sedes</option></select>
         </div>
         <div class="table-responsive">
           <table id="tblVehiculos">
@@ -656,7 +568,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_dVDYS-nbJBnPP0ZVdE_zXA_qI4cVuBz';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ============================================
-   ESTADO GLOBAL Y CONFIGURACIÓN
+   ESTADO GLOBAL
    ============================================ */
 let currentUser = null, currentProfile = null;
 let data = {
@@ -710,7 +622,6 @@ function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
   document.getElementById('sidebarOverlay').classList.toggle('active');
 }
-
 function closeSidebar() {
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('sidebarOverlay').classList.remove('active');
@@ -779,14 +690,49 @@ function updateComunidades(sedeId, selectedComunidad = '') {
 }
 
 /* ============================================
-   AUTH
+   CARGA INICIAL DE SEDES (Para el registro)
+   ============================================ */
+async function loadSedesForAuth() {
+  const { data: d } = await sb.from('sedes').select('id, nombre').order('nombre');
+  if(d) {
+    data.sedes = d;
+    const select = document.getElementById('authSede');
+    if(select) {
+      select.innerHTML = '<option value="">Seleccione su sede...</option>' + 
+        d.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('');
+    }
+  }
+}
+loadSedesForAuth(); // Llamar inmediatamente al cargar el script
+
+/* ============================================
+   AUTH Y REGISTRO
    ============================================ */
 function switchTab(t){
   document.getElementById('tabLogin').classList.toggle('active', t==='login');
   document.getElementById('tabRegister').classList.toggle('active', t==='register');
-  document.getElementById('nameField').style.display = t==='register' ? '' : 'none';
-  document.getElementById('roleField').style.display = t==='register' ? '' : 'none';
-  document.getElementById('authBtn').textContent = t==='login' ? 'Iniciar sesión' : 'Crear cuenta';
+  
+  const isReg = t === 'register';
+  document.getElementById('nameField').style.display = isReg ? '' : 'none';
+  document.getElementById('registerOnlyFields').style.display = isReg ? '' : 'none';
+  
+  document.getElementById('authBtn').textContent = isReg ? 'Crear cuenta' : 'Iniciar sesión';
+  document.getElementById('authAlert').innerHTML = '';
+}
+
+function toggleSedeField() {
+  const role = document.getElementById('authRole').value;
+  const sedeField = document.getElementById('authSedeField');
+  const sedeSelect = document.getElementById('authSede');
+  
+  if(role === 'administrador') {
+    sedeField.style.display = 'none';
+    sedeSelect.required = false;
+    sedeSelect.value = '';
+  } else {
+    sedeField.style.display = 'block';
+    sedeSelect.required = true;
+  }
 }
 
 async function handleAuth(e){
@@ -801,9 +747,16 @@ async function handleAuth(e){
     if(isReg){
       const name = document.getElementById('authName').value.trim();
       const role = document.getElementById('authRole').value;
-      const { error } = await sb.auth.signUp({ email, password: pass, options:{ data:{ full_name:name, role } } });
+      const sede_id = document.getElementById('authSede').value || null;
+      
+      const { error } = await sb.auth.signUp({ 
+        email, 
+        password: pass, 
+        options:{ data:{ full_name: name, role: role, sede_id: sede_id } } 
+      });
       if(error) throw error;
-      toast('Cuenta creada. Revisa tu correo.','success');
+      toast('Cuenta creada. Revisa tu correo para confirmar.','success');
+      switchTab('login');
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password: pass });
       if(error) throw error;
@@ -848,6 +801,9 @@ async function loadProfile(){
   document.getElementById('userName').textContent  = p.full_name || currentUser.email;
   document.getElementById('userRole').textContent  = ROLE_LABELS[p.role] || p.role;
   document.getElementById('userEmail').textContent = currentUser.email;
+  
+  const sedeName = getSedeName(p.sede_id) || 'Sin sede asignada';
+  document.getElementById('userSede').textContent = `📍 ${sedeName}`;
 }
 
 function applyRoleUI(role){
@@ -859,12 +815,18 @@ function applyRoleUI(role){
     const btn = document.querySelector(`#view-${mod} .topbar .btn-primary`);
     if(btn) btn.style.display = roles.includes(role) ? '' : 'none';
   });
+  
+  // Ocultar filtros de sede para no-admins
+  if (role !== 'administrador') {
+    document.querySelectorAll('.sede-filter').forEach(el => el.style.display = 'none');
+  }
+
   const current = document.querySelector('.nav-item.active')?.dataset.view;
   if(!allowed.includes(current)) showView('dashboard');
 }
 
 /* ============================================
-   DATA LOADING
+   DATA LOADING (CON FILTRO DE SEDE PARA NO-ADMINS)
    ============================================ */
 async function loadCatalogs(){
   const [sed,sec,diag,rang,mun] = await Promise.all([
@@ -881,6 +843,13 @@ async function loadCatalogs(){
   data.municipios = mun.data || [];
 }
 
+function applySedeFilter(query) {
+  if (currentProfile.role !== 'administrador' && currentProfile.sede_id) {
+    return query.eq('sede_id', currentProfile.sede_id);
+  }
+  return query;
+}
+
 async function loadAll(){
   await Promise.all([
     loadLlamadas(), loadAtenciones(), loadInsumos(),
@@ -890,13 +859,47 @@ async function loadAll(){
 }
 async function refreshAll(){ toast('Actualizando datos...','info'); await loadAll(); toast('Datos sincronizados','success'); }
 
-async function loadLlamadas(){ const {data:d} = await sb.from('llamadas').select('*').order('fecha_hora',{ascending:false}); data.llamadas = d||[]; renderLlamadas(); }
-async function loadAtenciones(){ const {data:d} = await sb.from('atenciones').select('*').order('fecha_hora',{ascending:false}); data.atenciones = d||[]; renderAtenciones(); }
-async function loadInsumos(){ const {data:d} = await sb.from('insumos').select('*').order('nombre'); data.insumos = d||[]; renderInsumos(); }
-async function loadVehiculos(){ const {data:d} = await sb.from('vehiculos').select('*').order('placa'); data.vehiculos = d||[]; renderVehiculos(); }
-async function loadMant(){ const {data:d} = await sb.from('mantenimientos').select('*,vehiculos(placa)').order('fecha',{ascending:false}); data.mantenimientos = d||[]; renderMant(); }
-async function loadComb(){ const {data:d} = await sb.from('combustible').select('*,vehiculos(placa)').order('fecha',{ascending:false}); data.combustible = d||[]; renderComb(); }
-async function loadGuardias(){ const {data:d} = await sb.from('guardias').select('*,sedes(nombre)').order('fecha',{ascending:false}); data.guardias = d||[]; renderGuardias(); }
+async function loadLlamadas(){ 
+  let q = sb.from('llamadas').select('*').order('fecha_hora',{ascending:false});
+  q = applySedeFilter(q);
+  const {data:d} = await q; data.llamadas = d||[]; renderLlamadas(); 
+}
+async function loadAtenciones(){ 
+  let q = sb.from('atenciones').select('*').order('fecha_hora',{ascending:false});
+  q = applySedeFilter(q);
+  const {data:d} = await q; data.atenciones = d||[]; renderAtenciones(); 
+}
+async function loadInsumos(){ 
+  let q = sb.from('insumos').select('*').order('nombre');
+  q = applySedeFilter(q);
+  const {data:d} = await q; data.insumos = d||[]; renderInsumos(); 
+}
+async function loadVehiculos(){ 
+  let q = sb.from('vehiculos').select('*').order('placa');
+  q = applySedeFilter(q);
+  const {data:d} = await q; data.vehiculos = d||[]; renderVehiculos(); 
+}
+async function loadMant(){ 
+  const {data:d} = await sb.from('mantenimientos').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}); 
+  let list = d||[];
+  if(currentProfile.role !== 'administrador' && currentProfile.sede_id) {
+    list = list.filter(m => m.vehiculos?.sede_id === currentProfile.sede_id);
+  }
+  data.mantenimientos = list; renderMant(); 
+}
+async function loadComb(){ 
+  const {data:d} = await sb.from('combustible').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}); 
+  let list = d||[];
+  if(currentProfile.role !== 'administrador' && currentProfile.sede_id) {
+    list = list.filter(c => c.vehiculos?.sede_id === currentProfile.sede_id);
+  }
+  data.combustible = list; renderComb(); 
+}
+async function loadGuardias(){ 
+  let q = sb.from('guardias').select('*,sedes(nombre)').order('fecha',{ascending:false});
+  q = applySedeFilter(q);
+  const {data:d} = await q; data.guardias = d||[]; renderGuardias(); 
+}
 
 function subscribeRealtime(){
   sb.channel('rt-llamadas').on('postgres_changes',{event:'*',schema:'public',table:'llamadas'},()=>loadLlamadas()).subscribe();
@@ -1112,9 +1115,12 @@ function openModal(tipo, id=null){
   const c = document.getElementById('modalContent');
   let html = '';
 
+  const isAdmin = currentProfile?.role === 'administrador';
   const defaultSede = currentProfile?.sede_id || '';
+  
+  // Genera opciones, bloqueadas si no es admin
   const sedesOptions = (selectedId) => data.sedes.map(s => 
-    `<option value="${s.id}" ${(selectedId || defaultSede) === s.id ? 'selected' : ''}>${esc(s.nombre)}</option>`
+    `<option value="${s.id}" ${(selectedId || defaultSede) === s.id ? 'selected' : ''} ${!isAdmin ? 'disabled' : ''}>${esc(s.nombre)}</option>`
   ).join('');
 
   const modalHeader = (title) => `
@@ -1327,15 +1333,21 @@ function openModal(tipo, id=null){
 function closeModal(){ document.getElementById('modalBg').classList.remove('active'); editingId=null; }
 
 /* ============================================
-   GUARDAR REGISTROS (API CALLS)
+   GUARDAR REGISTROS (FORZANDO SEDE PARA NO-ADMINS)
    ============================================ */
+function getSedeIdForPayload() {
+  // Si es admin, toma el valor del select. Si no, fuerza la sede del perfil.
+  return currentProfile.role === 'administrador' ? (val('m_sede') || null) : currentProfile.sede_id;
+}
+
 async function saveLlamada(){
+  const finalSedeId = getSedeIdForPayload();
   const payload = {
     paciente: val('m_paciente'), edad: num('m_edad'),
     cedula: val('m_cedula'), telefono: val('m_telefono'),
     duracion_min: num('m_duracion'),
     direccion: val('m_direccion'), sector: val('m_sector'),
-    sede_id: val('m_sede') || null,
+    sede_id: finalSedeId,
     tipo: val('m_tipo'), profesional: val('m_profesional'),
     diagnostico: val('m_diagnostico'), observaciones: val('m_obs'),
     municipio: 'Tinaquillo', created_by: currentUser.id
@@ -1352,6 +1364,7 @@ async function saveLlamada(){
 }
 
 async function saveAtencion(){
+  const finalSedeId = getSedeIdForPayload();
   const dxSel = document.getElementById('m_diagnostico');
   const dxOpt = dxSel ? dxSel.options[dxSel.selectedIndex] : null;
   const payload = {
@@ -1361,7 +1374,7 @@ async function saveAtencion(){
     direccion: val('m_direccion'), sector: val('m_sector'),
     profesional: val('m_profesional'), tipo: val('m_tipo'),
     resultado: val('m_resultado'),
-    sede_id: val('m_sede') || null,
+    sede_id: finalSedeId,
     diagnostico: val('m_diagnostico'),
     diagnostico_codigo: dxOpt?.dataset?.codigo || '',
     insumos: val('m_insumos'), observaciones: val('m_obs'),
@@ -1379,13 +1392,14 @@ async function saveAtencion(){
 }
 
 async function saveInsumo(){
+  const finalSedeId = getSedeIdForPayload();
   const payload = {
     nombre: val('m_nombre'), categoria: val('m_cat'),
     unidad: val('m_unidad') || 'unidad', estado: val('m_estado'),
     stock_actual: num('m_stock'), stock_minimo: num('m_min'),
     precio_unitario: num('m_precio'),
     lote: val('m_lote'), fecha_vencimiento: val('m_venc') || null,
-    sede_id: val('m_sede') || null
+    sede_id: finalSedeId
   };
   if(!payload.nombre || !payload.sede_id){ toast('Nombre y Sede son obligatorios','error'); return; }
   const btn = document.querySelector('.modal-footer .btn-primary');
@@ -1399,11 +1413,12 @@ async function saveInsumo(){
 }
 
 async function saveVehiculo(){
+  const finalSedeId = getSedeIdForPayload();
   const payload = {
     placa: val('m_placa').toUpperCase(), tipo: val('m_tipo'),
     marca: val('m_marca'), modelo: val('m_modelo'),
     anio: num('m_anio') || null, kilometraje: num('m_km'),
-    estado: val('m_estado'), sede_id: val('m_sede') || null,
+    estado: val('m_estado'), sede_id: finalSedeId,
     responsable: val('m_resp')
   };
   if(!payload.placa || !payload.sede_id){ toast('Placa y Sede son obligatorios','error'); return; }
@@ -1454,9 +1469,10 @@ async function saveComb(){
 }
 
 async function saveGuardia(){
+  const finalSedeId = getSedeIdForPayload();
   const payload = {
     fecha: val('m_fecha'), turno: val('m_turno'),
-    sede_id: val('m_sede') || null,
+    sede_id: finalSedeId,
     profesional: val('m_prof'), rol: val('m_rol'),
     atenciones_realizadas: num('m_atenc'),
     llamadas_recibidas: num('m_llam'),
