@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   /* ============================================
-     IDENTIDAD CORPORATIVA & VARIABLES (AZUL Y AMARILLO)
+     IDENTIDAD CORPORATIVA & VARIABLES
      ============================================ */
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
@@ -114,10 +114,18 @@
   .spinner { width: 20px; height: 20px; border: 3px solid rgba(0,0,0,0.2); border-top-color: #000; border-radius: 50%; animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* Loader Global de Pantalla Completa */
+  .global-loader {
+    position: fixed; inset: 0; background: rgba(8, 22, 48, 0.9); backdrop-filter: blur(8px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 9999; transition: opacity 0.3s;
+  }
+  .global-loader.hidden { opacity: 0; pointer-events: none; }
+
   .toast {
     position: fixed; bottom: 24px; right: 24px; background: var(--bg-panel);
     border-left: 4px solid var(--secondary); padding: 16px 20px; border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg); z-index: 9999; font-weight: 600; font-size: 14px;
+    box-shadow: var(--shadow-lg); z-index: 10000; font-weight: 600; font-size: 14px;
     display: flex; align-items: center; gap: 12px; animation: slideUp 0.3s ease-out; max-width: 350px;
     backdrop-filter: blur(10px); border: 1px solid var(--border); border-left-width: 4px;
   }
@@ -255,6 +263,12 @@
 </style>
 </head>
 <body>
+
+<!-- Loader Global -->
+<div id="globalLoader" class="global-loader hidden">
+  <div class="spinner" style="border-color: #F4E600; border-top-color: transparent; width: 40px; height: 40px;"></div>
+  <p style="margin-top: 15px; font-weight: 700; color: #fff;">Cargando sistema...</p>
+</div>
 
 <!-- ============ AUTH (LOGIN/REGISTRO) ============ -->
 <div id="authView" class="auth-wrap">
@@ -827,23 +841,34 @@ async function logout(){
 }
 
 /* ============================================
-   SESIÓN
+   SESIÓN Y CARGA INICIAL OPTIMIZADA
    ============================================ */
 sb.auth.onAuthStateChange(async (event, session) => {
   if(event === 'SIGNED_IN' && session){
     currentUser = session.user;
     
-    // Mostrar mensaje de éxito al iniciar sesión
-    toast('Sesión iniciada correctamente', 'success');
-    
-    await loadProfile();
+    // Mostrar app inmediatamente y activar loader global
     document.getElementById('authView').classList.add('hidden');
     document.getElementById('appView').classList.remove('hidden');
+    document.getElementById('globalLoader').classList.remove('hidden');
+    
+    await loadProfile();
+    
+    // Ejecutar todas las cargas en paralelo para máxima velocidad
+    await Promise.all([
+      loadCatalogs(),
+      loadLlamadas(), loadAtenciones(), loadInsumos(),
+      loadVehiculos(), loadMant(), loadComb(), loadGuardias()
+    ]);
+    
     applyRoleUI(currentProfile?.role);
-    await loadCatalogs();
     populateSedeFilters();
-    await loadAll();
+    renderDashboard();
     subscribeRealtime();
+    
+    toast('Sesión iniciada correctamente', 'success');
+    document.getElementById('globalLoader').classList.add('hidden');
+    
   } else if(event === 'SIGNED_OUT'){
     document.getElementById('authView').classList.remove('hidden');
     document.getElementById('appView').classList.add('hidden');
@@ -881,7 +906,7 @@ function applyRoleUI(role){
 }
 
 /* ============================================
-   DATA LOADING
+   DATA LOADING OPTIMIZADO (LIMITADO A 1000)
    ============================================ */
 async function loadCatalogs(){
   const [sed,sec,diag,rang,mun] = await Promise.all([
@@ -899,71 +924,133 @@ async function loadCatalogs(){
 }
 
 function applySedeFilter(query) {
-  if (currentProfile.role !== 'administrador' && currentProfile.sede_id) {
+  if (currentProfile?.role !== 'administrador' && currentProfile?.sede_id) {
     return query.eq('sede_id', currentProfile.sede_id);
   }
   return query;
 }
 
 async function loadAll(){
+  document.getElementById('globalLoader').classList.remove('hidden');
   await Promise.all([
     loadLlamadas(), loadAtenciones(), loadInsumos(),
     loadVehiculos(), loadMant(), loadComb(), loadGuardias()
   ]);
   renderDashboard();
+  document.getElementById('globalLoader').classList.add('hidden');
 }
+
 async function refreshAll(){ toast('Actualizando datos...','info'); await loadAll(); toast('Datos sincronizados','success'); }
 
 async function loadLlamadas(){ 
-  let q = sb.from('llamadas').select('*').order('fecha_hora',{ascending:false});
+  let q = sb.from('llamadas').select('*').order('fecha_hora',{ascending:false}).limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.llamadas = d||[]; renderLlamadas(); 
 }
+
 async function loadAtenciones(){ 
-  let q = sb.from('atenciones').select('*').order('fecha_hora',{ascending:false});
+  let q = sb.from('atenciones').select('*').order('fecha_hora',{ascending:false}).limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.atenciones = d||[]; renderAtenciones(); 
 }
+
 async function loadInsumos(){ 
-  let q = sb.from('insumos').select('*').order('nombre');
+  let q = sb.from('insumos').select('*').order('nombre').limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.insumos = d||[]; renderInsumos(); 
 }
+
 async function loadVehiculos(){ 
-  let q = sb.from('vehiculos').select('*').order('placa');
+  let q = sb.from('vehiculos').select('*').order('placa').limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.vehiculos = d||[]; renderVehiculos(); 
 }
+
 async function loadMant(){ 
-  const {data:d} = await sb.from('mantenimientos').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}); 
+  const {data:d} = await sb.from('mantenimientos').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}).limit(1000); 
   let list = d||[];
-  if(currentProfile.role !== 'administrador' && currentProfile.sede_id) {
+  if(currentProfile?.role !== 'administrador' && currentProfile?.sede_id) {
     list = list.filter(m => m.vehiculos?.sede_id === currentProfile.sede_id);
   }
   data.mantenimientos = list; renderMant(); 
 }
+
 async function loadComb(){ 
-  const {data:d} = await sb.from('combustible').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}); 
+  const {data:d} = await sb.from('combustible').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}).limit(1000); 
   let list = d||[];
-  if(currentProfile.role !== 'administrador' && currentProfile.sede_id) {
+  if(currentProfile?.role !== 'administrador' && currentProfile?.sede_id) {
     list = list.filter(c => c.vehiculos?.sede_id === currentProfile.sede_id);
   }
   data.combustible = list; renderComb(); 
 }
+
 async function loadGuardias(){ 
-  let q = sb.from('guardias').select('*,sedes(nombre)').order('fecha',{ascending:false});
+  let q = sb.from('guardias').select('*,sedes(nombre)').order('fecha',{ascending:false}).limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.guardias = d||[]; renderGuardias(); 
 }
 
+/* ============================================
+   REALTIME OPTIMIZADO (ACTUALIZA ESTADO LOCAL)
+   ============================================ */
 function subscribeRealtime(){
-  sb.channel('rt-llamadas').on('postgres_changes',{event:'*',schema:'public',table:'llamadas'},()=>loadLlamadas()).subscribe();
-  sb.channel('rt-atenciones').on('postgres_changes',{event:'*',schema:'public',table:'atenciones'},()=>{loadAtenciones();renderDashboard();}).subscribe();
-  sb.channel('rt-insumos').on('postgres_changes',{event:'*',schema:'public',table:'insumos'},()=>loadInsumos()).subscribe();
-  sb.channel('rt-vehiculos').on('postgres_changes',{event:'*',schema:'public',table:'vehiculos'},()=>loadVehiculos()).subscribe();
+  sb.channel('rt-llamadas').on('postgres_changes',{event:'*',schema:'public',table:'llamadas'},(payload) => {
+    handleRealtimeChange(payload, 'llamadas', 'fecha_hora');
+  }).subscribe();
+  
+  sb.channel('rt-atenciones').on('postgres_changes',{event:'*',schema:'public',table:'atenciones'},(payload) => {
+    handleRealtimeChange(payload, 'atenciones', 'fecha_hora');
+    renderDashboard();
+  }).subscribe();
+  
+  sb.channel('rt-insumos').on('postgres_changes',{event:'*',schema:'public',table:'insumos'},(payload) => {
+    handleRealtimeChange(payload, 'insumos', 'nombre');
+  }).subscribe();
+  
+  sb.channel('rt-vehiculos').on('postgres_changes',{event:'*',schema:'public',table:'vehiculos'},(payload) => {
+    handleRealtimeChange(payload, 'vehiculos', 'placa');
+  }).subscribe();
+  
+  // Mantenimiento, Combustible y Guardias se mantienen con recarga por su complejidad relacional
   sb.channel('rt-mant').on('postgres_changes',{event:'*',schema:'public',table:'mantenimientos'},()=>loadMant()).subscribe();
   sb.channel('rt-comb').on('postgres_changes',{event:'*',schema:'public',table:'combustible'},()=>loadComb()).subscribe();
   sb.channel('rt-guardias').on('postgres_changes',{event:'*',schema:'public',table:'guardias'},()=>loadGuardias()).subscribe();
+}
+
+function handleRealtimeChange(payload, tableName, orderBy) {
+  const arr = data[tableName];
+  
+  // Filtrar por sede localmente
+  const isOtherSede = currentProfile?.role !== 'administrador' && currentProfile?.sede_id && 
+                      payload.new && payload.new.sede_id && payload.new.sede_id !== currentProfile.sede_id;
+
+  if (payload.eventType === 'INSERT') {
+    if (!isOtherSede) arr.unshift(payload.new);
+  } else if (payload.eventType === 'UPDATE') {
+    const idx = arr.findIndex(item => item.id === payload.new.id);
+    if (idx > -1) {
+      if (isOtherSede) arr.splice(idx, 1);
+      else arr[idx] = payload.new;
+    } else if (!isOtherSede) {
+      arr.unshift(payload.new);
+    }
+  } else if (payload.eventType === 'DELETE') {
+    data[tableName] = arr.filter(item => item.id !== payload.old.id);
+  }
+  
+  // Re-ordenar
+  if (data[tableName]) {
+    data[tableName].sort((a, b) => {
+      if(orderBy === 'nombre' || orderBy === 'placa') return (a[orderBy] || '').localeCompare(b[orderBy] || '');
+      return new Date(b[orderBy] || 0) - new Date(a[orderBy] || 0);
+    });
+  }
+  
+  // Re-renderizar tabla específica
+  if (tableName === 'llamadas') renderLlamadas();
+  if (tableName === 'atenciones') renderAtenciones();
+  if (tableName === 'insumos') renderInsumos();
+  if (tableName === 'vehiculos') renderVehiculos();
 }
 
 /* ============================================
