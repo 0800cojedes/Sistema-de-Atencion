@@ -607,6 +607,7 @@ let data = {
   sedes:[], sectores:[], diagnosticos:[], rangos:[], municipios:[]
 };
 let editingId = null;
+let isAppInitialized = false; // Bandera para evitar doble carga
 
 const ROLE_LABELS = {
   administrador:        'Administrador',
@@ -815,7 +816,7 @@ async function handleAuth(e){
       switchTab('login');
       
     } else {
-      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
       
       if(error) {
         // Traducir errores comunes de Supabase
@@ -825,6 +826,9 @@ async function handleAuth(e){
         if (msg.includes('Too many requests')) msg = 'Demasiados intentos fallidos. Espera un momento e intenta de nuevo.';
         
         document.getElementById('authAlert').innerHTML = `<div class="alert alert-error">❌ ${esc(msg)}</div>`;
+      } else if (data?.session) {
+        // Logueo exitoso: Iniciar la app inmediatamente para evitar que se quede trabado
+        await initApp(data.session);
       }
     }
   } catch(err){
@@ -836,25 +840,29 @@ async function handleAuth(e){
 }
 
 async function logout(){
+  isAppInitialized = false;
   await sb.auth.signOut();
   location.reload();
 }
 
 /* ============================================
-   SESIÓN Y CARGA INICIAL OPTIMIZADA
+   INICIALIZACIÓN DE LA APP
    ============================================ */
-sb.auth.onAuthStateChange(async (event, session) => {
-  if(event === 'SIGNED_IN' && session){
-    currentUser = session.user;
-    
-    // Mostrar app inmediatamente y activar loader global
-    document.getElementById('authView').classList.add('hidden');
-    document.getElementById('appView').classList.remove('hidden');
-    document.getElementById('globalLoader').classList.remove('hidden');
-    
+async function initApp(session) {
+  if (isAppInitialized) return;
+  isAppInitialized = true;
+  
+  currentUser = session.user;
+  
+  // Cambiar vista inmediatamente
+  document.getElementById('authView').classList.add('hidden');
+  document.getElementById('appView').classList.remove('hidden');
+  document.getElementById('globalLoader').classList.remove('hidden');
+  
+  try {
     await loadProfile();
     
-    // Ejecutar todas las cargas en paralelo para máxima velocidad
+    // Cargar catálogos y datos en paralelo para máxima velocidad
     await Promise.all([
       loadCatalogs(),
       loadLlamadas(), loadAtenciones(), loadInsumos(),
@@ -866,24 +874,48 @@ sb.auth.onAuthStateChange(async (event, session) => {
     renderDashboard();
     subscribeRealtime();
     
-    toast('Sesión iniciada correctamente', 'success');
+  } catch (err) {
+    console.error('Error inicializando app:', err);
+    toast('Hubo un problema al cargar algunos datos. Verifica tu conexión.', 'error');
+  } finally {
+    // Quitar el loader SIEMPRE, incluso si hay un error
     document.getElementById('globalLoader').classList.add('hidden');
-    
+  }
+}
+
+// Manejar sesión inicial (al recargar la página) y cierre de sesión
+sb.auth.onAuthStateChange(async (event, session) => {
+  if (event === 'INITIAL_SESSION' && session) {
+    await initApp(session);
   } else if(event === 'SIGNED_OUT'){
+    isAppInitialized = false;
     document.getElementById('authView').classList.remove('hidden');
     document.getElementById('appView').classList.add('hidden');
+    document.getElementById('globalLoader').classList.add('hidden');
   }
 });
 
 async function loadProfile(){
   const { data:p, error } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
-  if(error){ console.error(error); return; }
-  currentProfile = p;
-  document.getElementById('userName').textContent  = p.full_name || currentUser.email;
-  document.getElementById('userRole').textContent  = ROLE_LABELS[p.role] || p.role;
+  
+  if(error){ 
+    console.error('Error al cargar perfil:', error); 
+    // Fallback por si el trigger falló y el perfil no existe
+    currentProfile = { 
+      id: currentUser.id, 
+      role: 'operador_medico', 
+      full_name: currentUser.email, 
+      sede_id: null 
+    };
+  } else {
+    currentProfile = p;
+  }
+  
+  document.getElementById('userName').textContent  = currentProfile.full_name || currentUser.email;
+  document.getElementById('userRole').textContent  = ROLE_LABELS[currentProfile.role] || currentProfile.role;
   document.getElementById('userEmail').textContent = currentUser.email;
   
-  const sedeName = getSedeName(p.sede_id) || 'Sin sede asignada';
+  const sedeName = getSedeName(currentProfile.sede_id) || 'Sin sede asignada';
   document.getElementById('userSede').textContent = `📍 ${sedeName}`;
 }
 
@@ -906,7 +938,7 @@ function applyRoleUI(role){
 }
 
 /* ============================================
-   DATA LOADING OPTIMIZADO (LIMITADO A 1000)
+   DATA LOADING OPTIMIZADO
    ============================================ */
 async function loadCatalogs(){
   const [sed,sec,diag,rang,mun] = await Promise.all([
@@ -939,7 +971,6 @@ async function loadAll(){
   renderDashboard();
   document.getElementById('globalLoader').classList.add('hidden');
 }
-
 async function refreshAll(){ toast('Actualizando datos...','info'); await loadAll(); toast('Datos sincronizados','success'); }
 
 async function loadLlamadas(){ 
@@ -947,25 +978,21 @@ async function loadLlamadas(){
   q = applySedeFilter(q);
   const {data:d} = await q; data.llamadas = d||[]; renderLlamadas(); 
 }
-
 async function loadAtenciones(){ 
   let q = sb.from('atenciones').select('*').order('fecha_hora',{ascending:false}).limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.atenciones = d||[]; renderAtenciones(); 
 }
-
 async function loadInsumos(){ 
   let q = sb.from('insumos').select('*').order('nombre').limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.insumos = d||[]; renderInsumos(); 
 }
-
 async function loadVehiculos(){ 
   let q = sb.from('vehiculos').select('*').order('placa').limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.vehiculos = d||[]; renderVehiculos(); 
 }
-
 async function loadMant(){ 
   const {data:d} = await sb.from('mantenimientos').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}).limit(1000); 
   let list = d||[];
@@ -974,7 +1001,6 @@ async function loadMant(){
   }
   data.mantenimientos = list; renderMant(); 
 }
-
 async function loadComb(){ 
   const {data:d} = await sb.from('combustible').select('*,vehiculos(placa,sede_id)').order('fecha',{ascending:false}).limit(1000); 
   let list = d||[];
@@ -983,16 +1009,12 @@ async function loadComb(){
   }
   data.combustible = list; renderComb(); 
 }
-
 async function loadGuardias(){ 
   let q = sb.from('guardias').select('*,sedes(nombre)').order('fecha',{ascending:false}).limit(1000);
   q = applySedeFilter(q);
   const {data:d} = await q; data.guardias = d||[]; renderGuardias(); 
 }
 
-/* ============================================
-   REALTIME OPTIMIZADO (ACTUALIZA ESTADO LOCAL)
-   ============================================ */
 function subscribeRealtime(){
   sb.channel('rt-llamadas').on('postgres_changes',{event:'*',schema:'public',table:'llamadas'},(payload) => {
     handleRealtimeChange(payload, 'llamadas', 'fecha_hora');
@@ -1011,7 +1033,6 @@ function subscribeRealtime(){
     handleRealtimeChange(payload, 'vehiculos', 'placa');
   }).subscribe();
   
-  // Mantenimiento, Combustible y Guardias se mantienen con recarga por su complejidad relacional
   sb.channel('rt-mant').on('postgres_changes',{event:'*',schema:'public',table:'mantenimientos'},()=>loadMant()).subscribe();
   sb.channel('rt-comb').on('postgres_changes',{event:'*',schema:'public',table:'combustible'},()=>loadComb()).subscribe();
   sb.channel('rt-guardias').on('postgres_changes',{event:'*',schema:'public',table:'guardias'},()=>loadGuardias()).subscribe();
@@ -1020,7 +1041,6 @@ function subscribeRealtime(){
 function handleRealtimeChange(payload, tableName, orderBy) {
   const arr = data[tableName];
   
-  // Filtrar por sede localmente
   const isOtherSede = currentProfile?.role !== 'administrador' && currentProfile?.sede_id && 
                       payload.new && payload.new.sede_id && payload.new.sede_id !== currentProfile.sede_id;
 
@@ -1038,7 +1058,6 @@ function handleRealtimeChange(payload, tableName, orderBy) {
     data[tableName] = arr.filter(item => item.id !== payload.old.id);
   }
   
-  // Re-ordenar
   if (data[tableName]) {
     data[tableName].sort((a, b) => {
       if(orderBy === 'nombre' || orderBy === 'placa') return (a[orderBy] || '').localeCompare(b[orderBy] || '');
@@ -1046,7 +1065,6 @@ function handleRealtimeChange(payload, tableName, orderBy) {
     });
   }
   
-  // Re-renderizar tabla específica
   if (tableName === 'llamadas') renderLlamadas();
   if (tableName === 'atenciones') renderAtenciones();
   if (tableName === 'insumos') renderInsumos();
