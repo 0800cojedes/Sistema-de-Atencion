@@ -12,13 +12,11 @@
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap');
 
   :root{
-    /* Paleta Oficial del Manual */
-    --primary: #1D53A1;      /* Azul Oscuro Principal */
-    --primary2: #154080;     /* Azul Oscuro Hover */
-    --secondary: #3FB1E6;    /* Azul Claro / Celeste */
-    --accent: #F4E600;       /* Amarillo Corporativo */
+    --primary: #1D53A1;      
+    --primary2: #154080;     
+    --secondary: #3FB1E6;    
+    --accent: #F4E600;       
     
-    /* Fondo oscuro elegante para el CRM */
     --bg: #0a0f1a;           
     --panel: #111a2e;        
     --panel2: #1a253a;       
@@ -38,21 +36,50 @@
     color: var(--text); 
     min-height: 100vh;
   }
+
+  /* Fondo con marca de agua (Sol de Cojedes) */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background-image: url('logo-gobierno.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;
+    opacity: 0.03;
+    z-index: -1;
+    pointer-events: none;
+  }
+
   .hidden{display:none!important}
   
   /* AUTH */
   .auth-wrap{
     min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
-    background: linear-gradient(135deg, var(--primary) 0%, #0a0f1a 100%);
+    background: linear-gradient(135deg, rgba(29, 83, 161, 0.9) 0%, rgba(10, 15, 26, 0.95) 100%);
+    position: relative;
+    z-index: 1;
   }
   .auth-card{
     background:var(--panel);border:1px solid var(--border);border-radius:16px;
-    padding:40px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.5);
+    padding:40px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.7);
     border-top: 4px solid var(--accent);
   }
   .auth-card h1{font-size:24px;margin-bottom:8px;display:flex;align-items:center;gap:10px;justify-content:center;text-align:center}
   .auth-card p.sub{color:var(--muted);margin-bottom:24px;font-size:14px;text-align:center;font-weight:500}
   
+  /* Logos en Login */
+  .login-logos {
+    display: flex; flex-direction: column; align-items: center; gap: 15px; margin-bottom: 25px;
+  }
+  .login-logos img { object-fit: contain; max-width: 100%; }
+  .login-logos .logo-gob { height: 90px; } /* Tamaño del Sol */
+  .login-logos .logo-0800 { height: 40px; } /* Tamaño del 0800 */
+
   .tabs{display:flex;gap:4px;background:var(--panel2);padding:4px;border-radius:10px;margin-bottom:20px}
   .tabs button{flex:1;padding:10px;background:transparent;border:none;color:var(--muted);cursor:pointer;border-radius:8px;font-weight:700;font-family:'Montserrat',sans-serif;transition:.2s}
   .tabs button.active{background:var(--primary);color:#fff}
@@ -74,15 +101,20 @@
   .btn-sm{padding:6px 10px;font-size:12px}
   .alert{padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13px}
   .alert-error{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
-  .alert-success{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
   
   /* APP */
-  .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;position:relative;z-index:1}
   .sidebar{
     background:var(--panel);border-right:2px solid var(--primary);
     padding:20px 0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto
   }
-  .brand{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px;display:flex;flex-direction:column;align-items:center}
+  .brand{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  
+  /* Logos en Sidebar */
+  .sidebar-logos { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 12px; width: 100%; }
+  .sidebar-logos .logo-gob { height: 60px; object-fit: contain; }
+  .sidebar-logos .logo-0800 { height: 30px; object-fit: contain; }
+
   .brand h2{font-size:16px;display:flex;align-items:center;gap:10px;color:var(--primary)}
   .brand .badge{background:var(--accent);color:#000;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:900;animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
@@ -172,10 +204,10 @@
 <div id="authView" class="auth-wrap">
   <div class="auth-card">
     
-    <!-- Logos Institucionales -->
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-bottom: 25px;">
-      <img src="logo-gobierno.png" alt="Gobierno de Cojedes" style="height: 80px; width: auto; object-fit: contain;">
-      <img src="logo-0800.png" alt="0800 Cojedes" style="height: 45px; width: auto; object-fit: contain;">
+    <!-- Logos Institucionales en Login -->
+    <div class="login-logos">
+      <img src="logo-gobierno.png" alt="Gobierno de Cojedes" class="logo-gob">
+      <img src="logo-0800.png" alt="0800 Cojedes" class="logo-0800">
     </div>
 
     <p class="sub">Sistema de gestión y atención médico integral</p>
@@ -221,10 +253,11 @@
 <div id="appView" class="app hidden">
   <aside class="sidebar">
     <div class="brand">
-      <!-- Logo Gobierno -->
-      <img src="logo-gobierno.png" alt="Gobierno de Cojedes" style="height: 60px; width: auto; margin-bottom: 12px;">
-      <!-- Logo 0800 -->
-      <img src="logo-0800.png" alt="0800 Cojedes" style="height: 35px; width: auto; margin-bottom: 10px;">
+      <!-- Logos en Sidebar -->
+      <div class="sidebar-logos">
+        <img src="logo-gobierno.png" alt="Gobierno" class="logo-gob">
+        <img src="logo-0800.png" alt="0800 Cojedes" class="logo-0800">
+      </div>
       
       <div style="display: flex; align-items: center; gap: 6px;">
         <small>CRM MÉDICO</small>
@@ -260,11 +293,11 @@
       <div class="stats" id="statsGrid"></div>
       <div class="panel">
         <div class="panel-head"><h3>Últimas atenciones</h3><span class="live">Tiempo real</span></div>
-        <div class="table-wrap"><table id="tblLastAtenciones"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Edad</th><th>Profesional</th><th>Diagnóstico</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="tblLastAtenciones"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Sede</th><th>Profesional</th><th>Diagnóstico</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="panel">
         <div class="panel-head"><h3>Últimas llamadas</h3><span class="live">Tiempo real</span></div>
-        <div class="table-wrap"><table id="tblLastLlamadas"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Teléfono</th><th>Tipo</th><th>Diagnóstico</th><th>Duración</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="tblLastLlamadas"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Sede</th><th>Tipo</th><th>Diagnóstico</th><th>Duración</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
@@ -277,11 +310,12 @@
       <div class="panel">
         <div class="filters">
           <input type="text" id="fLlamadasQ" placeholder="Buscar paciente / cédula..." oninput="renderLlamadas()" />
+          <select id="fLlamadasSede" onchange="renderLlamadas()"><option value="">Todas las sedes</option></select>
           <select id="fLlamadasTipo" onchange="renderLlamadas()"><option value="">Todos los tipos</option><option>consulta</option><option>urgencia</option><option>seguimiento</option><option>otro</option></select>
           <input type="date" id="fLlamadasDesde" onchange="renderLlamadas()" />
           <input type="date" id="fLlamadasHasta" onchange="renderLlamadas()" />
         </div>
-        <div class="table-wrap"><table id="tblLlamadas"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Edad</th><th>Cédula</th><th>Teléfono</th><th>Tipo</th><th>Diagnóstico</th><th>Duración</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="tblLlamadas"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Sede</th><th>Cédula</th><th>Teléfono</th><th>Tipo</th><th>Diagnóstico</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
@@ -294,11 +328,12 @@
       <div class="panel">
         <div class="filters">
           <input type="text" id="fAtencionesQ" placeholder="Buscar paciente / cédula..." oninput="renderAtenciones()" />
+          <select id="fAtencionesSede" onchange="renderAtenciones()"><option value="">Todas las sedes</option></select>
           <select id="fAtencionesTipo" onchange="renderAtenciones()"><option value="">Todos los tipos</option><option>consulta</option><option>urgencia</option><option>seguimiento</option><option>otro</option></select>
           <input type="date" id="fAtencionesDesde" onchange="renderAtenciones()" />
           <input type="date" id="fAtencionesHasta" onchange="renderAtenciones()" />
         </div>
-        <div class="table-wrap"><table id="tblAtenciones"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Edad</th><th>Cédula</th><th>Profesional</th><th>Tipo</th><th>Diagnóstico</th><th>Resultado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="tblAtenciones"><thead><tr><th>Fecha/Hora</th><th>Paciente</th><th>Sede</th><th>Profesional</th><th>Tipo</th><th>Diagnóstico</th><th>Resultado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
@@ -311,10 +346,11 @@
       <div class="panel">
         <div class="filters">
           <input type="text" id="fInsumosQ" placeholder="Buscar insumo..." oninput="renderInsumos()" />
+          <select id="fInsumosSede" onchange="renderInsumos()"><option value="">Todas las sedes</option></select>
           <select id="fInsumosCat" onchange="renderInsumos()"><option value="">Todas las categorías</option><option>medicamento</option><option>material</option><option>equipo</option><option>inyectable</option></select>
           <select id="fInsumosEstado" onchange="renderInsumos()"><option value="">Todos los estados</option><option>disponible</option><option>bajo_stock</option><option>agotado</option><option>vencido</option></select>
         </div>
-        <div class="table-wrap"><table id="tblInsumos"><thead><tr><th>Insumo</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Unidad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        <div class="table-wrap"><table id="tblInsumos"><thead><tr><th>Insumo</th><th>Sede</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
@@ -325,7 +361,10 @@
         <button class="btn btn-primary btn-sm" onclick="openModal('vehiculo')">+ Nuevo vehículo</button>
       </div>
       <div class="panel">
-        <div class="table-wrap"><table id="tblVehiculos"><thead><tr><th>Placa</th><th>Marca/Modelo</th><th>Año</th><th>Tipo</th><th>Km</th><th>Estado</th><th>Responsable</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        <div class="filters">
+          <select id="fVehiculosSede" onchange="renderVehiculos()"><option value="">Todas las sedes</option></select>
+        </div>
+        <div class="table-wrap"><table id="tblVehiculos"><thead><tr><th>Placa</th><th>Sede</th><th>Marca/Modelo</th><th>Tipo</th><th>Estado</th><th>Responsable</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 
@@ -380,10 +419,10 @@
 
 <script>
 /* ============================================
-   CONFIGURACIÓN SUPABASE (EDITAR AQUÍ)
+   CONFIGURACIÓN SUPABASE (TUS CREDENCIALES)
    ============================================ */
-const SUPABASE_URL = 'https://cqquaitkuvwdzinqsmxi.supabase.co'; // ← CAMBIAR
-const SUPABASE_ANON_KEY = 'sb_publishable_dVDYS-nbJBnPP0ZVdE_zXA_qI4cVuBz'; // ← CAMBIAR
+const SUPABASE_URL = 'https://cqquaitkuvwdzinqsmxi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_dVDYS-nbJBnPP0ZVdE_zXA_qI4cVuBz';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ============================================
@@ -431,6 +470,12 @@ const WRITE_BY_MODULE = {
 const val = id => document.getElementById(id)?.value?.trim() ?? '';
 const num = id => { const v = parseFloat(document.getElementById(id)?.value); return isNaN(v) ? 0 : v; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Helper para obtener el nombre de la sede por ID
+function getSedeName(id) {
+  const sede = data.sedes.find(s => s.id === id);
+  return sede ? sede.nombre : '—';
+}
 
 function fmtDT(dt){
   if(!dt) return '—';
@@ -481,6 +526,15 @@ function dxOptions(selected){
       ).join('') +
     `</optgroup>`
   ).join('');
+}
+
+// Llenar los select de filtros de sede
+function populateSedeFilters() {
+  const opts = `<option value="">Todas las sedes</option>` + data.sedes.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('');
+  ['fLlamadasSede', 'fAtencionesSede', 'fInsumosSede', 'fVehiculosSede'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = opts;
+  });
 }
 
 /* ============================================
@@ -540,6 +594,7 @@ sb.auth.onAuthStateChange(async (event, session) => {
     document.getElementById('appView').classList.remove('hidden');
     applyRoleUI(currentProfile?.role);
     await loadCatalogs();
+    populateSedeFilters(); // Llenar filtros al cargar
     await loadAll();
     subscribeRealtime();
   } else if(event === 'SIGNED_OUT'){
@@ -630,7 +685,7 @@ function showView(v){
 }
 
 /* ============================================
-   DASHBOARD Y VISTAS
+   DASHBOARD Y VISTAS (CON FILTROS DE SEDE)
    ============================================ */
 function renderDashboard(){
   const today = new Date().toISOString().split('T')[0];
@@ -650,33 +705,35 @@ function renderDashboard(){
   `;
 
   fillTable('tblLastAtenciones', data.atenciones.slice(0,10), a=>`<tr>
-    <td>${fmtDT(a.fecha_hora)}</td><td>${esc(a.paciente)}</td><td>${a.edad||'—'} ${esc(a.rango_edad||'')}</td>
+    <td>${fmtDT(a.fecha_hora)}</td><td>${esc(a.paciente)}</td><td>${esc(getSedeName(a.sede_id))}</td>
     <td>${esc(a.profesional)}</td><td>${esc(a.diagnostico||'—')}</td>
     <td><span class="pill ${pillColor(a.resultado)}">${esc(a.resultado||'—')}</span></td></tr>`);
 
   fillTable('tblLastLlamadas', data.llamadas.slice(0,10), l=>`<tr>
-    <td>${fmtDT(l.fecha_hora)}</td><td>${esc(l.paciente)}</td><td>${esc(l.telefono||'—')}</td>
+    <td>${fmtDT(l.fecha_hora)}</td><td>${esc(l.paciente)}</td><td>${esc(getSedeName(l.sede_id))}</td>
     <td><span class="pill pill-blue">${esc(l.tipo||'—')}</span></td>
     <td>${esc(l.diagnostico||'—')}</td><td>${l.duracion_min||0} min</td></tr>`);
 }
 
 function renderLlamadas(){
   const q = (document.getElementById('fLlamadasQ')?.value||'').toLowerCase();
+  const sede = document.getElementById('fLlamadasSede')?.value||'';
   const tipo = document.getElementById('fLlamadasTipo')?.value||'';
   const desde = document.getElementById('fLlamadasDesde')?.value||'';
   const hasta = document.getElementById('fLlamadasHasta')?.value||'';
   let list = data.llamadas.filter(l=>{
     if(q && !(l.paciente||'').toLowerCase().includes(q) && !(l.cedula||'').includes(q)) return false;
+    if(sede && l.sede_id!==sede) return false;
     if(tipo && l.tipo!==tipo) return false;
     if(desde && l.fecha_hora && l.fecha_hora < desde) return false;
     if(hasta && l.fecha_hora && l.fecha_hora > hasta+'T23:59:59') return false;
     return true;
   });
   fillTable('tblLlamadas', list, l=>`<tr>
-    <td>${fmtDT(l.fecha_hora)}</td><td>${esc(l.paciente)}</td><td>${l.edad||'—'}</td>
+    <td>${fmtDT(l.fecha_hora)}</td><td>${esc(l.paciente)}</td><td>${esc(getSedeName(l.sede_id))}</td>
     <td>${esc(l.cedula||'—')}</td><td>${esc(l.telefono||'—')}</td>
     <td><span class="pill pill-blue">${esc(l.tipo||'—')}</span></td>
-    <td>${esc(l.diagnostico||'—')}</td><td>${l.duracion_min||0} min</td>
+    <td>${esc(l.diagnostico||'—')}</td>
     <td>
       <button class="btn btn-ghost btn-sm" onclick="editLlamada('${l.id}')">✏️</button>
       <button class="btn btn-danger btn-sm" onclick="delLlamada('${l.id}')">🗑️</button>
@@ -685,19 +742,21 @@ function renderLlamadas(){
 
 function renderAtenciones(){
   const q = (document.getElementById('fAtencionesQ')?.value||'').toLowerCase();
+  const sede = document.getElementById('fAtencionesSede')?.value||'';
   const tipo = document.getElementById('fAtencionesTipo')?.value||'';
   const desde = document.getElementById('fAtencionesDesde')?.value||'';
   const hasta = document.getElementById('fAtencionesHasta')?.value||'';
   let list = data.atenciones.filter(a=>{
     if(q && !(a.paciente||'').toLowerCase().includes(q) && !(a.cedula||'').includes(q)) return false;
+    if(sede && a.sede_id!==sede) return false;
     if(tipo && a.tipo!==tipo) return false;
     if(desde && a.fecha_hora && a.fecha_hora < desde) return false;
     if(hasta && a.fecha_hora && a.fecha_hora > hasta+'T23:59:59') return false;
     return true;
   });
   fillTable('tblAtenciones', list, a=>`<tr>
-    <td>${fmtDT(a.fecha_hora)}</td><td>${esc(a.paciente)}</td><td>${a.edad||'—'}</td>
-    <td>${esc(a.cedula||'—')}</td><td>${esc(a.profesional)}</td>
+    <td>${fmtDT(a.fecha_hora)}</td><td>${esc(a.paciente)}</td><td>${esc(getSedeName(a.sede_id))}</td>
+    <td>${esc(a.profesional)}</td>
     <td><span class="pill pill-blue">${esc(a.tipo||'—')}</span></td>
     <td>${esc(a.diagnostico||'—')}</td>
     <td><span class="pill ${pillColor(a.resultado)}">${esc(a.resultado||'—')}</span></td>
@@ -709,10 +768,12 @@ function renderAtenciones(){
 
 function renderInsumos(){
   const q = (document.getElementById('fInsumosQ')?.value||'').toLowerCase();
+  const sede = document.getElementById('fInsumosSede')?.value||'';
   const cat = document.getElementById('fInsumosCat')?.value||'';
   const est = document.getElementById('fInsumosEstado')?.value||'';
   let list = data.insumos.filter(i=>{
     if(q && !(i.nombre||'').toLowerCase().includes(q)) return false;
+    if(sede && i.sede_id!==sede) return false;
     if(cat && i.categoria!==cat) return false;
     if(est && i.estado!==est) return false;
     return true;
@@ -722,9 +783,10 @@ function renderInsumos(){
     const estado = stock===0?'agotado':stock<=min?'bajo_stock':'disponible';
     return `<tr>
       <td><strong>${esc(i.nombre)}</strong></td>
+      <td>${esc(getSedeName(i.sede_id))}</td>
       <td><span class="pill pill-gray">${esc(i.categoria)}</span></td>
       <td><strong style="color:${estado==='agotado'?'var(--danger)':estado==='bajo_stock'?'var(--warn)':'var(--success)'}">${stock}</strong></td>
-      <td>${min}</td><td>${esc(i.unidad)}</td>
+      <td>${min}</td>
       <td><span class="pill ${estado==='disponible'?'pill-green':estado==='bajo_stock'?'pill-yellow':'pill-red'}">${estado}</span></td>
       <td>
         <button class="btn btn-ghost btn-sm" onclick="editInsumo('${i.id}')">✏️</button>
@@ -734,12 +796,16 @@ function renderInsumos(){
 }
 
 function renderVehiculos(){
-  fillTable('tblVehiculos', data.vehiculos, v=>`<tr>
+  const sede = document.getElementById('fVehiculosSede')?.value||'';
+  let list = data.vehiculos.filter(v => {
+    if(sede && v.sede_id!==sede) return false;
+    return true;
+  });
+  fillTable('tblVehiculos', list, v=>`<tr>
     <td><strong>${esc(v.placa)}</strong></td>
+    <td>${esc(getSedeName(v.sede_id))}</td>
     <td>${esc(v.marca||'')} ${esc(v.modelo||'')}</td>
-    <td>${v.anio||'—'}</td>
     <td>${esc(v.tipo||'—')}</td>
-    <td>${v.kilometraje||0}</td>
     <td><span class="pill ${v.estado==='activo'?'pill-green':v.estado==='taller'?'pill-yellow':'pill-red'}">${esc(v.estado)}</span></td>
     <td>${esc(v.responsable||'—')}</td>
     <td>
@@ -840,6 +906,12 @@ function openModal(tipo, id=null){
   const c = document.getElementById('modalContent');
   let html = '';
 
+  // Generar opciones de sede (por defecto la del perfil si tiene)
+  const defaultSede = currentProfile?.sede_id || '';
+  const sedesOptions = (selectedId) => data.sedes.map(s => 
+    `<option value="${s.id}" ${(selectedId || defaultSede) === s.id ? 'selected' : ''}>${esc(s.nombre)}</option>`
+  ).join('');
+
   if(tipo==='llamada'){
     const r = id ? data.llamadas.find(x=>x.id===id) : {};
     html = `<h3>${id?'Editar':'Nueva'} llamada</h3>
@@ -852,12 +924,14 @@ function openModal(tipo, id=null){
         <div class="field"><label>Teléfono</label><input id="m_telefono" value="${esc(r.telefono||'')}" /></div>
         <div class="field"><label>Duración (min)</label><input type="number" id="m_duracion" value="${r.duracion_min||0}" /></div>
       </div>
-      <div class="field"><label>Dirección</label><input id="m_direccion" value="${esc(r.direccion||'')}" /></div>
       <div class="row2">
+        <div class="field"><label>Sede *</label><select id="m_sede">${sedesOptions(r.sede_id)}</select></div>
         <div class="field"><label>Sector</label><select id="m_sector"><option value="">—</option>${data.sectores.map(s=>`<option ${r.sector===s.nombre?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
-        <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='consulta'?'selected':''}>consulta</option><option ${r.tipo==='urgencia'?'selected':''}>urgencia</option><option ${r.tipo==='seguimiento'?'selected':''}>seguimiento</option><option ${r.tipo==='otro'?'selected':''}>otro</option></select></div>
       </div>
-      <div class="field"><label>Profesional</label><input id="m_profesional" value="${esc(r.profesional||currentProfile?.full_name||'')}" /></div>
+      <div class="row2">
+        <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='consulta'?'selected':''}>consulta</option><option ${r.tipo==='urgencia'?'selected':''}>urgencia</option><option ${r.tipo==='seguimiento'?'selected':''}>seguimiento</option><option ${r.tipo==='otro'?'selected':''}>otro</option></select></div>
+        <div class="field"><label>Profesional</label><input id="m_profesional" value="${esc(r.profesional||currentProfile?.full_name||'')}" /></div>
+      </div>
       <div class="field"><label>Diagnóstico (patología)</label>
         <select id="m_diagnostico"><option value="">— Seleccionar —</option>${dxOptions(r.diagnostico||'')}</select>
       </div>
@@ -880,18 +954,18 @@ function openModal(tipo, id=null){
         <div class="field"><label>Teléfono</label><input id="m_telefono" value="${esc(r.telefono||'')}" /></div>
         <div class="field"><label>Duración (min)</label><input type="number" id="m_duracion" value="${r.duracion_min||0}" /></div>
       </div>
-      <div class="field"><label>Rango de edad</label><select id="m_rango"><option value="">—</option>${data.rangos.map(x=>`<option ${r.rango_edad===x.nombre?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></div>
       <div class="row2">
-        <div class="field"><label>Dirección</label><input id="m_direccion" value="${esc(r.direccion||'')}" /></div>
-        <div class="field"><label>Sector</label><select id="m_sector"><option value="">—</option>${data.sectores.map(s=>`<option ${r.sector===s.nombre?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
+        <div class="field"><label>Sede *</label><select id="m_sede">${sedesOptions(r.sede_id)}</select></div>
+        <div class="field"><label>Rango de edad</label><select id="m_rango"><option value="">—</option>${data.rangos.map(x=>`<option ${r.rango_edad===x.nombre?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></div>
       </div>
+      <div class="field"><label>Dirección</label><input id="m_direccion" value="${esc(r.direccion||'')}" /></div>
       <div class="row3">
+        <div class="field"><label>Sector</label><select id="m_sector"><option value="">—</option>${data.sectores.map(s=>`<option ${r.sector===s.nombre?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
         <div class="field"><label>Profesional *</label><input id="m_profesional" value="${esc(r.profesional||currentProfile?.full_name||'')}" required /></div>
         <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='consulta'?'selected':''}>consulta</option><option ${r.tipo==='urgencia'?'selected':''}>urgencia</option><option ${r.tipo==='seguimiento'?'selected':''}>seguimiento</option><option ${r.tipo==='otro'?'selected':''}>otro</option></select></div>
-        <div class="field"><label>Resultado</label><select id="m_resultado"><option ${r.resultado==='estabilizado'?'selected':''}>estabilizado</option><option ${r.resultado==='traslado'?'selected':''}>traslado</option><option ${r.resultado==='sin_efecto'?'selected':''}>sin_efecto</option><option ${r.resultado==='fallecido'?'selected':''}>fallecido</option></select></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Sede</label><select id="m_sede"><option value="">—</option>${data.sedes.map(s=>`<option value="${s.id}" ${r.sede_id===s.id?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
+        <div class="field"><label>Resultado</label><select id="m_resultado"><option ${r.resultado==='estabilizado'?'selected':''}>estabilizado</option><option ${r.resultado==='traslado'?'selected':''}>traslado</option><option ${r.resultado==='sin_efecto'?'selected':''}>sin_efecto</option><option ${r.resultado==='fallecido'?'selected':''}>fallecido</option></select></div>
         <div class="field"><label>Diagnóstico (patología EPI-15)</label>
           <select id="m_diagnostico"><option value="">— Seleccionar —</option>${dxOptions(r.diagnostico||'')}</select>
         </div>
@@ -907,7 +981,10 @@ function openModal(tipo, id=null){
   else if(tipo==='insumo'){
     const r = id ? data.insumos.find(x=>x.id===id) : {};
     html = `<h3>${id?'Editar':'Nuevo'} insumo</h3>
-      <div class="field"><label>Nombre *</label><input id="m_nombre" value="${esc(r.nombre||'')}" required /></div>
+      <div class="row2">
+        <div class="field"><label>Nombre *</label><input id="m_nombre" value="${esc(r.nombre||'')}" required /></div>
+        <div class="field"><label>Sede *</label><select id="m_sede">${sedesOptions(r.sede_id)}</select></div>
+      </div>
       <div class="row3">
         <div class="field"><label>Categoría</label><select id="m_cat"><option ${r.categoria==='medicamento'?'selected':''}>medicamento</option><option ${r.categoria==='material'?'selected':''}>material</option><option ${r.categoria==='equipo'?'selected':''}>equipo</option><option ${r.categoria==='inyectable'?'selected':''}>inyectable</option></select></div>
         <div class="field"><label>Unidad</label><input id="m_unidad" value="${esc(r.unidad||'unidad')}" /></div>
@@ -922,7 +999,6 @@ function openModal(tipo, id=null){
         <div class="field"><label>Lote</label><input id="m_lote" value="${esc(r.lote||'')}" /></div>
         <div class="field"><label>Vencimiento</label><input type="date" id="m_venc" value="${r.fecha_vencimiento||''}" /></div>
       </div>
-      <div class="field"><label>Sede</label><select id="m_sede"><option value="">—</option>${data.sedes.map(s=>`<option value="${s.id}" ${r.sede_id===s.id?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
         <button class="btn btn-primary" style="width:auto" onclick="saveInsumo()">Guardar</button>
@@ -932,8 +1008,9 @@ function openModal(tipo, id=null){
   else if(tipo==='vehiculo'){
     const r = id ? data.vehiculos.find(x=>x.id===id) : {};
     html = `<h3>${id?'Editar':'Nuevo'} vehículo</h3>
-      <div class="row2">
+      <div class="row3">
         <div class="field"><label>Placa *</label><input id="m_placa" value="${esc(r.placa||'')}" required /></div>
+        <div class="field"><label>Sede *</label><select id="m_sede">${sedesOptions(r.sede_id)}</select></div>
         <div class="field"><label>Tipo</label><select id="m_tipo"><option ${r.tipo==='ambulancia'?'selected':''}>ambulancia</option><option ${r.tipo==='medico'?'selected':''}>medico</option><option ${r.tipo==='soporte'?'selected':''}>soporte</option></select></div>
       </div>
       <div class="row3">
@@ -941,12 +1018,9 @@ function openModal(tipo, id=null){
         <div class="field"><label>Modelo</label><input id="m_modelo" value="${esc(r.modelo||'')}" /></div>
         <div class="field"><label>Año</label><input type="number" id="m_anio" value="${r.anio||''}" /></div>
       </div>
-      <div class="row2">
+      <div class="row3">
         <div class="field"><label>Kilometraje</label><input type="number" id="m_km" value="${r.kilometraje||0}" /></div>
         <div class="field"><label>Estado</label><select id="m_estado"><option ${r.estado==='activo'?'selected':''}>activo</option><option ${r.estado==='taller'?'selected':''}>taller</option><option ${r.estado==='fuera_servicio'?'selected':''}>fuera_servicio</option><option ${r.estado==='asignado'?'selected':''}>asignado</option></select></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label>Sede</label><select id="m_sede"><option value="">—</option>${data.sedes.map(s=>`<option value="${s.id}" ${r.sede_id===s.id?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select></div>
         <div class="field"><label>Responsable</label><input id="m_resp" value="${esc(r.responsable||'')}" /></div>
       </div>
       <div class="modal-actions">
@@ -999,7 +1073,7 @@ function openModal(tipo, id=null){
       <div class="row3">
         <div class="field"><label>Fecha</label><input type="date" id="m_fecha" value="${new Date().toISOString().split('T')[0]}" /></div>
         <div class="field"><label>Turno</label><select id="m_turno"><option>diurno</option><option>nocturno</option><option>completo</option></select></div>
-        <div class="field"><label>Sede</label><select id="m_sede">${data.sedes.map(s=>`<option value="${s.id}">${esc(s.nombre)}</option>`).join('')}</select></div>
+        <div class="field"><label>Sede</label><select id="m_sede">${sedesOptions()}</select></div>
       </div>
       <div class="row2">
         <div class="field"><label>Profesional</label><input id="m_prof" value="${esc(currentProfile?.full_name||'')}" /></div>
@@ -1031,11 +1105,14 @@ async function saveLlamada(){
     cedula: val('m_cedula'), telefono: val('m_telefono'),
     duracion_min: num('m_duracion'),
     direccion: val('m_direccion'), sector: val('m_sector'),
+    sede_id: val('m_sede') || null,
     tipo: val('m_tipo'), profesional: val('m_profesional'),
     diagnostico: val('m_diagnostico'), observaciones: val('m_obs'),
     municipio: 'Tinaquillo', created_by: currentUser.id
   };
   if(!payload.paciente){ toast('Paciente requerido','error'); return; }
+  if(!payload.sede_id){ toast('Debe seleccionar una sede','error'); return; }
+  
   const { error } = editingId
     ? await sb.from('llamadas').update(payload).eq('id', editingId)
     : await sb.from('llamadas').insert(payload);
@@ -1062,6 +1139,8 @@ async function saveAtencion(){
   };
   if(!payload.paciente)   { toast('Paciente requerido','error'); return; }
   if(!payload.profesional){ toast('Profesional requerido','error'); return; }
+  if(!payload.sede_id)    { toast('Debe seleccionar una sede','error'); return; }
+
   const { error } = editingId
     ? await sb.from('atenciones').update(payload).eq('id', editingId)
     : await sb.from('atenciones').insert(payload);
@@ -1080,6 +1159,8 @@ async function saveInsumo(){
     sede_id: val('m_sede') || null
   };
   if(!payload.nombre){ toast('Nombre requerido','error'); return; }
+  if(!payload.sede_id){ toast('Debe seleccionar una sede','error'); return; }
+
   const { error } = editingId
     ? await sb.from('insumos').update(payload).eq('id', editingId)
     : await sb.from('insumos').insert(payload);
@@ -1097,6 +1178,8 @@ async function saveVehiculo(){
     responsable: val('m_resp')
   };
   if(!payload.placa){ toast('Placa requerida','error'); return; }
+  if(!payload.sede_id){ toast('Debe seleccionar una sede','error'); return; }
+
   const { error } = editingId
     ? await sb.from('vehiculos').update(payload).eq('id', editingId)
     : await sb.from('vehiculos').insert(payload);
@@ -1144,6 +1227,7 @@ async function saveGuardia(){
     observaciones: val('m_obs')
   };
   if(!payload.profesional){ toast('Profesional requerido','error'); return; }
+  if(!payload.sede_id)    { toast('Debe seleccionar una sede','error'); return; }
   const { error } = await sb.from('guardias').insert(payload);
   if(error){ toast('Error: '+error.message,'error'); return; }
   toast('Guardia registrada','success');
