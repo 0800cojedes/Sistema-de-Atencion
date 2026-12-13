@@ -903,38 +903,37 @@ function applyWritePermissions(){
   ['btnNuevoVehiculo','btnNuevoMant','btnNuevoComb','btnNuevoGuardia','btnNuevoInvVeh'].forEach(id=>{ const b=document.getElementById(id); if(b) b.style.display=canWriteOperativo?'':'none'; });
 }
 
-// CARGA (BLINDADA: Si una tabla falla, las demás cargan)
+// CARGA (SIMPLIFICADA Y A PRUEBA DE FALLOS)
 async function cargarTodo(){
   try{
     interacciones=[]; emergencias=[]; inventario=[];
     vehiculos=[]; mantenimientos=[]; combustibles=[]; guardias=[]; invVehiculos=[];
 
-    const paginar=async(table, orderCol='fecha')=>{
-      let all=[], page=0, limit=1000, hasMore=true;
-      while(hasMore){
-        const from=page*limit, to=from+limit-1;
-        const r=await sb.from(table).select('*').order(orderCol,{ascending:false}).range(from,to);
-        if(r.error) { console.warn("Fallo al leer tabla "+table+":", r.error.message); return []; }
-        if(!r.data||r.data.length===0) hasMore=false;
-        else { all=all.concat(r.data); if(r.data.length<limit) hasMore=false; page++; }
-      }
-      return all;
+    // Evitamos paginar y ordenar en la base de datos para prevenir errores.
+    // Traemos hasta 5000 registros por tabla de golpe.
+    const fetchTable = async (table) => {
+        const r = await sb.from(table).select('*').limit(5000);
+        if (r.error) {
+            console.error("Error BD en " + table + ": ", r.error.message);
+            return [];
+        }
+        return r.data || [];
     };
 
     if(['admin','coord_medico','operador_medico','operador','farmacia'].includes(userRole)){
-      interacciones = await paginar('interacciones','fecha');
-      const ats = await paginar('atenciones','fecha');
+      interacciones = await fetchTable('interacciones');
+      const ats = await fetchTable('atenciones');
       emergencias = ats.map(r=>Object.assign({},r,{tipoEmergencia:r.tipo_atencion||''}));
-      inventario = await paginar('inventario','nombre');
+      inventario = await fetchTable('inventario');
     }
     if(['admin','coord_operativo','coord_medico','operador_medico','operador'].includes(userRole)){
-      vehiculos = await paginar('vehiculos','ficha_unidad');
+      vehiculos = await fetchTable('vehiculos');
     }
     if(['admin','coord_operativo'].includes(userRole)){
-      mantenimientos = await paginar('registro_mantenimiento','fecha');
-      combustibles = await paginar('carga_combustible','fecha');
-      guardias = await paginar('entrega_guardia','fecha');
-      invVehiculos = await paginar('inventario_vehiculo','fecha');
+      mantenimientos = await fetchTable('registro_mantenimiento');
+      combustibles = await fetchTable('carga_combustible');
+      guardias = await fetchTable('entrega_guardia');
+      invVehiculos = await fetchTable('inventario_vehiculo');
     }
 
     // FILTRO LOCAL POR SEDE (Si no es admin)
