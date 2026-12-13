@@ -12,22 +12,19 @@
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
   :root{
-    /* Paleta Corporativa 0800 */
-    --primary: #1D53A1;      /* Azul Oscuro */
+    --primary: #1D53A1;      
     --primary-hover: #154080;
-    --secondary: #3FB1E6;    /* Azul Claro */
-    --accent: #F4E600;       /* Amarillo */
+    --secondary: #3FB1E6;    
+    --accent: #F4E600;       
     
-    /* Tema Azul Profundo */
-    --bg-body: #081630;      /* Fondo base muy oscuro */
-    --bg-panel: rgba(16, 42, 84, 0.85); /* Azul panel translúcido */
-    --bg-input: #0a2044;     /* Azul de inputs */
-    --border: #2a4b8d;       /* Borde azul claro */
+    --bg-body: #081630;      
+    --bg-panel: rgba(16, 42, 84, 0.85); 
+    --bg-input: #0a2044;     
+    --border: #2a4b8d;       
     
     --text-main: #ffffff;         
     --text-muted: #a4c2f4;        
     
-    /* Estados */
     --success: #10b981;      
     --warn: #f59e0b;         
     --danger: #ef4444;       
@@ -62,8 +59,8 @@
     background-image: url('logo-0800.png');
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 75%; /* Tamaño gigante */
-    opacity: 0.06; /* Sutil para no opacar la info */
+    background-size: 75%; 
+    opacity: 0.06; 
     z-index: -1;
     pointer-events: none;
   }
@@ -71,7 +68,7 @@
   .hidden{display:none !important}
   
   /* ============================================
-     UTILIDADES (Botones, Inputs, Alertas)
+     UTILIDADES
      ============================================ */
   .btn {
     padding: 10px 16px; border: none; border-radius: var(--radius-sm);
@@ -81,9 +78,9 @@
   }
   .btn:active { transform: scale(0.98); }
   
-  /* Botón Principal ahora es Amarillo con texto oscuro para resaltar */
   .btn-primary { background: var(--accent); color: #000; box-shadow: 0 0 10px rgba(244, 230, 0, 0.2); }
   .btn-primary:hover { background: #ffe600; box-shadow: 0 0 15px rgba(244, 230, 0, 0.4); }
+  .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
   
   .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
   .btn-ghost:hover { background: var(--bg-input); color: var(--text-main); border-color: var(--secondary); }
@@ -94,7 +91,7 @@
   .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 6px; }
   .btn-icon { padding: 8px; border-radius: 50%; width: 36px; height: 36px; }
 
-  .field { margin-bottom: 16px; }
+  .field { margin-bottom: 16px; position: relative; }
   .field label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
   .field input, .field select, .field textarea {
     width: 100%; padding: 12px; background: var(--bg-input);
@@ -107,6 +104,12 @@
   }
   .field input:disabled, .field select:disabled { opacity: 0.6; cursor: not-allowed; }
   .field textarea { resize: vertical; min-height: 80px; }
+
+  /* Alertas de Login */
+  .alert { padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; animation: fadeIn 0.3s; }
+  .alert-error { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+  .alert-warning { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 12px; padding: 8px 12px; margin-top: -8px; margin-bottom: 12px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
   .spinner { width: 20px; height: 20px; border: 3px solid rgba(0,0,0,0.2); border-top-color: #000; border-radius: 50%; animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -280,11 +283,14 @@
       </div>
       <div class="field">
         <label>Correo electrónico</label>
-        <input type="email" id="authEmail" required placeholder="usuario@0800cojedes.gov.ve" />
+        <input type="email" id="authEmail" required placeholder="usuario@0800cojedes.gov.ve" oninput="clearAlert()" />
       </div>
       <div class="field">
         <label>Contraseña</label>
-        <input type="password" id="authPass" required minlength="6" placeholder="Mínimo 6 caracteres" />
+        <input type="password" id="authPass" required minlength="6" placeholder="Mínimo 6 caracteres" oninput="clearAlert()" />
+        <div id="capsWarning" class="alert alert-warning hidden">
+          ⚠️ El bloqueo de mayúsculas está activado.
+        </div>
       </div>
       
       <!-- Campos solo para registro -->
@@ -713,7 +719,29 @@ async function loadSedesForAuth() {
     }
   }
 }
-loadSedesForAuth(); // Llamar inmediatamente al cargar el script
+loadSedesForAuth();
+
+/* ============================================
+   LÓGICA DE MENSAJES EN LOGIN
+   ============================================ */
+function clearAlert() {
+  document.getElementById('authAlert').innerHTML = '';
+}
+
+// Detectar Bloq Mayús en el input de contraseña
+const passInput = document.getElementById('authPass');
+const capsWarning = document.getElementById('capsWarning');
+
+passInput.addEventListener('keyup', (e) => {
+  if (e.getModifierState && e.getModifierState('CapsLock')) {
+    capsWarning.classList.remove('hidden');
+  } else {
+    capsWarning.classList.add('hidden');
+  }
+});
+passInput.addEventListener('blur', () => {
+  capsWarning.classList.add('hidden');
+});
 
 /* ============================================
    AUTH Y REGISTRO
@@ -727,7 +755,7 @@ function switchTab(t){
   document.getElementById('registerOnlyFields').style.display = isReg ? '' : 'none';
   
   document.getElementById('authBtn').textContent = isReg ? 'Crear cuenta' : 'Iniciar sesión';
-  document.getElementById('authAlert').innerHTML = '';
+  clearAlert();
 }
 
 function toggleSedeField() {
@@ -747,10 +775,13 @@ function toggleSedeField() {
 
 async function handleAuth(e){
   e.preventDefault();
+  clearAlert();
+  
   const email = document.getElementById('authEmail').value.trim();
   const pass  = document.getElementById('authPass').value;
   const isReg = document.getElementById('tabRegister').classList.contains('active');
   const btn   = document.getElementById('authBtn');
+  
   btn.disabled = true; btn.innerHTML = '<div class="spinner"></div>';
 
   try{
@@ -765,14 +796,25 @@ async function handleAuth(e){
         options:{ data:{ full_name: name, role: role, sede_id: sede_id } } 
       });
       if(error) throw error;
-      toast('Cuenta creada. Revisa tu correo para confirmar.','success');
+      
+      document.getElementById('authAlert').innerHTML = `<div class="alert alert-error" style="background:rgba(16,185,129,.15); color:#6ee7b7; border-color:rgba(16,185,129,.3);">✅ Cuenta creada. Revisa tu correo para confirmar e inicia sesión.</div>`;
       switchTab('login');
+      
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password: pass });
-      if(error) throw error;
+      
+      if(error) {
+        // Traducir errores comunes de Supabase
+        let msg = error.message;
+        if (msg.includes('Invalid login credentials')) msg = 'Correo o contraseña incorrectos.';
+        if (msg.includes('Email not confirmed')) msg = 'Debes confirmar tu correo electrónico antes de iniciar sesión.';
+        if (msg.includes('Too many requests')) msg = 'Demasiados intentos fallidos. Espera un momento e intenta de nuevo.';
+        
+        document.getElementById('authAlert').innerHTML = `<div class="alert alert-error">❌ ${esc(msg)}</div>`;
+      }
     }
   } catch(err){
-    document.getElementById('authAlert').innerHTML = `<div class="alert alert-error" style="background:rgba(239,68,68,.15); color:#fca5a5; padding:10px; border-radius:6px; margin-bottom:15px; font-size:13px; border:1px solid rgba(239,68,68,.3);">${esc(err.message)}</div>`;
+    document.getElementById('authAlert').innerHTML = `<div class="alert alert-error">❌ ${esc(err.message)}</div>`;
   } finally {
     btn.disabled = false;
     btn.textContent = document.getElementById('tabRegister').classList.contains('active') ? 'Crear cuenta' : 'Iniciar sesión';
@@ -790,6 +832,10 @@ async function logout(){
 sb.auth.onAuthStateChange(async (event, session) => {
   if(event === 'SIGNED_IN' && session){
     currentUser = session.user;
+    
+    // Mostrar mensaje de éxito al iniciar sesión
+    toast('Sesión iniciada correctamente', 'success');
+    
     await loadProfile();
     document.getElementById('authView').classList.add('hidden');
     document.getElementById('appView').classList.remove('hidden');
@@ -826,7 +872,6 @@ function applyRoleUI(role){
     if(btn) btn.style.display = roles.includes(role) ? '' : 'none';
   });
   
-  // Ocultar filtros de sede para no-admins
   if (role !== 'administrador') {
     document.querySelectorAll('.sede-filter').forEach(el => el.style.display = 'none');
   }
@@ -836,7 +881,7 @@ function applyRoleUI(role){
 }
 
 /* ============================================
-   DATA LOADING (CON FILTRO DE SEDE PARA NO-ADMINS)
+   DATA LOADING
    ============================================ */
 async function loadCatalogs(){
   const [sed,sec,diag,rang,mun] = await Promise.all([
